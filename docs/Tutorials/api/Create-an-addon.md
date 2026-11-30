@@ -377,12 +377,9 @@ authors: tastybento
 Pladdon は Bukkit Plugin とアドオンの組み合わせです。Pladdon の主な利点は Bukkit Server クラスローダーで読み込まれるため、その中のデータをプラグインから直接アクセスできることです。例えばレベルアドオンのようなユーティリティアドオンを作成する場合、他のプラグイン開発者がコードを通じて生成されたデータに API 経由でアクセスしたいと思うかもしれません。最もシンプルな方法は Pladdon を作成することで、コード内のメソッドを直接呼び出すことができます。プラグインがアドオンのデータにアクセスしないようにしたい場合は、アドオンのままにしてください。
 
 ## アドオンを Pladdon にする
-これを行うには、推奨名 `MyAddonPladdon.java`（MyAddon はアドオンと同じ名前）のクラスを作成し `Pladdon` を継承します。`plugin.yml` を作成する代わりに、コンポーネントはアノテーションを使用して宣言されます。アノテーションは以下のようになります。ApiVersion は必要に応じて最新のサーバーバージョンに更新できます。
+これを行うには、推奨名 `MyAddonPladdon.java`（MyAddon はアドオンと同じ名前）のクラスを作成し `Pladdon` を継承します：
 
-```
-@Plugin(name="Pladdon", version="1.0")
-@ApiVersion(ApiVersion.Target.v1_16)
-@Dependency(value = "BentoBox")
+```java
 public class LevelPladdon extends Pladdon {
     private Addon addon;
     
@@ -397,6 +394,16 @@ public class LevelPladdon extends Pladdon {
 ```
 
 定義すべき唯一のメソッドは `getAddon()` メソッドで、アドオンのインスタンスを返す必要があります。このメソッドが複数回呼び出された場合に重複が作成されないよう、1 つのインスタンスのみを返すようにしてください。
+
+その後、`src/main/resources`にアドオン`addon.yml`の隣に`plugin.yml`を追加してください。Pladdonクラスを指す`main`を含める必要があります：
+
+```yaml
+name: BentoBox-Level
+main: world.bentobox.level.LevelPladdon
+version: ${project.version}
+api-version: "1.21"
+authors: [tastybento]
+```
 
 これが完了すると、アドオンはプラグインと同様に読み込まれ、他のプラグインからアクセスできるようになります。
 

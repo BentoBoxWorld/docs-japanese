@@ -348,9 +348,7 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
         クラスへのリンク: [BiomeUnlockedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomeUnlockedEvent.java)
 
     !!! summary "追加バージョン"
-        このイベントは Biomes 2.0 バージョンで追加されました。
-
-    !!! question "変数"
+        このイベントは Biomes 2.0 バージョン!!! question "変数"
         - `@NotNull BiomesObject biomesObject` - ロック解除される biomesObject。
         - `@Nullable User user` - biomesObject のロックを解除するユーザー。
         - `@NotNull Island island` - biomesObject のロックが解除されるアイランド。
@@ -382,9 +380,7 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
         クラスへのリンク: [BiomePurchasedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePurchasedEvent.java)
 
     !!! summary "追加バージョン"
-        このイベントは Biomes 2.0 バージョンで追加されました。
-
-    !!! question "変数"
+        このイベントは Biomes 2.0 バージョン!!! question "変数"
         - `@NotNull BiomesObject biomesObject` - 購入される biomesObject。
         - `@NotNull User user` - biomesObject を購入するユーザー。
         - `@NotNull Island island` - biomesObject が購入されるアイランド。
@@ -414,9 +410,7 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
         クラスへのリンク: [BiomePreChangeEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePreChangeEvent.java)
 
     !!! summary "追加バージョン"
-        このイベントは Biomes 2.0 バージョンで追加されました。
-
-    !!! question "変数"
+        このイベントは Biomes 2.0 バージョン!!! question "変数"
         - `@NotNull BiomesObject biomesObject` - 使用される biomesObject。
         - `@Nullable User user` - バイオーム変更をトリガーするユーザー。
         - `@NotNull Island island` - バイオームが変更されるアイランド。
@@ -460,9 +454,7 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
         クラスへのリンク: [BiomeChangedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomeChangedEvent.java)
 
     !!! summary "追加バージョン"
-        このイベントは Biomes 2.0 バージョンで追加されました。
-
-    !!! question "変数"
+        このイベントは Biomes 2.0 バージョン!!! question "変数"
         - `@NotNull BiomesObject biomesObject` - 使用された biomesObject。
         - `@Nullable User user` - バイオーム変更をトリガーしたユーザー。
         - `@NotNull Island island` - バイオームが変更されたアイランド。

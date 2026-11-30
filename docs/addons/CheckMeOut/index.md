@@ -35,143 +35,143 @@ BentoBox 1.17 API ではカスタマイズ可能な GUI を実装する機能が
 BentoBox カスタム GUI の詳細はこちらを参照してください: [カスタム GUI](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "GUI をカスタマイズするにはどうすればいいですか？"
-    アドオンの GUI をカスタマイズするにはバージョン 1.1 が必要です。これが実装された最初のバージョンです。アドオンは `/plugins/BentoBox/addons/CheckMeOut` の下に `panels` というディレクトリを作成します。
+ アドオンの GUI をカスタマイズするにはバージョン 1.1 が必要です。これが実装された最初のバージョンです。アドオンは `/plugins/BentoBox/addons/CheckMeOut` の下に `panels` というディレクトリを作成します。
 
-    現在カスタマイズできる GUI は 1 つです:
+ 現在カスタマイズできる GUI は 1 つです:
 
-    - メインパネル: `view_panel` - 提出されたアイランドが含まれるパネル。
+ - メインパネル: `view_panel` - 提出されたアイランドが含まれるパネル。
 
 ??? question "`PREVIOUS`|`NEXT` ボタンタイプとは何ですか？"
-    PREVIOUS と NEXT ボタンタイプは、GUI のスペースより多くのアイランドがある場合に自動ページングを作成できます。
-    これらのタイプには data の下に追加パラメーターがあります:
+ PREVIOUS と NEXT ボタンタイプは、GUI のスペースより多くのアイランドがある場合に自動ページングを作成できます。
+ これらのタイプには data の下に追加パラメーターがあります:
 
-    - `indexing` - ボタンにページ番号を表示するかどうかを示します。
+ - `indexing` - ボタンにページ番号を表示するかどうかを示します。
 
-    例: 
-    ```yaml
-        icon: tipped_arrow[potion_contents={custom_color:11546150}]
-        title: checkmeout.gui.buttons.previous.name
-        description: checkmeout.gui.buttons.previous.description
-        data:
-          type: PREVIOUS
-          indexing: true
-        action:
-          left:
-            action: PREVIOUS
-            tooltip: checkmeout.gui.tips.click-to-previous
-    ```
+ 例: 
+ ```yaml
+ icon: tipped_arrow[potion_contents={custom_color:11546150}]
+ title: checkmeout.gui.buttons.previous.name
+ description: checkmeout.gui.buttons.previous.description
+ data:
+ type: PREVIOUS
+ indexing: true
+ action:
+ left:
+ action: PREVIOUS
+ tooltip: checkmeout.gui.tips.click-to-previous
+ ```
 
 ??? question "`RANDOM` ボタンタイプとは何ですか？"
-    このボタンはプレイヤーがランダムな提出にテレポートできます。
-    
-    - warp アクションは Warps アドオンをインストールしておりプレイヤーがワープサインを持っている場合のみ利用できます。
-    - visit アクションは Visit アドオンをインストールしている場合のみ利用できます。
-    - check アクションはアドオンのデフォルトのテレポートメカニズムです。
+ このボタンはプレイヤーがランダムな提出にテレポートできます。
+ 
+ - warp アクションは Warps アドオンをインストールしておりプレイヤーがワープサインを持っている場合のみ利用できます。
+ - visit アクションは Visit アドオンをインストールしている場合のみ利用できます。
+ - check アクションはアドオンのデフォルトのテレポートメカニズムです。
 
-    例: 
-    ```yaml
-        icon: DROPPER
-        title: checkmeout.gui.buttons.random.name
-        description: checkmeout.gui.buttons.random.description
-        data:
-          type: RANDOM
-        actions:
-          # Warp action requires WARP addon. If warp addon is not present, warp action will not work.
-          warp:
-            click-type: UNKNOWN
-            tooltip: checkmeout.gui.tips.click-to-warp
-          # Visit action requires Visit addon. If Visit addon is not present, visit action will not work.
-          visit:
-            click-type: UNKNOWN
-            tooltip: checkmeout.gui.tips.click-to-visit
-          # Check action requires player to have "[gamemode].checkmeout.admin.check" permission.
-          check:
-            click-type: UNKNOWN
-            tooltip: checkmeout.gui.tips.click-to-check
-    ```
+ 例: 
+ ```yaml
+ icon: DROPPER
+ title: checkmeout.gui.buttons.random.name
+ description: checkmeout.gui.buttons.random.description
+ data:
+ type: RANDOM
+ actions:
+ # Warp action requires WARP addon. If warp addon is not present, warp action will not work.
+ warp:
+ click-type: UNKNOWN
+ tooltip: checkmeout.gui.tips.click-to-warp
+ # Visit action requires Visit addon. If Visit addon is not present, visit action will not work.
+ visit:
+ click-type: UNKNOWN
+ tooltip: checkmeout.gui.tips.click-to-visit
+ # Check action requires player to have "[gamemode].checkmeout.admin.check" permission.
+ check:
+ click-type: UNKNOWN
+ tooltip: checkmeout.gui.tips.click-to-check
+ ```
 
 ??? question "`ISLAND` ボタンタイプとは何ですか？"
-    このボタンはメインパネルで利用できます。
-    ISLAND ボタンはアイランドオブジェクトの動的エントリを作成します。
+ このボタンはメインパネルで利用できます。
+ ISLAND ボタンはアイランドオブジェクトの動的エントリを作成します。
 
-    タイトル、説明、アイコンを指定するとデータベースデータに基づく動的生成が上書きされます。デフォルトではこれらの値はデータベースエントリから生成されます。
-    このボタンは 3 つの異なるアクションタイプをサポートします:
+ タイトル、説明、アイコンを指定するとデータベースデータに基づく動的生成が上書きされます。デフォルトではこれらの値はデータベースエントリから生成されます。
+ このボタンは 3 つの異なるアクションタイプをサポートします:
 
-    - warp アクションは Warps アドオンをインストールしておりプレイヤーがワープサインを持っている場合のみ利用できます。
-    - visit アクションは Visit アドオンをインストールしている場合のみ利用できます。
-    - check アクションはアドオンのデフォルトのテレポートメカニズムです。
+ - warp アクションは Warps アドオンをインストールしておりプレイヤーがワープサインを持っている場合のみ利用できます。
+ - visit アクションは Visit アドオンをインストールしている場合のみ利用できます。
+ - check アクションはアドオンのデフォルトのテレポートメカニズムです。
 
-    例: 
-    ```yaml
-      # icon: PLAYER_HEAD
-      title: checkmeout.gui.buttons.island.name
-      description: checkmeout.gui.buttons.island.description
-      data:
-        type: ISLAND
-      actions:
-        # Warp action requires WARP addon. If warp addon is not present, warp action will not work.
-        warp:
-          # Click type UNKNOWN means that it accept any click type.
-          click-type: UNKNOWN
-          tooltip: checkmeout.gui.tips.click-to-warp
-        # Visit action requires Visit addon. If Visit addon is not present, visit action will not work.
-        visit:
-          # Click type UNKNOWN means that it accept any click type.
-          click-type: UNKNOWN
-          tooltip: checkmeout.gui.tips.click-to-visit
-        # Check action requires player to have "[gamemode].checkmeout.admin.check" permission.
-        check:
-          # Click type UNKNOWN means that it accept any click type.
-          click-type: UNKNOWN
-          tooltip: checkmeout.gui.tips.click-to-check
-    ```
+ 例: 
+ ```yaml
+ # icon: PLAYER_HEAD
+ title: checkmeout.gui.buttons.island.name
+ description: checkmeout.gui.buttons.island.description
+ data:
+ type: ISLAND
+ actions:
+ # Warp action requires WARP addon. If warp addon is not present, warp action will not work.
+ warp:
+ # Click type UNKNOWN means that it accept any click type.
+ click-type: UNKNOWN
+ tooltip: checkmeout.gui.tips.click-to-warp
+ # Visit action requires Visit addon. If Visit addon is not present, visit action will not work.
+ visit:
+ # Click type UNKNOWN means that it accept any click type.
+ click-type: UNKNOWN
+ tooltip: checkmeout.gui.tips.click-to-visit
+ # Check action requires player to have "[gamemode].checkmeout.admin.check" permission.
+ check:
+ # Click type UNKNOWN means that it accept any click type.
+ click-type: UNKNOWN
+ tooltip: checkmeout.gui.tips.click-to-check
+ ```
 
 ## コマンド
 
 !!! tip "ヒント"
-    `[player_command]` と `[admin_command]` は実行中のゲームモードによって異なるコマンドです。
-    ゲームモードの `config.yml` ファイルにはこれらの値を変更するオプションがあります。
-    例えば BSkyBlock では、デフォルトの `[player_command]` は `island`、デフォルトの `[admin_command]` は `bsbadmin` です。
-    このアドオンではアドオンの `config.yml` ファイルでプレイヤーコマンドのエイリアスを変更できることに注意してください。
+ `[player_command]` と `[admin_command]` は実行中のゲームモードによって異なるコマンドです。
+ ゲームモードの `config.yml` ファイルにはこれらの値を変更するオプションがあります。
+ 例えば BSkyBlock では、デフォルトの `[player_command]` は `island`、デフォルトの `[admin_command]` は `bsbadmin` です。
+ このアドオンではアドオンの `config.yml` ファイルでプレイヤーコマンドのエイリアスを変更できることに注意してください。
 
 === "プレイヤーコマンド"
-    - `/[player_command] checkmeout`: アイランドを審査のために提出します。
-    - `/[player_command] checkmeout view`: 他の提出されたアイランドを表示する GUI を開きます。
+ - `/[player_command] checkmeout`: アイランドを審査のために提出します。
+ - `/[player_command] checkmeout view`: 他の提出されたアイランドを表示する GUI を開きます。
 
 === "管理者コマンド"
-    - `/[admin_command] checkmeout`: メイン管理者コマンド。
-    - `/[admin_command] checkmeout check <player>`: 提出されたアイランドにプレイヤーをテレポートします。
-    - `/[admin_command] checkmeout clearall`: 提出された全てのアイランドを削除します。
-    - `/[admin_command] checkmeout delete <player>`: <player> が提出したアイランドを削除します。
-    - `/[admin_command] checkmeout seesubs`: 提出された全てのアイランドを表示するメニューを開きます。
+ - `/[admin_command] checkmeout`: メイン管理者コマンド。
+ - `/[admin_command] checkmeout check <player>`: 提出されたアイランドにプレイヤーをテレポートします。
+ - `/[admin_command] checkmeout clearall`: 提出された全てのアイランドを削除します。
+ - `/[admin_command] checkmeout delete <player>`: <player> が提出したアイランドを削除します。
+ - `/[admin_command] checkmeout seesubs`: 提出された全てのアイランドを表示するメニューを開きます。
 
 
 ## 権限
 
 !!! tip "ヒント"
-    `[gamemode]` は実行中のゲームモードによって異なるプレフィックスです。
-    プレフィックスはゲームモード名の小文字です。例えば BSkyBlock を使用している場合、プレフィックスは `bskyblock` です。
-    同様に AcidIsland を使用している場合、プレフィックスは `acidisland` です。
+ `[gamemode]` は実行中のゲームモードによって異なるプレフィックスです。
+ プレフィックスはゲームモード名の小文字です。例えば BSkyBlock を使用している場合、プレフィックスは `bskyblock` です。
+ 同様に AcidIsland を使用している場合、プレフィックスは `acidisland` です。
 
 === "プレイヤー権限"
-    - `[gamemode].checkmeout` - プレイヤーがアイランドを提出するための '/[player_command] checkmeout' コマンドを使用できます。デフォルト: true。
-    - `[gamemode].checkmeout.view` - プレイヤーが全提出アイランドを表示するための '/[admin_command] checkmeout view' コマンドを使用できます。デフォルト: true。
-    - `checkmeout.icon.[material]` - プレイヤー所有のアイランドの View GUI でのアイコン変更を許可します。デフォルト: false。
+ - `[gamemode].checkmeout` - プレイヤーがアイランドを提出するための '/[player_command] checkmeout' コマンドを使用できます。デフォルト: true。
+ - `[gamemode].checkmeout.view` - プレイヤーが全提出アイランドを表示するための '/[admin_command] checkmeout view' コマンドを使用できます。デフォルト: true。
+ - `checkmeout.icon.[material]` - プレイヤー所有のアイランドの View GUI でのアイコン変更を許可します。デフォルト: false。
 
 === "管理者権限"
-    - `[gamemode].checkmeout.admin.check` - '/[admin_command] checkmeout check' コマンドを使用できます。デフォルト: OP。
-    - `[gamemode].checkmeout.admin.delete` - '/[admin_command] checkmeout delete' コマンドを使用できます。デフォルト: OP。
-    - `[gamemode].checkmeout.admin.clearsubmissions` - '/[admin_command] checkmeout clearall' コマンドを使用できます。デフォルト: OP。
-    - `[gamemode].checkmeout.admin.seesubs` - '/[admin_command] checkmeout seesubs' コマンドを使用できます。デフォルト: OP。
-    
+ - `[gamemode].checkmeout.admin.check` - '/[admin_command] checkmeout check' コマンドを使用できます。デフォルト: OP。
+ - `[gamemode].checkmeout.admin.delete` - '/[admin_command] checkmeout delete' コマンドを使用できます。デフォルト: OP。
+ - `[gamemode].checkmeout.admin.clearsubmissions` - '/[admin_command] checkmeout clearall' コマンドを使用できます。デフォルト: OP。
+ - `[gamemode].checkmeout.admin.seesubs` - '/[admin_command] checkmeout seesubs' コマンドを使用できます。デフォルト: OP。
+ 
 ??? question "何か不足していますか？"
-    このアドオンの [addon.yml](https://github.com/BentoBoxWorld/Visit/blob/develop/src/main/resources/addon.yml) ファイルで権限の完全なリストを確認できます。  
-    以下のリストに不足しているものがあれば、お知らせください！
+ このアドオンの [addon.yml](https://github.com/BentoBoxWorld/Visit/blob/develop/src/main/resources/addon.yml) ファイルで権限の完全なリストを確認できます。 
+ 以下のリストに不足しているものがあれば、お知らせください！
 
 ## よくある質問
 
 ??? question "機能 X を追加してもらえますか？"
-    [こちら](https://github.com/BentoBoxWorld/CheckMeOut/issues)のリストに追加してください。
+ [こちら](https://github.com/BentoBoxWorld/CheckMeOut/issues)のリストに追加してください。
 
 ## API
 
@@ -183,31 +183,31 @@ CheckMeOut をプロジェクトの依存関係として追加する必要があ
 
 ```xml
 <dependency>
-    <groupId>world.bentobox</groupId>
-    <artifactId>checkmeout</artifactId>
-    <version>1.1.0</version>
-    <scope>provided</scope>
+ <groupId>world.bentobox</groupId>
+ <artifactId>checkmeout</artifactId>
+ <version>1.1.0</version>
+ <scope>provided</scope>
 </dependency>
 ```
 
 === "IslandSubmittedEvent"
-    !!! summary "説明"
-        プレイヤーが審査のためにアイランドを提出した後にトリガーされるイベントです。
+ !!! summary "説明"
+ プレイヤーが審査のためにアイランドを提出した後にトリガーされるイベントです。
 
-        クラスへのリンク: [IslandSubmittedEvent](https://github.com/BentoBoxWorld/CheckMeOut/blob/develop/src/main/java/world/bentobox/checkmeout/events/IslandSubmittedEvent.java)
+ クラスへのリンク: [IslandSubmittedEvent](https://github.com/BentoBoxWorld/CheckMeOut/blob/develop/src/main/java/world/bentobox/checkmeout/events/IslandSubmittedEvent.java)
 
-    !!! question "変数"
-        - `UUID uuid` - アイランドを提出したプレイヤーの ID。
-        - `Location location` - 提出の場所。
+ !!! question "変数"
+ - `UUID uuid` - アイランドを提出したプレイヤーの ID。
+ - `Location location` - 提出の場所。
  
-    !!! example "コード例"
-        ```java
-        @EventHandler(priority = EventPriority.MONITOR)
-        public void onSubmittion(IslandSubmittedEvent event) {
-            UUID player = event.getUUID();
-            Location location = event.getLocation();
-        }
-        ```
+ !!! example "コード例"
+ ```java
+ @EventHandler(priority = EventPriority.MONITOR)
+ public void onSubmittion(IslandSubmittedEvent event) {
+ UUID player = event.getUUID();
+ Location location = event.getLocation();
+ }
+ ```
 
 ## 翻訳
 

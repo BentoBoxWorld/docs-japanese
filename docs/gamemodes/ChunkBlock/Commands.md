@@ -4,25 +4,25 @@
 
 ```yaml
 chunkblock:
-  command:
-    island: ch chunkblock
-    admin: chadmin chunkblockadmin cha
-    # Sub-command run on a player's very first /ch
-    new-player-action: create
-    # Sub-command run on every later bare /ch
-    default-action: go
-    count-command: count
-    phases-command: phases
-    set-count-command: setCount
-    bossbar-command: bossbar
-    actionbar-command: actionbar
-    respawn-block-command: respawnBlock check
+ command:
+ island: ch chunkblock
+ admin: chadmin chunkblockadmin cha
+ # Sub-command run on a player's very first /ch
+ new-player-action: create
+ # Sub-command run on every later bare /ch
+ default-action: go
+ count-command: count
+ phases-command: phases
+ set-count-command: setCount
+ bossbar-command: bossbar
+ actionbar-command: actionbar
+ respawn-block-command: respawnBlock check
 ```
 
 裸の`/ch`最初の時間アイランドを作成、その後プレイヤーをホームにテレポート。
 
 !!! note "なぜ`/ch`ではなく`/cb`"
-    ChunkBlockのデフォルトは1.0.0で`/cb`と`/cbadmin`でした、CaveBlockと衝突。1.0.1以降新規インストールは`/ch`と`/chadmin`取得。既存のサーバーは、その`config.yml`のいかなるエイリアスも保有。
+ ChunkBlockのデフォルトは1.0.0で`/cb`と`/cbadmin`でした、CaveBlockと衝突。1.0.1以降新規インストールは`/ch`と`/chadmin`取得。既存のサーバーは、その`config.yml`のいかなるエイリアスも保有。
 
 ## ChunkBlock プレイヤーコマンド
 
@@ -53,16 +53,16 @@ chunkblock:
 | `/chadmin phases` | フェーズ順序エディター開く——再注文、リサイズ、有効・無効フェーズ。 | `chunkblock.admin.phases` |
 
 !!! tip "`/chadmin bypass` ops 持っていない権限が必要"
-    `chunkblock.mod.bypasschunks`デフォルト`false`、だから偶数では op がコマンド動作する前に明示的に付与される必要があります。それは意図的：スタッフはおよび同じルールでオプトインまで再生。Spectator モードは常に免除関係なく。
+ `chunkblock.mod.bypasschunks`デフォルト`false`、だから偶数では op がコマンド動作する前に明示的に付与される必要があります。それは意図的：スタッフはおよび同じルールでオプトインまで再生。Spectator モードは常に免除関係なく。
 
 !!! tip "フェーズ順序エディターの使用"
-    `/chadmin phases`すべてのフェーズを一覧表示順序で計算されたスタートブロック、長さ、状態、書き込み`phases_index.yml`。
+ `/chadmin phases`すべてのフェーズを一覧表示順序で計算されたスタートブロック、長さ、状態、書き込み`phases_index.yml`。
 
-    - **左クリック** はピックフェーズアップ。どこでクリックそれが行くべき、またはドロップエンドスロット、配置。どこかをクリック他、またはパネルを閉じて、それを戻す未変更。
-    - **右クリック** はトグルフェーズオン・オフ。
-    - **Shift-左クリック** はセットフェーズ長さはチャットプロンプト経由。最初の長さ編集は書き込み`adminLengths: true`をインデックス、だからあなたの長さは決して再計算。
+ - **左クリック** はピックフェーズアップ。どこでクリックそれが行くべき、またはドロップエンドスロット、配置。どこかをクリック他、またはパネルを閉じて、それを戻す未変更。
+ - **右クリック** はトグルフェーズオン・オフ。
+ - **Shift-左クリック** はセットフェーズ長さはチャットプロンプト経由。最初の長さ編集は書き込み`adminLengths: true`をインデックス、だからあなたの長さは決して再計算。
 
-    無効フェーズはグレイグラス表示、バージョンロック者をバリア。全フィール[フェーズ](Phases.md)を参照。
+ 無効フェーズはグレイグラス表示、バージョンロック者をバリア。全フィール[フェーズ](Phases.md)を参照。
 
 ## `/ch chunks` 読み取り
 
@@ -74,7 +74,7 @@ Your island territory (9/441 chunks):
 □ ▣ ■ ■ ▣
 □ ▣ ■ ◆ ▣
 □ □ ▣ ▣ □
-■ yours  ▣ claimable (1 level(s) each)  □ locked
+■ yours ▣ claimable (1 level(s) each) □ locked
 ```
 
 | Glyph | Meaning |

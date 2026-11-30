@@ -24,42 +24,42 @@ BentoBox の TemplatedPanel は Minecraft 開発者向けの強力なツール�
 
 ### ボタンのレイアウトと機能
 - `content`: このセクション内でパネルの各アイテムまたはボタンを詳細に設定します。行番号と列番号を使用して各要素を配置します。
-  - `icon`: ボタンアイコンとして使用する Minecraft アイテムを設定します。
-  - `title`: ボタンのタイトルを指定します。ローカライズ可能です。
-  - `description`: ボタンの説明を追加します。ローカライズ可能です。
-  - `data`: ボタンの機能に関連するデータ（トリガーするアクションのタイプなど）を含めます。
-  - `actions`: ボタンが操作されたときに発生するアクションを定義し、クリックのタイプとツールチップを指定します。
+ - `icon`: ボタンアイコンとして使用する Minecraft アイテムを設定します。
+ - `title`: ボタンのタイトルを指定します。ローカライズ可能です。
+ - `description`: ボタンの説明を追加します。ローカライズ可能です。
+ - `data`: ボタンの機能に関連するデータ（トリガーするアクションのタイプなど）を含めます。
+ - `actions`: ボタンが操作されたときに発生するアクションを定義し、クリックのタイプとツールチップを指定します。
 
 ### 再利用可能なボタン
 - `reusable`: パネル内で複数回使用されるボタンのテンプレートを定義します。
-  - このセクション内で、ボタンのアイコン、タイトル、説明、関連データなどの詳細を指定します。
+ - このセクション内で、ボタンのアイコン、タイトル、説明、関連データなどの詳細を指定します。
 
 ## ボタン設定の例
 - 行 1、列 2 のボタン:
-  ```yaml
-  1:
-    2:
-      icon: STONE
-      title: level.gui.buttons.all_blocks.name
-      description: level.gui.buttons.all_blocks.description
-      data:
-        type: TAB
-        tab: ALL_BLOCKS
-      actions:
-        view:
-          click-type: unknown
-          tooltip: level.gui.tips.click-to-view
-  ```
+ ```yaml
+ 1:
+ 2:
+ icon: STONE
+ title: level.gui.buttons.all_blocks.name
+ description: level.gui.buttons.all_blocks.description
+ data:
+ type: TAB
+ tab: ALL_BLOCKS
+ actions:
+ view:
+ click-type: unknown
+ tooltip: level.gui.tips.click-to-view
+ ```
 
 - `material_button` という名前の再利用可能なボタン:
-  ```yaml
-  reusable:
-    material_button:
-      title: level.gui.buttons.material.name
-      description: level.gui.buttons.material.description
-      data:
-        type: BLOCK
-  ```
+ ```yaml
+ reusable:
+ material_button:
+ title: level.gui.buttons.material.name
+ description: level.gui.buttons.material.description
+ data:
+ type: BLOCK
+ ```
 
 この TemplatedPanel システムにより、BentoBox 開発者はゲーム内でインタラクティブな UI 要素を設計・実装するための合理的で柔軟な方法を得られ、ユーザーエンゲージメントと機能性が向上します。
 
@@ -103,9 +103,9 @@ BentoBox の TemplatedPanel は Minecraft 開発者向けの強力なツール�
 - `registerTypeBuilder(String type, BiFunction<ItemTemplateRecord, TemplatedPanel.ItemSlot, PanelItem> buttonCreator)`: パネルの新しいボタンタイプビルダーを登録します。チェーン用に `TemplatedPanelBuilder` インスタンスを返します。
 - 例:
 ```
-        panelBuilder.registerTypeBuilder("NEXT", this::createNextButton);
-        panelBuilder.registerTypeBuilder("PREVIOUS", this::createPreviousButton);
-        panelBuilder.registerTypeBuilder("BLOCK", this::createMaterialButton);
+ panelBuilder.registerTypeBuilder("NEXT", this::createNextButton);
+ panelBuilder.registerTypeBuilder("PREVIOUS", this::createPreviousButton);
+ panelBuilder.registerTypeBuilder("BLOCK", this::createMaterialButton);
 ```
 - 関連付けられた名前のボタンがクリックされると、適切なメソッドが呼び出されます。ItemTemplateRecord、ItemSlot、PanelItem が渡されます。
 
@@ -138,24 +138,24 @@ BentoBox の TemplatedPanel は Minecraft 開発者向けの強力なツール�
 例:
 
 ```
-        // Start building panel.
-        TemplatedPanelBuilder panelBuilder = new TemplatedPanelBuilder();
-        panelBuilder.user(this.user);
-        panelBuilder.world(this.user.getWorld());
+ // Start building panel.
+ TemplatedPanelBuilder panelBuilder = new TemplatedPanelBuilder();
+ panelBuilder.user(this.user);
+ panelBuilder.world(this.user.getWorld());
 
-        panelBuilder.template("detail_panel", new File(this.addon.getDataFolder(), "panels"));
+ panelBuilder.template("detail_panel", new File(this.addon.getDataFolder(), "panels"));
 
-        panelBuilder.parameters("[name]", this.user.getName());
+ panelBuilder.parameters("[name]", this.user.getName());
 
-        panelBuilder.registerTypeBuilder("NEXT", this::createNextButton);
-        panelBuilder.registerTypeBuilder("PREVIOUS", this::createPreviousButton);
-        panelBuilder.registerTypeBuilder("BLOCK", this::createMaterialButton);
+ panelBuilder.registerTypeBuilder("NEXT", this::createNextButton);
+ panelBuilder.registerTypeBuilder("PREVIOUS", this::createPreviousButton);
+ panelBuilder.registerTypeBuilder("BLOCK", this::createMaterialButton);
 
-        panelBuilder.registerTypeBuilder("FILTER", this::createFilterButton);
+ panelBuilder.registerTypeBuilder("FILTER", this::createFilterButton);
 
-        // Register tabs
-        panelBuilder.registerTypeBuilder("TAB", this::createTabButton);
+ // Register tabs
+ panelBuilder.registerTypeBuilder("TAB", this::createTabButton);
 
-        // Register unknown type builder.
-        panelBuilder.build();
+ // Register unknown type builder.
+ panelBuilder.build();
 ```

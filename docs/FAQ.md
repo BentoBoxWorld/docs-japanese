@@ -113,13 +113,13 @@ MySQLなどの他のデータベースを使用している場合も手順は同
 
 ### ネザーポータルを互いにリンクさせるにはどうすればいいですか？
 
-BentoBox 1.16では、ポータルを適切にリンクするオプションが実装されました。ただし、このオプションはserver.propertiesの`allow-nether`が有効で、bukkit.ymlの`allow-end`が有効な場合にのみ機能します。
+BentoBoxはネザーポータルを適切にリンクします。これはserver.propertiesの`allow-nether`が有効で、bukkit.ymlの`allow-end`が有効な場合にのみ機能します。
 
 ネザーポータルのリンクを有効にするには、ゲームモードのconfigで`create-and-link-portals`オプションを見つけて`true`に設定してください。
 
 適切なエンドの黒曜石プラットフォーム（バニラのエンドのような）を作成するには、`create-obsidian-platform`オプションを`true`に設定してください。
 
-`create-obsidian-platform`が`false`の場合、BentoBox（3.23.4以降）はプレイヤーがエンドのどこに到着したかをチェックします。床がない場合は、最も近い安全なスポットに送信され、その後最も高いブロックに送信され、どちらもない場合は小さなポッドを構築するため、プレイヤーはボイドに落ちることはできません。
+`create-obsidian-platform`が`false`の場合、BentoBoxはプレイヤーがエンドのどこに到着したかをチェックします。床がない場合は、最も近い安全なスポットに送信され、その後最も高いブロックに送信され、どちらもない場合は小さなポッドを構築するため、プレイヤーはボイドに落ちることはできません。
 
 これらのオプションを有効にすると、オリジナルのMinecraftと同様に、無制限の黒曜石生成の悪用が可能になることに注意してください。
 
@@ -145,7 +145,7 @@ BentoBoxは独自のゲームモードワールドを作成して読み込みま
 
 自分のワールド名を使用してください。`plugins/Multiverse-Core/worlds.yml`に一覧があります。
 
-BentoBoxはワールドを初回登録するときのみ`auto-load: false`に設定するため、この設定は再起動後も保持されます。これはBentoBox 3.23.3以降が必要です。バージョン3.22.0から3.23.1は起動時に`false`にリセットされていました。
+BentoBoxはワールドを初回登録するときのみ`auto-load: false`に設定するため、この設定は再起動後も保持されます。これはBentoBox 3.23.3以降が必要です。3.23.1は起動時に`false`にリセットされていました。
 
 !!! warning "Boxed向けではありません"
     これをするのはBSkyBlock、AcidIsland、CaveBlock、AOneBlockなど、Multiverseが有効化される前にワールドジェネレーターが準備されているゲームモードのみにしてください。Boxedではしないでください。そのジェネレーターはBentoBoxが最初に作成する必要があるシードワールドに依存しているため、Multiverseで早期ロードされたBoxedワールドは正しく生成されません。
@@ -526,7 +526,7 @@ use-own-generator: false
 
 まず、ペースト速度がサーバーにとって速すぎる可能性があります。
 それを下げてみてください。
-BentoBoxの`config.yml`で次の設定を探してください。BentoBox 3.24.0以降では、まず`paste-time-budget`を下げてください：
+BentoBoxの`config.yml`で次の設定を探してください。まず`paste-time-budget`を下げてください：
 
 ```yaml
 # Number of blocks to paste per tick when pasting blueprints.
