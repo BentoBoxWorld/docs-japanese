@@ -594,7 +594,7 @@ mobs:
 | `Phase name trying to be set to X but already set to Y. Duplicate phase file?` | 2つのファイルが同じトップレベルセクションキーを使用しています |
 | フェーズが表示されない | `phases_index.yml`で`enabled: false`です、またはその`requiredMinecraftVersion`がサーバーより新しい |
 | チェストが空で出現する | チェストファイルのトップレベルキーはフェーズファイルのキーと一致しません。またはそのアイテムはロードに失敗しました — `/[admin_command] sanity`を実行してください |
-| フェーズがボスなしで終わる | フェーズファイルに `finale:` セクションがない（1.29.0 より前からアップグレードしたサーバーは[追加する](#turning-finales-on-and-off)必要があります）、`island.phase-finales` が `false`、またはワールドの難易度がピースフルです。`mythic-boss` を使っていて代替の `boss` がない場合は、MythicMobs がインストールされていないか、そのモブタイプが見つかりません |
+| フェーズがボスなしで終わる | フェーズファイルに `finale:` セクションがない、`island.phase-finales` が `false`、またはワールドの難易度がピースフルです。`mythic-boss` を使っていて代替の `boss` がない場合は、MythicMobs がインストールされていないか、そのモブタイプが見つかりません |
 | 編集が機能しない | アドオンがリロードされていません。またはjarの`src/main/resources`内のファイルを編集しました。`plugins/BentoBox/addons/AOneBlock/phases/`内ではなく |
 
 サーバーログを起動時に注意してください。読み込まれたすべてのフェーズファイルはログに記録されます。また、拒否されたすべてのブロック、モブ、アイテム、および索引整合器が行った変更もログに記録されます（`Phase index:`で始まる行）。
