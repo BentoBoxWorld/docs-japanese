@@ -333,9 +333,7 @@ end-commands-first-time:
 
 ## フェーズフィナーレ — フェーズを終わらせるボス { #phase-finales-the-boss-that-ends-a-phase }
 
-*AOneBlock 1.29.0 *
-
-`finale:` セクションのあるフェーズは、ボス戦で終わります。フェーズの最後のブロックを掘ると、魔法ブロックが封印され、その上にボスが出現します。ボスを倒すまでフェーズは変わりません。`finale:` セクションのないフェーズは、これまでどおりに終わります。
+`finale:` セクションのあるフェーズは、ボス戦で終わります。フェーズの最後のブロックを掘ると、魔法ブロックが封印され、その上にボスが出現します。ボスを倒すまでフェーズは変わりません。`finale:` セクションのないフェーズは、次のフェーズに進みます。
 
 ```yaml
   finale:
@@ -387,8 +385,6 @@ end-commands-first-time:
 同梱の [`0_plains.yml`](https://github.com/BentoBoxWorld/AOneBlock/blob/master/src/main/resources/phases/0_plains.yml) には、すべてのオプションの説明がコメントとして書かれています。サーバー上のコピーは作成時のコメントのままなので、後のバージョンで追加されたオプションは同梱のファイルで確認してください。
 
 ### MythicMobs のボスと手下 { #mythicmobs-bosses-and-minions }
-
-*AOneBlock 1.30.0 *
 
 MythicMobs プラグインがインストールされていれば、フィナーレのボスに自分の MythicMobs のモブを使い、手下にも MythicMobs のモブを使えます。BentoBox が自動的に MythicMobs と連携するので、有効にする設定はありません。
 

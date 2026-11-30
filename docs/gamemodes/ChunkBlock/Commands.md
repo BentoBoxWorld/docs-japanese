@@ -22,7 +22,7 @@ chunkblock:
 裸の`/ch`最初の時間アイランドを作成、その後プレイヤーをホームにテレポート。
 
 !!! note "なぜ`/ch`ではなく`/cb`"
- ChunkBlockのデフォルトは1.0.0で`/cb`と`/cbadmin`でした、CaveBlockと衝突。1.0.1以降新規インストールは`/ch`と`/chadmin`取得。既存のサーバーは、その`config.yml`のいかなるエイリアスも保有。
+ `/cb`と`/cbadmin`はCaveBlockに取られているため、ChunkBlockは`/ch`と`/chadmin`を使用。エイリアスは`config.yml`から来ているため、ChunkBlock 1.0.0をインストールしたサーバーは、変更するまでそのバージョンの`/cb`と`/cbadmin`を保有。
 
 ## ChunkBlock プレイヤーコマンド
 

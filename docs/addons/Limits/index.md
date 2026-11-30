@@ -50,7 +50,7 @@ config.yml には以下のセクションがあります:
 * entitylimits-end
 * entitygrouplimits
 
-また、以下のトップレベルトグル設定があります（**1.29.0** で追加されたものを明記）: `shared-dimension-limits`（**1.33.0**）、`apply-member-limit-perms`、`show-limit-messages`、`stacked-plants-count-as-one`、および `log-limits-on-join`。
+また、以下のトップレベルトグル設定があります: `shared-dimension-limits`、`apply-member-limit-perms`、`show-limit-messages`、`stacked-plants-count-as-one`、および `log-limits-on-join`。
 
 !!! info "ディメンションごとの制限 (1.28.2+)"
  **1.28.2** より、ブロック数、エンティティ数、制限、オフセットは**オーバーワールド、ネザー、エンドごとに独立して**追跡されるようになりました。[`shared-dimension-limits`](#shared-dimension-limits) がオンでない限り、`blocklimits` や `entitylimits` で定義した 1 つの制限は各ディメンションに個別に適用されます。例えば `HOPPER: 10` はオーバーワールドで 10 個、ネザーで 10 個、エンドで 10 個（アイランド全体で合計 30 個）のホッパーを許可します。特定のディメンションだけを上書きするには、オプションの `-nether` / `-end` セクションを使用してください。
