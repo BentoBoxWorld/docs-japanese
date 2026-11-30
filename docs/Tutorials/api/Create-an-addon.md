@@ -21,7 +21,7 @@ BentoBox は**新しい機能や新しい_ゲームモード_を提供するた�
 ### BentoBox を依存関係としてインポートする
 
 BentoBox にはアドオンの作成と登録に必要なすべての API が含まれています。
-そのため、プロジェクトの依存関係として追加する必要があります。
+そのため、プロジェクトの依存関係として追加する必要があります。下の「PUT-VERSION-HERE」を、あなたがビルドしているBentoBoxのバージョン（例えば`3.24.0`）に置き換えてください。BentoBoxはJDK 25でビルドされているため、アドオンもJava 25でコンパイルしてください（Mavenでは`<maven.compiler.release>25</maven.compiler.release>`を設定してください）。
 
 BentoBox は Maven を使用しており、Maven リポジトリは [CodeMC](https://codemc.org/) によって提供されています。
 ただし、Gradle を使用して BentoBox を取得することもできます。
@@ -173,7 +173,7 @@ addon.yml はアドオンを BentoBox に説明するために必要です。Buk
 name: Bank
 main: world.bentobox.bank.Bank
 version: 1.0.0
-api-version: 1.15.4
+api-version: 3.24.0
 authors: tastybento
 ```
 上記のタグは必須であり、すべての addon.yml に含める必要があります。<br>

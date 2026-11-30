@@ -8,11 +8,11 @@ configファイルからアイテムスタックを定義するための良い�
 
 ### 汎用Minecraftアイテム変換
 
-BentoBox 2.0.0以降、giveコマンドのようなMinecraftアイテム変換を使用できます：
+バニラの`/give`コマンドと同じようにアイテムを書くことができます。アイテムコンポーネントを含めます：
 
-    - minecraft:diamond_sword{display:{Lore:["\"A legendary weapon\""]}}
+    - minecraft:diamond_sword[lore=["A legendary weapon"]]
     - minecraft:stone
-    - diamond_chestplate{Enchantments:[{id:mending,lvl:1},{id:protection,lvl:4},{id:unbreaking,lvl:3}]}
+    - diamond_chestplate[enchantments={mending:1,protection:4,unbreaking:3}]
 
 ### 一般的な変換
 
