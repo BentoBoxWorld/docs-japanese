@@ -125,7 +125,7 @@ Greenhouses 1.11.0 で `config.yml` のオプションが 1 つ追加されま�
 
 ### 管理者ハブ { #admin-hub }
 
-*Greenhouses 1.11.0 *
+*Greenhouses 1.11.0 で追加されました。*
 
 引数なしで `/bsbadmin greenhouses` を実行すると、すべての管理者ツールを使える GUI が開きます。コンソールから実行した場合は、これまでどおりヘルプが表示されます。ハブには次のボタンがあります：
 
@@ -148,7 +148,7 @@ Greenhouses 1.11.0 で `config.yml` のオプションが 1 つ追加されま�
 
 ### ゲーム内レシピエディター { #in-game-recipe-editor }
 
-*Greenhouses 1.11.0 *
+*Greenhouses 1.11.0 で追加されました。*
 
 `/bsbadmin greenhouses edit [recipe]`（権限 `[gamemode].greenhouses.admin.edit`）を使うと、`biomes.yml` を編集したりサーバーを再起動したりせずに、バイオームレシピの作成、編集、複製、削除ができます。レシピのあらゆる部分を変更できます：
 
@@ -171,7 +171,7 @@ Greenhouses 1.11.0 で `config.yml` のオプションが 1 つ追加されま�
 
 ### テストグリーンハウスビルダー { #test-greenhouse-builder }
 
-*Greenhouses 1.11.0 *
+*Greenhouses 1.11.0 で追加されました。*
 
 `/bsbadmin greenhouses build <recipe> [x y z] [WxDxH] [keep|clear]`（権限 `[gamemode].greenhouses.admin.build`）は、レシピに合った実際に機能するグリーンハウスを建設して登録します：
 
@@ -217,7 +217,7 @@ NETHER:
 
 ### 生息環境ごとのモブ制限 { #mob-limits-per-habitat }
 
-*Greenhouses 1.11.0 *
+*Greenhouses 1.11.0 で追加されました。*
 
 `moblimit` は 1 体のモブに必要な床ブロックの数ですが、深い海、溶岩湖、飛行するモブには適さない基準です。レシピでは、`biomes.yml` にさらに 3 つの任意のキーを設定できます。各キーはそれぞれ別のモブを数え、値はモブ 1 体あたりのブロック数です：
 

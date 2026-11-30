@@ -51,7 +51,7 @@ BentoBoxは各メニューが初めて使用されたときに、テンプレー
 
 ```yaml
 team_panel:
- title: commands.island.team.gui.titles.team-panel
+  title: commands.island.team.gui.titles.team-panel
 ```
 
 - **すべての言語でテキストを変更する：** ロケールファイル（`plugins/BentoBox/locales/`またはアドオンの`locales`フォルダ）でそのキーを編集します。[言語とメッセージ](../../BentoBox/About/Multilingual.md)を参照してください。
@@ -60,12 +60,12 @@ team_panel:
 ### 背景またはボーダーを変更する { #change-the-background-or-border }
 
 ```yaml
- background:
- icon: GRAY_STAINED_GLASS_PANE
- title: "&b&r" # 名前を表示しない
- border:
- icon: LIGHT_BLUE_STAINED_GLASS_PANE
- title: "&b&r"
+  background:
+    icon: GRAY_STAINED_GLASS_PANE
+    title: "&b&r"     # 名前を表示しない
+  border:
+    icon: LIGHT_BLUE_STAINED_GLASS_PANE
+    title: "&b&r"
 ```
 
 `background`または`border`セクションを削除して、これらのスロットを空にします。`"&b&r"`は名前を持たないアイテムを表示する通常の方法です。Minecraftは常にツールチップを表示するため、完全に非表示にすることはできません。
@@ -75,8 +75,8 @@ team_panel:
 ボタンに`icon`を設定します。データを持つアイテム、ポーション色、プレイヤーの頭を含む任意のアイテムが機能します。[アイテムフォーマット](../../BentoBox/ItemParser.md)を参照してください。
 
 ```yaml
- icon: DIAMOND
- icon: tipped_arrow[potion_contents={custom_color:11546150}]
+      icon: DIAMOND
+      icon: tipped_arrow[potion_contents={custom_color:11546150}]
 ```
 
 `icon`を省略した場合、いくつかのボタンは独自のアイコンを選択します。例えば、チームメニューはプレイヤーの頭を表示し、アイランド作成メニューはアイランドのアイコンを表示します。
@@ -86,11 +86,11 @@ team_panel:
 ボタンは`content`の下の**行**（1～6）と**列**（1～9）で配置されます。ボタンを移動するには、その行番号または列番号を変更します：
 
 ```yaml
- content:
- 1: # 行1
- 1: # 列1
- data:
- type: STATUS
+  content:
+    1:        # 行1
+      1:      # 列1
+        data:
+          type: STATUS
 ```
 
 ### メニューを高くする { #make-a-menu-taller }
@@ -98,8 +98,8 @@ team_panel:
 メニューはボタンを持つ行に合わせて縮小します。空の行でも保持するには、`force-shown`を使用します：
 
 ```yaml
- force-shown: 6 # 常に行1～6を表示
- force-shown: [2, 4] # 常に行2と4を表示
+  force-shown: 6        # 常に行1～6を表示
+  force-shown: [2, 4]   # 常に行2と4を表示
 ```
 
 これは空の行のみを追加します。**ページあたりより多くのアイテムを表示**する（より多くのアイランド、より多くのホーム）には、繰り返しボタンをより多く新しいスロットに追加してください。[アイランド作成メニューを大きくする](Bigger-Create-Island-Menu.md)ページがこれについて詳しく説明しています。
@@ -113,41 +113,41 @@ team_panel:
 すべてのテンプレートは同じ部分を持っています。この短縮された例はアイランド作成メニューに基づいています：
 
 ```yaml
-island_creation_panel: # ファイル名と一致する必要があります
- title: panels.island_creation.title
- type: INVENTORY # INVENTORY（チェスト）、HOPPER（5スロット）、またはDROPPER（9スロット）
- background:
- icon: BLACK_STAINED_GLASS_PANE
- title: "&b&r"
- border:
- icon: BLACK_STAINED_GLASS_PANE
- title: "&b&r"
- force-shown: []
- content:
- 2:
- 2: blueprint_bundle_button # 名前は`reusable`のボタンを参照します
- 3: blueprint_bundle_button
- 3:
- 9: # またはボタンをここに直接定義します
- icon: ARROW
- title: panels.buttons.next.name
- description: panels.buttons.next.description
- data:
- type: NEXT
- actions:
- next:
- click-type: UNKNOWN
- tooltip: panels.tips.click-to-next
- reusable:
- blueprint_bundle_button:
- title: panels.island_creation.buttons.bundle.name
- description: panels.island_creation.buttons.bundle.description
- data:
- type: BUNDLE
- actions:
- select:
- click-type: UNKNOWN
- tooltip: panels.tips.click-to-choose
+island_creation_panel:          # ファイル名と一致する必要があります
+  title: panels.island_creation.title
+  type: INVENTORY               # INVENTORY（チェスト）、HOPPER（5スロット）、またはDROPPER（9スロット）
+  background:
+    icon: BLACK_STAINED_GLASS_PANE
+    title: "&b&r"
+  border:
+    icon: BLACK_STAINED_GLASS_PANE
+    title: "&b&r"
+  force-shown: []
+  content:
+    2:
+      2: blueprint_bundle_button    # 名前は`reusable`のボタンを参照します
+      3: blueprint_bundle_button
+    3:
+      9:                            # またはボタンをここに直接定義します
+        icon: ARROW
+        title: panels.buttons.next.name
+        description: panels.buttons.next.description
+        data:
+          type: NEXT
+        actions:
+          next:
+            click-type: UNKNOWN
+            tooltip: panels.tips.click-to-next
+  reusable:
+    blueprint_bundle_button:
+      title: panels.island_creation.buttons.bundle.name
+      description: panels.island_creation.buttons.bundle.description
+      data:
+        type: BUNDLE
+      actions:
+        select:
+          click-type: UNKNOWN
+          tooltip: panels.tips.click-to-choose
 ```
 
 ### ボタン設定 { #button-settings }
@@ -159,7 +159,7 @@ island_creation_panel: # ファイル名と一致する必要があります
 | `description` | 名前の下の行：テキストまたはロケールキー |
 | `data` | **ボタンが何であるか。** `type`はボタンのタイプを選択します（以下を参照）。いくつかのタイプは追加の設定を取ります。例えば、設定タブボタンの`tab` |
 | `actions` | 各クリックが実行することとそれに追加されるツールチップ行 |
-| `fallback` | このボタンを表示できない場合に代わりに表示する別のボタン。例えば、最後のページのスロットを埋めるものが何も残っていない場合。完全なボタンまたは`reusable`ボタンの名前にすることができます。 |
+| `fallback` | このボタンを表示できない場合に代わりに表示する別のボタン。例えば、最後のページのスロットを埋めるものが何も残っていない場合。完全なボタンまたは`reusable`ボタンの名前にすることができます。BentoBox 3.23.0以降が必要です |
 
 ### 繰り返しボタン（`reusable`） { #repeating-buttons-reusable }
 
@@ -170,13 +170,13 @@ island_creation_panel: # ファイル名と一致する必要があります
 各アクションは名前、クリックタイプ、ツールチップを持っています：
 
 ```yaml
- actions: # チームメニューのメンバーボタン
- kick:
- click-type: SHIFT_RIGHT
- tooltip: commands.island.team.gui.tips.SHIFT_RIGHT.kick
- setowner:
- click-type: SHIFT_LEFT
- tooltip: commands.island.team.gui.tips.SHIFT_LEFT.setowner
+        actions:              # チームメニューのメンバーボタン
+          kick:
+            click-type: SHIFT_RIGHT
+            tooltip: commands.island.team.gui.tips.SHIFT_RIGHT.kick
+          setowner:
+            click-type: SHIFT_LEFT
+            tooltip: commands.island.team.gui.tips.SHIFT_LEFT.setowner
 ```
 
 - `click-type`はMinecraftクリックです：`LEFT`、`RIGHT`、`SHIFT_LEFT`、`SHIFT_RIGHT`、`MIDDLE`、`DROP`など。`UNKNOWN`は任意のクリックを意味します。
@@ -185,7 +185,7 @@ island_creation_panel: # ファイル名と一致する必要があります
 
 ### コマンドボタンと閉じるボタン { #command-and-close-buttons }
 
-次の2つのボタンタイプは、BentoBoxでもアドオンでも、テンプレートを持つ**すべての**メニューで使用できます。
+次の2つのボタンタイプは、BentoBoxでもアドオンでも、テンプレートを持つ**すべての**メニューで使用できます。BentoBox 3.24.0以降が必要です。
 
 | タイプ | 動作 |
 |---|---|
@@ -195,12 +195,12 @@ island_creation_panel: # ファイル名と一致する必要があります
 例えば、別のプラグインのメニューに戻るボタンは次のようになります：
 
 ```yaml
- 9:
- icon: OAK_DOOR
- title: "Back to menu"
- data:
- type: COMMAND
- command: "menu open main"
+      9:
+        icon: OAK_DOOR
+        title: "Back to menu"
+        data:
+          type: COMMAND
+          command: "menu open main"
 ```
 
 `actions`が無い場合は、どのクリックでも動作します。`actions`を指定した場合は、そのクリックタイプだけが動作し、それぞれのツールチップが説明の下に追加されます。`data.command`が無い`COMMAND`ボタンは表示されず、警告がログに記録されます。同じ名前のボタンタイプを独自に持つメニューでは、そのメニュー独自の動作が維持されます。例えばコマンドランクメニューでは、`COMMAND`は引き続きリスト内の1つのコマンドを表します。

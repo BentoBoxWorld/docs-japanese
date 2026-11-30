@@ -67,11 +67,11 @@ biomes.yml の値を変更した場合、**/[admin_command] biomes** を実行�
 
 ### カスタマイズ可能な GUI
 
-このアドオンは BentoBox のカスタマイズ可能な GUI テンプレートを使用しています。カスタマイズをできる限りシンプルにしようとしましたが、一部の機能については説明が必要です。
+BentoBox 1.17 API ではカスタマイズ可能な GUI を実装する機能が導入されました。このアドオンはその機能を使用する最初のアドオンの一つです。カスタマイズをできる限りシンプルにしようとしましたが、一部の機能については説明が必要です。
 BentoBox カスタム GUI の詳細はこちらを参照してください: [カスタム GUI](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "GUI をカスタマイズするにはどうすればいいですか？"
-    アドオンは `/plugins/BentoBox/addons/Biomes` の下に `panels` というディレクトリを作成します。
+    アドオンの GUI をカスタマイズするにはバージョン 2.0 が必要です。これが実装された最初のバージョンです。アドオンは `/plugins/BentoBox/addons/Biomes` の下に `panels` というディレクトリを作成します。
 
     現在カスタマイズできる GUI は 3 つです:
 
@@ -306,7 +306,7 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
 
 ## API
 
-他のプラグインが Biomes アドオンのデータに直接アクセスできます。ただし、アドオンリクエストは依然として多くの依存関係を使用したくないプラグインには良い解決策です。
+Biomes 2.0 と BentoBox 1.17 以降、他のプラグインが Biomes アドオンのデータに直接アクセスできます。ただし、アドオンリクエストは依然として多くの依存関係を使用したくないプラグインには良い解決策です。
 
 ### Maven 依存関係
 
@@ -348,7 +348,9 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
         クラスへのリンク: [BiomeUnlockedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomeUnlockedEvent.java)
 
     !!! summary "追加バージョン"
-        このイベントは Biomes 2.0 バージョン!!! question "変数"
+        このイベントは Biomes 2.0 バージョンで追加されました。
+
+    !!! question "変数"
         - `@NotNull BiomesObject biomesObject` - ロック解除される biomesObject。
         - `@Nullable User user` - biomesObject のロックを解除するユーザー。
         - `@NotNull Island island` - biomesObject のロックが解除されるアイランド。
@@ -380,7 +382,9 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
         クラスへのリンク: [BiomePurchasedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePurchasedEvent.java)
 
     !!! summary "追加バージョン"
-        このイベントは Biomes 2.0 バージョン!!! question "変数"
+        このイベントは Biomes 2.0 バージョンで追加されました。
+
+    !!! question "変数"
         - `@NotNull BiomesObject biomesObject` - 購入される biomesObject。
         - `@NotNull User user` - biomesObject を購入するユーザー。
         - `@NotNull Island island` - biomesObject が購入されるアイランド。
@@ -410,7 +414,9 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
         クラスへのリンク: [BiomePreChangeEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePreChangeEvent.java)
 
     !!! summary "追加バージョン"
-        このイベントは Biomes 2.0 バージョン!!! question "変数"
+        このイベントは Biomes 2.0 バージョンで追加されました。
+
+    !!! question "変数"
         - `@NotNull BiomesObject biomesObject` - 使用される biomesObject。
         - `@Nullable User user` - バイオーム変更をトリガーするユーザー。
         - `@NotNull Island island` - バイオームが変更されるアイランド。
@@ -454,7 +460,9 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
         クラスへのリンク: [BiomeChangedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomeChangedEvent.java)
 
     !!! summary "追加バージョン"
-        このイベントは Biomes 2.0 バージョン!!! question "変数"
+        このイベントは Biomes 2.0 バージョンで追加されました。
+
+    !!! question "変数"
         - `@NotNull BiomesObject biomesObject` - 使用された biomesObject。
         - `@Nullable User user` - バイオーム変更をトリガーしたユーザー。
         - `@NotNull Island island` - バイオームが変更されたアイランド。

@@ -51,11 +51,11 @@
 | `icon` | string | アイコン素材：Bukkit`Material`名（`DIAMOND`）、バニラキー（`minecraft:diamond`）、またはリソースパックカスタムモデルキー。デフォルト`PAPER`。 |
 | `description` | string[] | 選択UIのアイコンの下に表示される伝説行。 |
 | `bedrock` | Vector | アンカーポイント。貼り付けるとき、ブループリント`(0,0,0)`は、`bedrock`が貼り付けターゲットに到達するように変換されます。省略された場合、BentoBoxは自動的に`(xSize/2, ySize/2, zSize/2)`でロード時に作成します。 |
-| `xSize`, `ySize`, `zSize` | integer | コピーした範囲のブロック単位のサイズ（両端のブロックを含む）。BentoBox 3.24.0より前にコピーされたブループリントは、軸によっては1少ない場合があります。 |
+| `xSize`, `ySize`, `zSize` | integer | コピーした範囲のブロック単位のサイズ（両端のブロックを含む）。3.24.0より前にコピーされたブループリントは、軸によっては1少ない場合があります。 |
 | `sink` | boolean | Trueの場合、ブループリントはアンカーの正確なYで貼り付けるのではなく、貼り付け時に表面を見つけるまで下降します。 |
 | `blocks` | Vector-keyed map | プライマリブロック。ブループリント原点に対する位置によってキー（各軸で0..size-1）。[BlueprintBlock](#blueprintblock)を参照。`fill`がある場合、フィルボックス内でここに無い位置にはフィルブロックが置かれます。 |
-| `fill` | [BlueprintBlock](#blueprintblock) | `fillMin`から`fillMax`までのうち、`blocks`にエントリが無いすべての位置にペーストされるブロック。無い場合はフィルなし。[コンパクトなブループリント](#compact-blueprints-fill)を参照。 |
-| `fillMin`, `fillMax` | Vector | フィルボックスの角（両端を含む）。ブループリント原点からの相対位置。`fill`と一緒に存在します。 |
+| `fill` | [BlueprintBlock](#blueprintblock) | 3.24.0以降。`fillMin`から`fillMax`までのうち、`blocks`にエントリが無いすべての位置にペーストされるブロック。無い場合はフィルなし。[コンパクトなブループリント](#compact-blueprints-fill)を参照。 |
+| `fillMin`, `fillMax` | Vector | 3.24.0以降。フィルボックスの角（両端を含む）。ブループリント原点からの相対位置。`fill`と一緒に存在します。 |
 | `attached` | Vector-keyed map | `blocks`の**後に**貼り付けされたブロック。なぜなら彼らはサポートに接着します：たいまつ、はしご、レール、ベッド、ドア、サイン、など。`blocks`と同じ座標慣例。 |
 | `entities` | Vector-keyed map of lists | ブロック位置あたりのスポーンするエンティティ。複数のエンティティは1つのキーを共有することができます。微調整されたブロック内オフセットは[BlueprintEntity](#blueprintentity)に住んでいます。 |
 
@@ -86,13 +86,13 @@
 
 `blocks`に無い位置は、通常「ここはワールドのまま残す」を意味します。ただし`air`でコピーすると範囲内のすべての位置が記録され、その大部分はプレーンな空気（海の中に建てたアイランドなら水）です。
 
-ブループリントの`blocks`がバウンディングボックスの**すべての**位置を埋めている場合、BentoBoxは最も多い*プレーンな*ブロックを`fill`として1回だけ保存し、ボックスの角を`fillMin`と`fillMax`に記録して、それらのブロックを`blocks`から取り除きます。プレーンなブロックとは`blockData`と（任意で）`biome`だけを持つブロックで、サインの文字、インベントリ、スポナー、旗の模様、ItemsAdder IDを持ちません。フィルとバイオームが異なるブロックは`blocks`に残ります。
+3.24.0以降、ブループリントの`blocks`がバウンディングボックスの**すべての**位置を埋めている場合、BentoBoxは最も多い*プレーンな*ブロックを`fill`として1回だけ保存し、ボックスの角を`fillMin`と`fillMax`に記録して、それらのブロックを`blocks`から取り除きます。プレーンなブロックとは`blockData`と（任意で）`biome`だけを持つブロックで、サインの文字、インベントリ、スポナー、旗の模様、ItemsAdder IDを持ちません。フィルとバイオームが異なるブロックは`blocks`に残ります。
 
 フィル付きのブループリントをペーストするには、`fillMin`から`fillMax`までで`blocks`にエントリが無いすべての位置にフィルブロックを置き、その後で通常どおり`blocks`、`attached`、`entities`をペーストします。結果はコンパクト化する前のブループリントと同じです。
 
 - 位置を省いたコピー（`air`なし、または`air nowater`）はフィルを使えません。フィルが、そのまま残すべき場所を上書きしてしまうためです。この場合はフィルなしで書き込まれます。
 - フィルの無いブループリントは以前とまったく同じように読み込まれます。BentoBoxは、範囲が完全に埋まった古いブループリントを読み込み時にメモリ上でコンパクト化し、次に保存するときにコンパクトな形式で書き込みます。
-- BentoBox 3.24.0より前のバージョンはフィルのフィールドを無視するため、古いBentoBoxでコンパクトなブループリントをペーストしないでください。空気や水が欠けます。
+- 3.24.0より前のBentoBoxはフィルのフィールドを無視するため、古いBentoBoxでコンパクトなブループリントをペーストすると空気や水が欠けます。
 
 ```json
 {
@@ -121,8 +121,8 @@
 | フィールド | 型 | 説明 |
 |---|---|---|
 | `blockData` | string | **必須。** Bukkit `BlockData`文字列、つまり`BlockData#getAsString()`の出力—例えば、`minecraft:chest[facing=north,type=single,waterlogged=false]`。 |
-| `signLines` | string[] (≤4) | 前面サインライン。レガシー`§`色コードサポート。サイド固有のフィールド有利に非推奨ですが、まだ書き込みと読み取り。 |
-| `signLines2` | string[] (≤4) | 背面サインライン（デュアルサイドサイン）。 |
+| `signLines` | string[] (≤4) | 前面サインライン。レガシー`§`色コードサポート。1.24.0以降、サイド固有のフィールド有利に非推奨ですが、まだ書き込みと読み取り。 |
+| `signLines2` | string[] (≤4) | 背面サインライン（デュアルサイドサイン、1.24.0で追加）。 |
 | `glowingText` | boolean | サインの前面に光るテキストがあります。 |
 | `glowingText2` | boolean | サインの背面に光るテキストがあります。 |
 | `inventory` | slot map | コンテナコンテンツ（チェスト、バレル、ホッパー、シュルカー、炉、醸造スタンドなど）。キーは文字列化されたスロット指数です。値はYAML符号化されたItemStackです。 |
@@ -170,7 +170,7 @@
 |---|---|---|
 | `type` | string | **必須。** Bukkit `EntityType`名（`VILLAGER`、`ARMOR_STAND`、`ITEM_FRAME`など）。 |
 | `customName` | string | 表示名。レガシー`§`色コードサポート。 |
-| `x`, `y`, `z` | number | 位置セル内でのオフセット（通常`0.0 ≤ v < 1.0`）。ディスプレイエンティティは3つすべてを使用します。それ以外の吊り下げ式でないエンティティは、ブロック内で立っていた高さ`y`（浮いているボート、ハーフブロックの上のモブなど）を記録し、その高さにスポーンします。水平位置は常にセルの中央です。`0`はセルの底にスポーンします。 |
+| `x`, `y`, `z` | number | 位置セル内でのオフセット（通常`0.0 ≤ v < 1.0`）。ディスプレイエンティティは3つすべてを使用します。3.24.0以降、それ以外の吊り下げ式でないエンティティは、ブロック内で立っていた高さ`y`（浮いているボート、ハーフブロックの上のモブなど）を記録し、その高さにスポーンします。水平位置は常にセルの中央です。`0`はセルの底にスポーンします。 |
 | `glowing` | boolean | グロー効果。 |
 | `gravity` | boolean | 重力が適用されるかどうか。 |
 | `visualFire` | boolean | `fireTicks`に関係なく火を描画。 |
@@ -209,7 +209,7 @@
 | `blockDisp` | object | ブロックディスプレイペイロード：[BlueprintBlock](#blueprintblock)として表示されたブロック。 |
 | `itemDisp` | object | アイテムディスプレイペイロード：`item`（YAML符号化ItemStack）と`itemDispTrans`（`ItemDisplayTransform`名：`NONE`、`HEAD`、`GUI`、`GROUND`、`FIXED`、`THIRDPERSON_LEFTHAND`など）。 |
 | `textDisp` | object | テキストディスプレイペイロード—下記を参照。 |
-| `itemFrame` | object | アイテムフレームペイロード：`item`（YAML符号化ItemStack）、`rotation`（Bukkit`Rotation`名）、`isFixed`、`isVisible`、`dropChance`（0.0–1.0）。 |
+| `itemFrame` | object | アイテムフレームペイロード（3.2.6以降）：`item`（YAML符号化ItemStack）、`rotation`（Bukkit`Rotation`名）、`isFixed`、`isVisible`、`dropChance`（0.0–1.0）。 |
 
 TextDisplayペイロードフィールド：`text`（レガシー`§`コード許可）、`alignment`（`CENTER`/`LEFT`/`RIGHT`）、`bgColor`（カラーオブジェクト）、`face`（`BlockFace`名）、`lWidth`（ラップライン幅、ピクセル）、`opacity`（署名バイト、−1 = デフォルト）、`isShadowed`、`isSeeThrough`、`isDefaultBg`。
 
