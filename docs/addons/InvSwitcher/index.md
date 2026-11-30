@@ -14,7 +14,7 @@
 * 経験値
 * 体力
 * ゲームモード（クリエイティブ、サバイバルなど）
-* 所持金（ワールドごとの経済、1.18.0 で追加 — **1.19.3 以降はデフォルトで無効**、`options.money: true` で有効化）
+* 所持金（ワールドごとの経済、**デフォルトで無効**、`options.money: true` で有効化）
 
 ## 使い方
 
@@ -78,10 +78,10 @@ worlds:
 - caveblock-world
 - poseidon_world
 - stranger_world
-- skygrid-world     # 1.19.2 でデフォルト設定に追加
-- raft_world        # 1.19.2 で追加
-- brix_world        # 1.19.2 で追加
-- parkour_world     # 1.19.2 で追加
+- skygrid-world
+- raft_world
+- brix_world
+- parkour_world
 - tradewinds_world
 ```
 
@@ -102,8 +102,8 @@ options:
   experience: true
   ender-chest: true
   statistics: true
-  money: false         # ワールドごとの所持金（1.18.0 で追加）。1.19.3 以降はデフォルトで無効。Vault が必要です。
-  # Per-island inventory switching (added in 1.17.0)
+  money: false         # ワールドごとの所持金。Vault が必要です。
+  # Per-island inventory switching
   # The world-level option must also be true for the island option to take effect.
   islands:
     active: true       # Enable per-island switching overall
@@ -115,14 +115,14 @@ options:
     experience: false
     ender-chest: true
     statistics: false
-    money: false       # アイランドごとの財布（1.18.0 で追加）。false の場合はワールドごとの所持金のみ。
+    money: false       # アイランドごとの財布。false の場合はワールドごとの所持金のみ。
 ```
 
 `islands.active: true` に設定すると、複数のアイランドを所有するプレイヤーがゲームモードワールドごとだけでなく、アイランドごとに別々のインベントリ（およびその他の要素）を維持できます。
 
 ### 経済
 
-1.18.0 で追加。**1.19.3 以降はデフォルトで無効** — `config.yml` で `options.money: true` でオプトインしない限り InvSwitcher は自身を Vault 経済プロバイダーとして登録しません。有効にすると、InvSwitcher は自身を Vault の経済プロバイダーとして登録し、**切り替えられる各ワールドごとに別々の残高**を保持します。取引（ショップでの売買、`/pay`、ジョブなど）は、対象のプレイヤーがオフラインでも別のワールドにいても、その取引が属するワールドの残高に振り分けられます。InvSwitcher が管理しないワールドは既存の経済プラグイン（例：EssentialsX）に引き渡され、他に経済プラグインがなければ InvSwitcher がすべてのワールドを自分で処理します。
+**デフォルトで無効** — `config.yml` で `options.money: true` でオプトインした場合のみ InvSwitcher は自身を Vault 経済プロバイダーとして登録します。有効にすると、InvSwitcher は自身を Vault の経済プロバイダーとして登録し、**切り替えられる各ワールドごとに別々の残高**を保持します。取引（ショップでの売買、`/pay`、ジョブなど）は、対象のプレイヤーがオフラインでも別のワールドにいても、その取引が属するワールドの残高に振り分けられます。InvSwitcher が管理しないワールドは既存の経済プラグイン（例：EssentialsX）に引き渡され、他に経済プラグインがなければ InvSwitcher がすべてのワールドを自分で処理します。
 
 !!! warning "Vault が必要"
     ワールドごとの所持金には [Vault](https://www.spigotmc.org/resources/vault.34315/) プラグインが必要です。別途の経済プラグインは任意です — InvSwitcher が唯一の経済になることもできます。**Bank** アドオンを使用している場合、アイランドの財布もワールドごとになります。
@@ -142,7 +142,7 @@ economy:
 
 ## コマンド
 
-1.18.0 で追加。管理対象の各ゲームモードは、そのゲームモードのワールドに限定された独自の経済コマンドを取得します。そのため、どこにいても `/bsb balance` は BSkyBlock の残高を、`/ai balance` は AcidIsland の残高を表示します。
+ワールドごとの経済が有効な場合、管理対象の各ゲームモードは、そのゲームモードのワールドに限定された独自の経済コマンドを取得します。そのため、どこにいても `/bsb balance` は BSkyBlock の残高を、`/ai balance` は AcidIsland の残高を表示します。
 
 !!! tip
     `[player_command]` と `[admin_command]` は、使用しているゲームモードによって異なるコマンドです。
@@ -168,7 +168,7 @@ economy:
 !!! tip
     `[gamemode]` はゲームモードによって異なるプレフィックスです — 例えば `bskyblock.invswitcher.balance`。
 
-経済コマンドは `options.money` が有効で Vault がインストールされている場合にのみ登録されるため、これらの権限はワールドごとの経済が実行されているサーバーでのみ関係があります。*（1.19.2 以降は `addon.yml` で宣言されています — それ以前はノードが登録されていなかったため、コマンドは全員に拒否されていました。）*
+経済コマンドは `options.money` が有効で Vault がインストールされている場合にのみ登録されるため、これらの権限はワールドごとの経済が実行されているサーバーでのみ関係があります。
 
 === "プレイヤー権限"
     - `[gamemode].invswitcher.balance` - (デフォルト: `true`) - プレイヤーが `balance` コマンドを使用できます。

@@ -84,16 +84,16 @@ ControlPanel は 2 つのファイルを使用します:
     ```
 
 ??? note "template-file"
-    （**1.16.1+**）コントロールパネルのインポート元となるテンプレートファイルです。パネルが最初に作成されるときに読み込まれ、`/{admin} bentobox reload` のたびに再読み込みされるため、編集してリロードすれば変更が反映されます。アドオンフォルダ（`plugins/BentoBox/addons/ControlPanel/`）内に存在する必要があります。リロード、管理者の `import` コマンド、初回作成のいずれもこの設定に従うため、アドオンに独自のファイルを指定できます。
+    コントロールパネルのインポート元となるテンプレートファイルです。パネルが最初に作成されるときに読み込まれ、`/{admin} bentobox reload` のたびに再読み込みされるため、編集してリロードすれば変更が反映されます。アドオンフォルダ（`plugins/BentoBox/addons/ControlPanel/`）内に存在する必要があります。リロード、管理者の `import` コマンド、初回作成のいずれもこの設定に従うため、アドオンに独自のファイルを指定できます。
 
     デフォルト: `controlPanelTemplate.yml`
 
 ### controlPanelTemplate.yml
 
-このファイルは全てのコントロールパネルとそのボタンを定義します。編集後、`/{admin} bentobox reload`（**1.16.1+**）または `/{admin} cp import` を実行して変更を読み込みます。
+このファイルは全てのコントロールパネルとそのボタンを定義します。編集後、`/{admin} bentobox reload` または `/{admin} cp import` を実行して変更を読み込みます。
 
-!!! warning "リロードで保存済みパネルが置き換えられます（1.16.1+）"
-    パネルは BentoBox のデータベースに保存されており、1.16.1 より前のテンプレートは一度だけの初期データでした。テンプレートを編集して `bbox reload` を実行しても、`cp import` も実行しない限り何も起こりませんでした。**1.16.1** 以降、リロードのたびに有効な各ゲームモードの保存済みパネルが消去され、テンプレートファイルから再インポートされます。テンプレートから*削除した*パネルも消え、データベースにのみ存在していたものは失われます — 変更はすべてテンプレートファイルに残してください。
+!!! warning "リロードで保存済みパネルが置き換えられます"
+    パネルは BentoBox のデータベースに保存されています。リロードのたびに有効な各ゲームモードの保存済みパネルが消去され、テンプレートファイルから再インポートされます。テンプレートから*削除した*パネルも消え、データベースにのみ存在していたものは失われます — 変更はすべてテンプレートファイルに残してください。
 
 #### パネル構造
 
@@ -323,12 +323,12 @@ panel-list:
     ```
 
 ??? tip "変更後のリロード"
-    `controlPanelTemplate.yml` を編集した後、`/{admin} bentobox reload` を実行します（**1.16.1** からはテンプレートが再インポートされます）。または `/{admin} cp import` でインポートします。`config.yml` に変更を加えた場合も `/{admin} bentobox reload` を使用してください。
+    `controlPanelTemplate.yml` を編集した後、`/{admin} bentobox reload` を実行します（テンプレートが再インポートされます）。または `/{admin} cp import` でインポートします。`config.yml` に変更を加えた場合も `/{admin} bentobox reload` を使用してください。
 
 ## よくある質問
 
 ??? question "ControlPanel を変更するにはどうすればいいですか？"
-    ControlPanel はパネルをデータベースに保存しますが、テンプレートファイルを通じて編集します。`controlPanelTemplate.yml` に変更を加えた後、`/{admin} bentobox reload`（**1.16.1+**）を実行するか、`/{admin} controlpanel import` でインポートします。追加のテンプレートファイルを作成して名前でインポートすることもできます: `/{admin} controlpanel import myPanels`。または、`template-file` 設定オプションで独自のファイルを指定できます。
+    ControlPanel はパネルをデータベースに保存しますが、テンプレートファイルを通じて編集します。`controlPanelTemplate.yml` に変更を加えた後、`/{admin} bentobox reload` を実行するか、`/{admin} controlpanel import` でインポートします。追加のテンプレートファイルを作成して名前でインポートすることもできます: `/{admin} controlpanel import myPanels`。または、`template-file` 設定オプションで独自のファイルを指定できます。
 
 ??? question "ユーザーごとに異なるパネルを設定できますか？"
     はい。テンプレートファイルで複数のパネルを定義し、それぞれに異なる `permission` サフィックスを付けます。その後、プレイヤーに対応する権限（例: `bskyblock.controlpanel.panel.vip`）を割り当てます。特定のパネル権限を持たないプレイヤーには `defaultPanel: true` のマークが付いたパネルが表示されます。

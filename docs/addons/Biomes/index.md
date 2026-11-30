@@ -67,11 +67,11 @@ biomes.yml の値を変更した場合、**/[admin_command] biomes** を実行�
 
 ### カスタマイズ可能な GUI
 
-BentoBox 1.17 API ではカスタマイズ可能な GUI を実装する機能が導入されました。このアドオンはその機能を使用する最初のアドオンの一つです。カスタマイズをできる限りシンプルにしようとしましたが、一部の機能については説明が必要です。
+このアドオンは BentoBox のカスタマイズ可能な GUI テンプレートを使用しています。カスタマイズをできる限りシンプルにしようとしましたが、一部の機能については説明が必要です。
 BentoBox カスタム GUI の詳細はこちらを参照してください: [カスタム GUI](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "GUI をカスタマイズするにはどうすればいいですか？"
-    アドオンの GUI をカスタマイズするにはバージョン 2.0 が必要です。これが実装された最初のバージョンです。アドオンは `/plugins/BentoBox/addons/Biomes` の下に `panels` というディレクトリを作成します。
+    アドオンは `/plugins/BentoBox/addons/Biomes` の下に `panels` というディレクトリを作成します。
 
     現在カスタマイズできる GUI は 3 つです:
 
@@ -306,7 +306,7 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
 
 ## API
 
-Biomes 2.0 と BentoBox 1.17 以降、他のプラグインが Biomes アドオンのデータに直接アクセスできます。ただし、アドオンリクエストは依然として多くの依存関係を使用したくないプラグインには良い解決策です。
+他のプラグインが Biomes アドオンのデータに直接アクセスできます。ただし、アドオンリクエストは依然として多くの依存関係を使用したくないプラグインには良い解決策です。
 
 ### Maven 依存関係
 
@@ -347,9 +347,6 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
 
         クラスへのリンク: [BiomeUnlockedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomeUnlockedEvent.java)
 
-    !!! summary "追加バージョン"
-        このイベントは Biomes 2.0 バージョンで追加されました。
-
     !!! question "変数"
         - `@NotNull BiomesObject biomesObject` - ロック解除される biomesObject。
         - `@Nullable User user` - biomesObject のロックを解除するユーザー。
@@ -381,9 +378,6 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
 
         クラスへのリンク: [BiomePurchasedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePurchasedEvent.java)
 
-    !!! summary "追加バージョン"
-        このイベントは Biomes 2.0 バージョンで追加されました。
-
     !!! question "変数"
         - `@NotNull BiomesObject biomesObject` - 購入される biomesObject。
         - `@NotNull User user` - biomesObject を購入するユーザー。
@@ -412,9 +406,6 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
         このイベントは情報提供のみです。キャンセルできません。
 
         クラスへのリンク: [BiomePreChangeEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePreChangeEvent.java)
-
-    !!! summary "追加バージョン"
-        このイベントは Biomes 2.0 バージョンで追加されました。
 
     !!! question "変数"
         - `@NotNull BiomesObject biomesObject` - 使用される biomesObject。
@@ -458,9 +449,6 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
         このイベントは情報提供のみです。キャンセルできません。
 
         クラスへのリンク: [BiomeChangedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomeChangedEvent.java)
-
-    !!! summary "追加バージョン"
-        このイベントは Biomes 2.0 バージョンで追加されました。
 
     !!! question "変数"
         - `@NotNull BiomesObject biomesObject` - 使用された biomesObject。
@@ -506,8 +494,7 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
 
 ### アドオンリクエストハンドラー
 
-BentoBox 1.17 以前は、アドオンのロードに使用するクラスローダーの問題で BentoBox 環境外からのデータアクセスに問題がありました。
-これはデータが他のアドオンからのみアクセス可能だったことを意味します。しかし BentoBox が PlAddon 機能を実装したため、リクエストハンドラーはもはや必要ありません。
+アドオンは Pladdon として読み込まれるため、プラグインはアドオンの API を直接使用できます。リクエストハンドラーはオプションですが、依存関係を追加したくないプラグイン用に残されています。
 
 
 === "biome-data"

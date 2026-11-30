@@ -209,8 +209,8 @@ holograms:
 
 ## フェーズの順序と長さ — `phases_index.yml`
 
-!!! new "AOneBlock 1.26.0 以降"
-    フェーズの順序と長さは、ファイル名またはトップレベルキーから取得され**ません**。`phases_index.yml`が情報源です。
+!!! note "フェーズ順序はインデックスから来る"
+    フェーズの順序と長さは、ファイル名またはトップレベルキーから取得されません。`phases_index.yml`が情報源です。
 
 ```yaml
 phases:
@@ -264,7 +264,7 @@ gotoAtEnd: 0
   end-commands: [ ... ]
   end-commands-first-time: [ ... ]
   requirements: { ... }
-  finale: { ... }             # フェーズを終わらせるボス（オプション、1.29.0+）
+  finale: { ... }             # フェーズを終わらせるボス（オプション）
 ```
 
 === "name"
@@ -333,9 +333,7 @@ end-commands-first-time:
 
 ## フェーズフィナーレ — フェーズを終わらせるボス { #phase-finales-the-boss-that-ends-a-phase }
 
-*AOneBlock 1.29.0 で追加されました。*
-
-`finale:` セクションのあるフェーズは、ボス戦で終わります。フェーズの最後のブロックを掘ると、魔法ブロックが封印され、その上にボスが出現します。ボスを倒すまでフェーズは変わりません。`finale:` セクションのないフェーズは、これまでどおりに終わります。
+`finale:` セクションのあるフェーズは、ボス戦で終わります。フェーズの最後のブロックを掘ると、魔法ブロックが封印され、その上にボスが出現します。ボスを倒すまでフェーズは変わりません。`finale:` セクションのないフェーズは次のフェーズに進みます。
 
 ```yaml
   finale:
@@ -369,17 +367,17 @@ end-commands-first-time:
 | オプション | 内容 | デフォルト |
 |---|---|---|
 | `boss` | ボスの `EntityType`。`GIANT` はバニラでは AI を持ちませんが、AOneBlock が AI を与えます（Paper が必要）。`mythic-boss` を使う場合は、オプションの代替になります | 必須（`mythic-boss` を設定した場合を除く） |
-| `mythic-boss` | 代わりにボスとして使う [MythicMobs](#mythicmobs-bosses-and-minions) のモブタイプ（1.30.0+） | なし |
-| `mythic-level` | MythicMobs のボスと `mythic-minions` のレベル（1.30.0+） | `1` |
+| `mythic-boss` | 代わりにボスとして使う [MythicMobs](#mythicmobs-bosses-and-minions) のモブタイプ | なし |
+| `mythic-level` | MythicMobs のボスと `mythic-minions` のレベル | `1` |
 | `name` | 表示名。MiniMessage またはレガシーの `&` コード。`mythic-boss` にも設定してください。設定しないとボスバーにタイプ ID が表示されます | モブの名前 |
-| `health` | 基本の最大体力。`0` にするとモブ本来の体力のままになります（1.30.0+）。`spigot.yml` の `settings.attribute.maxHealth` を上げない限り、サーバーの上限は 1024 です | `100`（`mythic-boss` の場合は `0`） |
+| `health` | 基本の最大体力。`0` にするとモブ本来の体力のままになります。`spigot.yml` の `settings.attribute.maxHealth` を上げない限り、サーバーの上限は 1024 です | `100`（`mythic-boss` の場合は `0`） |
 | `scale` | 大きさの倍率。`1` が通常サイズ | `1`（`mythic-boss` の場合はモブ本来の大きさ） |
 | `damage` | 攻撃ダメージ。省略するか `0` にするとモブ本来の値 | モブ本来の値 |
 | `speed` | 移動速度。省略するか `0` にするとモブ本来の値 | モブ本来の値 |
 | `void-respawn` | `true`：奈落に落とされたボスが魔法ブロックに戻ります。`false`：奈落でボスが死に、勝利として扱われます | `true` |
 | `warning` | フェーズ終了の何ブロック前から予兆を始めるか。`0` で予兆なし | `20` |
 | `minions` | ボスと一緒に出現するモブ。`TYPE: count` の形式 | なし |
-| `mythic-minions` | ボスと一緒に出現する MythicMobs のモブ。`type: count` の形式。`mythic-level` が使われます（1.30.0+） | なし |
+| `mythic-minions` | ボスと一緒に出現する MythicMobs のモブ。`type: count` の形式。`mythic-level` が使われます | なし |
 | `drops` | ボスが死んだときに落とすアイテム。`MATERIAL: amount` の形式 | なし |
 | `commands` | ボスを倒すたびに実行されるコマンド。プレフィックスとプレースホルダーは [`end-commands`](#commands-on-phase-change) と同じです | なし |
 | `first-time-commands` | そのアイランドが初めてボスを倒したときだけ実行されるコマンド | なし |
@@ -387,8 +385,6 @@ end-commands-first-time:
 同梱の [`0_plains.yml`](https://github.com/BentoBoxWorld/AOneBlock/blob/master/src/main/resources/phases/0_plains.yml) には、すべてのオプションの説明がコメントとして書かれています。サーバー上のコピーは作成時のコメントのままなので、後のバージョンで追加されたオプションは同梱のファイルで確認してください。
 
 ### MythicMobs のボスと手下 { #mythicmobs-bosses-and-minions }
-
-*AOneBlock 1.30.0 で追加されました。*
 
 MythicMobs プラグインがインストールされていれば、フィナーレのボスに自分の MythicMobs のモブを使い、手下にも MythicMobs のモブを使えます。BentoBox が自動的に MythicMobs と連携するので、有効にする設定はありません。
 
@@ -517,7 +513,7 @@ custom-blocks:
 | `mythic-mob` | BentoBoxのフックを通してMythicMobをスポーンさせます。 | MythicMobsプラグイン |
 | `itemsadder` | [ItemsAdder](https://itemsadder.devs.beer/)からのブロック。 | ItemsAdderプラグイン |
 | `nexo` | [Nexo](https://polymart.org/resource/nexo.6901)からのブロック。 | Nexoプラグイン |
-| `craftengine` | [CraftEngine](https://github.com/Xiao-MoMi/craft-core)からのブロック。 | CraftEngineプラグイン、BentoBox 3.15.0+ |
+| `craftengine` | [CraftEngine](https://github.com/Xiao-MoMi/craft-core)からのブロック。 | CraftEngineプラグイン |
 
 カスタムブロックは`fixedBlocks`でも使用でき、マテリアル名の代わりにオブジェクトとして：
 
