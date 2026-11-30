@@ -56,11 +56,11 @@ CauldronWitchery アドオンには、魔法の杖をデータベースにイン
 
 ## カスタマイズ可能な GUI
 
-BentoBox 1.17 API ではカスタマイズ可能な GUI を実装する機能が導入されました。このアドオンはその機能を使用する最初のアドオンの一つです。カスタマイズをできる限りシンプルにしようとしましたが、一部の機能については説明が必要です。
+このアドオンは BentoBox のカスタマイズ可能な GUI テンプレートを使用しています。カスタマイズをできる限りシンプルにしようとしましたが、一部の機能については説明が必要です。
 BentoBox カスタム GUI の詳細はこちらを参照してください: [カスタム GUI](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "GUI をカスタマイズするにはどうすればいいですか？"
-    アドオンの GUI をカスタマイズするにはバージョン 2.0 が必要です。これが実装された最初のバージョンです。アドオンは `/plugins/BentoBox/addons/CauldronWitchery` の下に `panels` というディレクトリを作成します。
+    アドオンは `/plugins/BentoBox/addons/CauldronWitchery` の下に `panels` というディレクトリを作成します。
 
     現在カスタマイズできる GUI は 2 つです:
 

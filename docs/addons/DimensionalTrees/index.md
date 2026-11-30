@@ -10,7 +10,7 @@
 
 最新の `config.yml` は[こちら](https://github.com/BentoBoxWorld/DimensionalTrees/blob/develop/src/main/resources/config.yml)で確認できます。
 
-各マテリアルのスロット（`logs` / `leaves`）には、単一の文字列ではなく **`material: weight` の重み付きマップ** を指定できるようになりました。重みの合計がちょうど 100 なら、その値どおりの確率で適用されます。100 を超えると比例配分され、100 未満なら残りはそのまま AIR として残ります。どちらの場合も、起動時に警告ログが出力されます。
+各マテリアルのスロット（`logs` / `leaves`）は **`material: weight` の重み付きマップ** を受け付けます。重みの合計がちょうど 100 なら、その値どおりの確率で適用されます。100 を超えると比例配分され、100 未満なら残りはそのまま AIR として残ります。どちらの場合も、起動時に警告ログが出力されます。
 
 ```yaml
 nether:

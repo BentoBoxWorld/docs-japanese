@@ -28,7 +28,6 @@
 **コマンド**: `/[player command] border`  
 **説明**: ボーダーのオン/オフを切り替えます。  
 **権限**: `[gamemode].border.toggle`。デフォルト: `op`。  
-**注意**: バージョン 3.0.0 以降は権限が必要です。  
 
 ### border type {...}
 **コマンド**: `/[player command] border type {barrier | vanilla}`  
@@ -49,8 +48,8 @@
 さらに、それぞれの色に個別の権限が必要です: `[gamemode].border.color.red`、`[gamemode].border.color.green`、`[gamemode].border.color.blue`（または全色に `[gamemode].border.color.*`）。デフォルト: `op`。  
 **例**: `/[player command] border color green`  
 
-!!! warning "4.8.5 での権限変更"
-    `[gamemode].border.color` は 4.8.5 より前は宣言されていなかったため、暗黙のうちに op 限定にフォールバックしており、通常のプレイヤーは色コマンドをまったく実行できませんでした。現在はデフォルト `true` で宣言されています。
+!!! warning "4.8.5 以前からのアップグレード"
+    `[gamemode].border.color` は 4.8.5 より前は宣言されていなかったため、op 限定にフォールバックしていました。現在はデフォルト `true` で宣言されているため、通常のプレイヤーは色コマンドを実行できるようになりました（拒否しない限り）。
 
     宣言されていたノード `[gamemode].bordertype` も、コマンドが実際に確認しているノードである `[gamemode].border.bordertype` に改名されました。LuckPerms（などの権限プラグイン）で `[gamemode].bordertype` を許可または拒否していた場合は、ルールを更新してください — 古いノードは実際には何の効果もありませんでした。
 

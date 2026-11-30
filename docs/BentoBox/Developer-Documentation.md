@@ -21,9 +21,7 @@ JavaDocsはこちら：[https://javadocs.bentobox.world](https://ci.codemc.io/jo
 
 # キャンセル可能なプレイヤーリセットイベント
 
-*BentoBox 3.17.0 で追加。*
-
-プレイヤーがチームを離れたり、アイランドがリセットされたりすると、BentoBox は各ゲームモードの `island.reset.on-leave` 設定に応じて、インベントリ・エンダーチェスト・所持金・体力・空腹度・経験値をクリアし、テイムした動物を野生に戻すことがあります。これらの各リセット動作は、実行**前**に**キャンセル可能な**イベントを発火するようになり、アドオンは「全部か無か」ではなく個々のリセットに拒否権を行使できます。リスナーがイベントをキャンセルすると、BentoBox はその動作をスキップします。
+プレイヤーがチームを離れたり、アイランドがリセットされたりすると、BentoBox は各ゲームモードの `island.reset.on-leave` 設定に応じて、インベントリ・エンダーチェスト・所持金・体力・空腹度・経験値をクリアし、テイムした動物を野生に戻すことがあります。これらの各リセット動作は、実行**前**に**キャンセル可能な**イベントを発火するため、アドオンは「全部か無か」ではなく個々のリセットに拒否権を行使できます。リスナーがイベントをキャンセルすると、BentoBox はその動作をスキップします。
 
 これらのイベントは `world.bentobox.bentobox.api.events.player` にあります:
 
@@ -63,8 +61,6 @@ PlayerEvent.builder()
 
 # モーダルダイアログ { #modal-dialogs }
 
-*BentoBox 3.21.0 で追加されました。*
-
 `world.bentobox.bentobox.api.dialogs` は Paper のモーダルダイアログシステムをラップしたもので、**Minecraft 26 以降**が必要です。ダイアログは Panels API と並び立つ存在です。パネルはプレイヤーがクリックして閉じられるインベントリですが、ダイアログはプレイヤーが必ず答えなければならないモーダルです。コアはこれをコマンドの確認、`/island go` の行き先ピッカー、チーム招待、初回参加時のゲームモード選択に使用しています。
 
 | クラス | 用途 |
@@ -99,8 +95,6 @@ new DialogBuilder()
 
 ## ダイアログフォーム { #dialog-forms }
 
-*BentoBox 3.24.0で追加されました。*
-
 ダイアログには入力フィールドを置くことができます。`DialogBuilder.input(DialogField)`で追加し、プレイヤーが入力した内容は、送信ボタンに渡される`DialogResponse`から読み取ります。
 
 | クラス | 目的 |
@@ -127,8 +121,6 @@ new DialogBuilder()
 `DialogBuilder`には、本文にアイテムを表示する`body(ItemStack, Component)`、ボタンが1つだけのメッセージを表示する`notice(DialogButton)`、クリック後にクライアントが行う動作を選ぶ`afterAction(AfterAction)`も追加されました。既存のダイアログAPIは変更されていません。
 
 # ページ付きパネルと値ピッカー { #paged-panels-and-value-pickers }
-
-*BentoBox 3.24.0で追加されました。*
 
 1つのインベントリに収まらないリストのために、Panels API（`world.bentobox.bentobox.api.panels`）に2つの機能が追加されました。
 
