@@ -1,4 +1,4 @@
-アドオンはBentoBoxを特別なものにしています。ゲームモードとそのユーティリティ機能を提供します。
+アドオンはBentoBoxを特別にします。ゲームモードとユーティリティ機能を提供します。
 
 いくつかの人気ゲームモードが含まれています：
 * [**BSkyBlock**](https://github.com/BentoBoxWorld/BSkyBlock): Skyblock！
@@ -8,7 +8,7 @@
 * [**CaveBlock**](https://github.com/BentoBoxWorld/CaveBlock): 地下で生きてみよう！
 * [**SkyGrid**](https://github.com/BentoBoxWorld/SkyGrid): 散らばったブロックで作られたワールドでサバイバル — 何という冒険！
 
-また、以下のような素晴らしい新機能をもたらす公式アドオンもあります：
+そのほか、公式アドオンには以下のような便利な機能を追加するものがあります：
 * [**Level**](https://github.com/BentoBoxWorld/Level): 島レベルを計算してトップ10を表示します。
 * [**Challenges**](https://github.com/BentoBoxWorld/Challenges): プレイヤーに達成すべきチャレンジを与えます。
 * [**WarpSigns**](https://github.com/BentoBoxWorld/addon-welcomewarpsigns): プレイヤーがワープサインを設置して他のプレイヤーの島を訪問できます。
@@ -24,8 +24,8 @@
 
 # アドオンのインストール
 
-まず、サーバーに追加したいアドオンをダウンロードする必要があります。公式のものは[BentoBoxWorldのリポジトリリスト](https://github.com/BentoBoxWorld)（上記リンク）で見つけられ、`Releases`タブからダウンロードできます（**テストされていない**開発ビルドは[Jenkins](https://ci.codemc.io/job/BentoBoxWorld/)から）。
+サーバーに追加したいアドオンをダウンロードしてください。公式アドオンは[BentoBoxWorldのリポジトリ一覧](https://github.com/BentoBoxWorld)（上のリンク）にあり、`Releases`タブからダウンロードできます。**テストされていない**開発ビルドは[Jenkins](https://ci.codemc.io/job/BentoBoxWorld/)からダウンロードできます。
 
-必要なものをすべてダウンロードしたら、それらを`plugins\BentoBox\addons`フォルダに入れ、サーバーを起動して設定ファイルとフォルダが作成されるのを待ち、最後にサーバーに支障をきたすことなく編集できるようにシャットダウンします。
+すべてダウンロードしたら、`plugins\BentoBox\addons`フォルダに置いて、サーバーを起動し、設定ファイルが生成されるまで待ちます。その後、サーバーを停止して設定を編集してください。
 
-アドオンが使用しているBentoBoxのバージョンと互換性がない場合があることに注意してください。公式アドオンは**常に**サポートするバージョンの明確な説明とともに提供されます。ただし、更新なしに新しいバージョンをサポートすることが多いことに注意してください。
+アドオンがBentoBoxバージョンと互換性がない場合があります。公式アドオンには**必ず**対応バージョンが明記されていますが、更新なしで新しいバージョンに対応していることも多いです。

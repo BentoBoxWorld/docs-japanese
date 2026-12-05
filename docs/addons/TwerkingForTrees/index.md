@@ -1,6 +1,6 @@
 # TwerkingForTrees
 
-**TwerkingForTrees** はプレイヤーがトワークすることで木を速く育てることができます。
+**TwerkingForTrees** で、プレイヤーがトワークして木を速く育てられます。
 
 作成・メンテナンス: [tastybento](https://github.com/tastybento)
 

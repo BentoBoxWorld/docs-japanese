@@ -1,27 +1,27 @@
 # BentoBox永続メタデータAPI
 
-BentoBoxには、ユーザー、プレイヤー、または島にメタデータを永続的に保存できる永続メタデータAPIがあります。
-これにより、独自のデータベースストレージを処理する必要のないアドオンが、代わりにこのAPIを使用してデータを保存できます。
-例えば、Borderアドオンはユーザーの境界がオンかオフかを記録するシンプルなbooleanを保存するだけでよいです。これをデータベーステーブルに保存するのはオーバーキルなので、代わりにアドオンはこのbooleanをUserクラスを通じてPlayerオブジェクトに配置できます。
+BentoBoxでは、ユーザー、プレイヤー、島にメタデータを永続的に保存できます。
+独自のデータベースを作らず、このAPIでデータを保存できるアドオンもあります。
+たとえば Borderアドオンは、ユーザーが境界表示をオンにしているかオフかを示すbooleanを保存するだけです。これをデータベーステーブルに入れるのは無駄なので、ユーザークラス経由で Playerオブジェクトにメタデータとして置けます。
 
 ## クイック例
 
 ### メタデータの設定
-文字列キーと保存したいオブジェクトを持つ新しい`MetaDataValue`を提供することでメタデータを設定します。
+文字列キーと、保存したいオブジェクトを持つ新しい`MetaDataValue`を渡してメタデータを設定します。
 ```
 // Place a boolean tag on the user with the value of true and name it Border_state
 user.putMetaData("Border_state", new MetaDataValue(true));
 ```
 
 ### メタデータの確認
-メタデータは文字列キーを提供することで読み取られます。戻り値は存在するかどうかを確認できる`Optional`です。
+メタデータは文字列キーで読み込みます。戻り値は`Optional`なので、存在するかどうかを確認できます。
 ```
 // Check if the user has the metadata called Border_state
 boolean on = user.getMetaData("Border_state").map(md -> md.asBoolean()).orElse(false);
 ```
 
-`getMetaData`は`Optional`を返すことを覚えておいてください。メタデータキーをチェックして存在しない場合は`Optional.empty()`が返されます。
-タグが存在するかどうかを明示的に確認したい場合は`isPresent()`を使用してください：
+`getMetaData`は`Optional`を返します。存在しないキーを確認すると`Optional.empty()`が返されます。
+存在チェックだけしたいなら`isPresent()`を使います。
 
 ```
 if (user.getMetaData("My_key").isPresent()) {
@@ -31,25 +31,25 @@ if (user.getMetaData("My_key").isPresent()) {
 }
 ```
 
-もちろん、`ifPresent()`メソッドを使用してこのようなアクションを実行することもできます：
+`ifPresent()`メソッドを使うこともできます：
 
 ```
 user.getMetaData("My_key").ifPresent(key -> System.out.println("Your key value is " + key.asInt()));
 ```
 
-ただし、通常は値を取得して何かをしたいので、`map()`と`orElse()`の構文が最も便利です。
+通常は値を取得して処理したいなら、`map()`と`orElse()`を使うのが一番便利です。
 
 ### メタデータの削除
-メタデータはキーによって島またはユーザーから削除できます。
+キーを指定して島またはユーザーからメタデータを削除します。
 
-例：
+例:
 ```
 island.removeMetaData("Bank_balance");
 ```
-データが実際に削除されたか確認したい場合、`removeMetaData`は削除されたデータの`MetaDataValue`を返すか、存在しなかった場合は`Optional.empty()`/`null`を返します。
+削除されたかどうかを確認したい場合、`removeMetaData`は削除されたデータの`MetaDataValue`を返します。存在しなかった場合は`Optional.empty()`か`null`を返します。
 
 ## サポートされる値
-以下のタイプのメタデータを保存できます：
+以下の型でメタデータを保存できます。
 
 * String
 * Integer
@@ -61,8 +61,8 @@ island.removeMetaData("Bank_balance");
 * Boolean
 
 ## ゲッター
-タイプを指定せずにデータを保存できますが、データを取得する際は正しいゲッターを使用する必要があります。
-使用しない場合、データは`null`になります。ゲッターは以下の通りです：
+型を指定しないでデータを保存できますが、取得する時は正しいゲッターを使う必要があります。
+間違ったゲッターだとデータは`null`になります。
 
 * `asInt()`
 * `asFloat()`
@@ -79,7 +79,7 @@ String nameTag = user.getMetaData("Level_nametag").map(MetaData::asString).orEls
 ```
 
 ## キーの命名規則
-キーには何でも名前を付けられますが、他のアドオンとの衝突を避けるため、慣例としてキーのプレフィックスにアドオン名を使用します。例：
+キーの名前は自由ですが、他のアドオンと衝突を避けるため、慣例としてアドオン名をプレフィックスにします。例：
 
 * Level_name
 * Challenges_latestChallenge
@@ -87,6 +87,6 @@ String nameTag = user.getMetaData("Level_nametag").map(MetaData::asString).orEls
 * など
 
 ## 島とプレイヤーオブジェクトのメタデータ
-島とプレイヤーオブジェクトはUserクラスと同じメタデータAPIを持ちます。プレイヤーオブジェクトのメタデータを操作することは可能ですが、Userクラスのガイドを通じて行うのが最善です。
+島とプレイヤーオブジェクトは、ユーザークラスと同じメタデータAPIを持ちます。プレイヤーオブジェクトのメタデータも操作できますが、ユーザークラスを通じた方がいいです。
 
-島のメタデータはサーバーのシャットダウン時またはデータベースが定期的に保存される際に保存されます。
+島のメタデータはサーバーシャットダウン時またはデータベース定期保存時に保存されます。

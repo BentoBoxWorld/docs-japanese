@@ -1,14 +1,14 @@
 # Request Handler API
 
-**注意：** このAPIは非推奨です。ほとんどのAddonsがPluginsとしてロードされるようになったためです。このページは参照用としてそのまま残されています。
+**注意：** このAPIは非推奨です。ほとんどのアドオンがプラグインとしてロードされるようになったからです。参照用として残されています。
 
 ---
 
-このAPIはプラグイン作者がアドオンからデータをリクエストできるようにします。アドオン作者は公開したいデータを正確に決定できます。Javaのクラスローダーのセキュリティルールにより、プラグインはアドオン内のクラスに直接アクセスすることはできません。
+このAPIはプラグイン作者がアドオンからデータをリクエストできます。アドオン作者は公開するデータを選べます。Javaのセキュリティ機構により、プラグインはアドオン内のクラスに直接アクセスできません。
 
 ## Levelアドオンの例
 
-Levelアドオンは2つのリクエストハンドラー[LevelRequestHandler](https://github.com/BentoBoxWorld/Level/blob/develop/src/main/java/world/bentobox/level/requests/LevelRequestHandler.java)と[TopTenRequestHandler](https://github.com/BentoBoxWorld/Level/blob/develop/src/main/java/world/bentobox/level/requests/TopTenRequestHandler.java)を公開しています。以下はプラグインがLevelRequestHandlerからプレイヤーのレベルを取得する方法です：
+Levelアドオンは2つのリクエストハンドラー[LevelRequestHandler](https://github.com/BentoBoxWorld/Level/blob/develop/src/main/java/world/bentobox/level/requests/LevelRequestHandler.java)と[TopTenRequestHandler](https://github.com/BentoBoxWorld/Level/blob/develop/src/main/java/world/bentobox/level/requests/TopTenRequestHandler.java)を公開しています。ここではプラグインがLevelRequestHandlerからプレイヤーのレベルを取得する例を示します。
 
 ### LevelRequestHandler
 
@@ -16,8 +16,8 @@ Levelアドオンは2つのリクエストハンドラー[LevelRequestHandler](h
 
 入力マップ：
 
-* キー：`world-name` -> String
-* 値：`player` -> UUID
+* `world-name` -> String
+* `player` -> UUID
 
     !!! example "コード例"
         ```java
@@ -38,10 +38,10 @@ Levelアドオンは2つのリクエストハンドラー[LevelRequestHandler](h
             }
         ```
 
-アドオンが公開しているデータはアドオンのコードまたはドキュメントを確認することで知ることができます。
+アドオンが公開するデータは、アドオンのコードまたはドキュメントで確認できます。
 
 # アドオンからデータを公開する
-データを公開するには、[AddonRequestHandler](https://bentoboxworld.github.io/BentoBox/world/bentobox/bentobox/api/addons/request/AddonRequestHandler.html)を拡張する各要素のクラスを作成します。次にアドオンにリクエストハンドラーを登録します。例えば：
+データを公開するには、[AddonRequestHandler](https://bentoboxworld.github.io/BentoBox/world/bentobox/bentobox/api/addons/request/AddonRequestHandler.html)を拡張するクラスを作ります。その後、アドオンにリクエストハンドラーを登録します。例：
 
 ```
         // Register request handlers
@@ -49,7 +49,7 @@ Levelアドオンは2つのリクエストハンドラー[LevelRequestHandler](h
         registerRequestHandler(new TopTenRequestHandler(this));
 ```
 
-ハンドラーはコンストラクターでラベルを定義する必要があります。例えば：
+ハンドラーはコンストラクターでラベルを定義します。例：
 
 ```
     public LevelRequestHandler(Level addon) {
@@ -60,16 +60,16 @@ Levelアドオンは2つのリクエストハンドラー[LevelRequestHandler](h
 
 ラベルはアドオン内で一意である必要があります。
 
-次に、マップをパラメーターとして受け取る`handle`メソッドをオーバーライドします：
+次に、マップをパラメーターとして受け取る`handle`メソッドをオーバーライドします。
 
 ```
     @Override
     public Object handle(Map<String, Object> map) {
 ```
 
-マップの内容は定義できますが、Objectはアドオン内の一意のクラスであってはなりません。すべてのプラグインに存在するクラスのみ使用できます。隠れたクラスを参照しようとすると、プラグインは例外を生成します。したがって、整数、long、BukkitのLocation、ワールドなどは問題ありません。
+マップの内容は自由に定義できますが、Objectはアドオン内だけの非公開クラスであってはいけません。すべてのプラグインがアクセスできるクラスだけ使えます。非公開クラスを使おうとすると例外が発生します。だから整数、long、BukkitのLocation、ワールドなどは大丈夫です。
 
-プラグイン作者が使用するため、マップの内容をドキュメント化することは良い習慣です：
+プラグイン作者が使えるように、マップの内容をドキュメント化するのがいいです。
 
 ```
         /*
@@ -82,7 +82,7 @@ Levelアドオンは2つのリクエストハンドラー[LevelRequestHandler](h
          */
 ```
 
-その後マップを処理して結果を提供します：
+その後マップを処理して結果を返します。
 
 ```
 
@@ -97,4 +97,4 @@ Levelアドオンは2つのリクエストハンドラー[LevelRequestHandler](h
     }
 ```
 
-`Object`を返しているため、プラグイン作者は正しい形式にキャストする必要があります。この場合は`long`です。マップの形式エラーからアドオンを保護するために、適切なレベルのパラメーターチェックを行うことが良い習慣です。
+`Object`を返すので、プラグイン作者が正しい型にキャストする必要があります。この例では`long`です。マップの形式エラーからアドオンを守るため、パラメーターチェックをしっかり行うのがいいです。

@@ -1,10 +1,10 @@
 # Border
 
-**Border** はプレイヤーが通過できない島周囲のボーダーを作成・表示できます。  
-ボーダーは以下のいずれかです:
+**Border** で島の周りにボーダーを作る。プレイヤーが島の外へ出られない壁ができるよ。
+ボーダーのスタイルは 2 つから選べます：
 
-- バニラのワールドボーダー
-- プレイヤーが近づいたときに表示されるカスタムボーダー（ビジュアルは設定可能）。
+- バニラのワールドボーダー（Minecraft 標準のやつ）
+- カスタムボーダー（プレイヤーが近づくと見える、見た目も設定できる）
 
 作成・メンテナンス: [tastybento](https://github.com/tastybento)
 
@@ -26,24 +26,24 @@
 
 ### border
 **コマンド**: `/[player command] border`  
-**説明**: ボーダーのオン/オフを切り替えます。  
+**説明**: ボーダーのオン/オフを切り替える。  
 **権限**: `[gamemode].border.toggle`。デフォルト: `op`。  
 
 ### border type {...}
 **コマンド**: `/[player command] border type {barrier | vanilla}`  
-**説明**: ボーダーの種類を設定します。引数なしで実行すると、利用可能な種類を切り替えます。  
+**説明**: ボーダーのスタイルを設定する。引数なしで実行すると利用可能なスタイルを切り替える。  
 **権限**: `[gamemode].border.type`。デフォルト: `true`。  
 **例**: `/[player command] border type barrier`  
 
 ### bordertype {...}
 **コマンド**: `/[player command] bordertype {barrier | vanilla}`  
-**説明**: `border type` と同じコマンドで、ゲームモードのコマンド直下に登録されています。  
+**説明**: `border type` と同じコマンド。ゲームモードのコマンド直下に登録されています。  
 **権限**: `[gamemode].border.bordertype`。デフォルト: `false`。  
 **例**: `/[player command] bordertype vanilla`  
 
 ### border color {red|green|blue}
 **コマンド**: `/[player command] border color {red | green | blue}`（`/[player command] bordercolor {red | green | blue}` としても利用できます）  
-**説明**: プレイヤーのバニラワールドボーダーの色を設定します。バニラボーダータイプ使用時のみ適用されます。  
+**説明**: プレイヤーのバニラワールドボーダーの色を設定する。バニラボーダータイプ使用時のみ適用されます。  
 **権限**: コマンドを実行するには `[gamemode].border.color` が必要です。デフォルト: `true`。  
 さらに、それぞれの色に個別の権限が必要です: `[gamemode].border.color.red`、`[gamemode].border.color.green`、`[gamemode].border.color.blue`（または全色に `[gamemode].border.color.*`）。デフォルト: `op`。  
 **例**: `/[player command] border color green`  
@@ -205,15 +205,15 @@ barrier-offset: 0
     詳細は [Island Range and Spacing](../../BentoBox/About/IslandManagement.md#island-size-protection-range) を参照してください。
 
 ??? question "ボーダーを島の範囲より少し大きくすることはできますか？"
-    はい！`config.yml` の `barrier-offset` 設定を使用してください。選択したブロック数分ボーダーを外向きにシフトするため、プレイヤーは壁に当たる前に保護範囲を少し超えて立つことができます。
+    できます！`config.yml` の `barrier-offset` 設定を使ってみてください。選んだブロック数分ボーダーを外向きにシフトするので、プレイヤーは壁に当たる前に保護範囲を少し超えて立つことができます。
 
-    この設定はボーダーを移動させるだけで、プレイヤーに建築または保護できる追加土地を**与えません**。上記の [バリアオフセット](#バリアオフセット) 設定を参照してください。
+    ただこの設定はボーダーを移動させるだけで、プレイヤーに建築または保護できる追加土地は**与えません**。上記の [バリアオフセット](#バリアオフセット) 設定を参照してください。
 
 ??? question "バリアとバニラボーダータイプの違いは何ですか？"
-    - **バニラ** は Minecraft 独自のワールドボーダー効果を使用します — 通常のゲームで知られている輝く壁。赤、緑、青に色付けできます。
-    - **バリア** は見えないバリアブロックと、エッジに近づいたときだけ表示される色付きパーティクルを使用します。
+    - **バニラ** は Minecraft 標準のワールドボーダー効果です。通常のゲームで知られている輝く壁ですね。赤、緑、青に色付けできます。
+    - **バリア** は見えないバリアブロックと、近づくと見える色付きパーティクルです。
 
-    権限のあるプレイヤーは `/[player command] border type` で切り替えられます。
+    権限があればプレイヤーは `/[player command] border type` で切り替えられます。
 
 ??? question "固い壁ではなく、プレイヤーが越えられるラインだけが欲しいのですが？"
     はい。`use-barrier-blocks: false` で固い壁がなくなり、`return-teleport: false` でプレイヤーが引き戻されません。これでビジュアルボーダーだけが残ります。`config.yml` に以下を設定します:
@@ -224,10 +224,10 @@ barrier-offset: 0
     ```
 
 ??? question "ボーダーの色を変更するには？"
-    色は**バニラ**ボーダータイプでのみ機能します。`config.yml` の `color` 設定でサーバー全体のデフォルトを設定します（`RED`、`GREEN` または `BLUE`）。権限のあるプレイヤーはゲーム内で `/[player command] border color {red|green|blue}` で色を選択できます。
+    色は**バニラ**ボーダータイプだけで機能します。`config.yml` の `color` 設定でサーバー全体のデフォルトを設定します（`RED`、`GREEN` または `BLUE`）。権限があればプレイヤーはゲーム内で `/[player command] border color {red|green|blue}` で色を選択できます。
 
 ??? question "ボーダーをオフにするには？"
-    プレイヤーは `/[player command] border` でボーダーのオン/オフを切り替えられます（`[gamemode].border.toggle` 権限が必要です）。全員デフォルトでオフにするには、`config.yml` で `show-by-default: false` に設定します。
+    プレイヤーは `/[player command] border` でオン/オフを切り替えられます（`[gamemode].border.toggle` 権限が必要です）。全員デフォルトでオフにしたい場合は、`config.yml` で `show-by-default: false` に設定してください。
 
 ??? question "ボーダーが表示されていません —何を確認すればいい？"
     - `config.yml` の `disabled-gamemodes` にゲームモードが記載されていないか確認してください。

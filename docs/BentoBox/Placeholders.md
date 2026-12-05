@@ -1,6 +1,6 @@
 # プレースホルダー { #placeholders }
 
-プレースホルダーは他のプラグインがBentoBox情報を表示することができます：スコアボードのプレイヤーの島名またはレベル、チャットのランク、ホログラムの島数など。
+プレースホルダーを使うと、他のプラグインがBentoBox情報を表示できます。スコアボードの島名やレベル、チャットのランク、ホログラムの島数など。
 
 ## セットアップ { #setting-up }
 
@@ -21,7 +21,7 @@
 %acidisland_rank%
 ```
 
-以下の表はこのプレフィックスを`[gamemode]`として記述します。アドオンのプレースホルダーはアドオン名とゲームモードで始まります。例えば`%Level_bskyblock_island_level%`です。各[アドオンのページ](../addons/Level/index.md#placeholders)にリストされています。
+以下の表ではこのプレフィックスを`[gamemode]`と記述します。アドオンのプレースホルダーはアドオン名とゲームモード名で始まります（例：`%Level_bskyblock_island_level%`）。各[アドオンのページ](../addons/Level/index.md#placeholders)に記載されています。
 
 2種類があります：
 
@@ -34,7 +34,7 @@
 |---|---|
 | `/bentobox placeholders` | BentoBoxとアドオンから各プレースホルダーを検索できるメニューを開きます。個別のプレースホルダーのオン/オフもできます |
 | `/bentobox dump-placeholders` | すべての登録されたプレースホルダーを`plugins/BentoBox/placeholder-dump.md`に書き込む |
-| `/papi parse me %bskyblock_island_name%` | プレースホルダーがあなたに対して返すもの（PlaceholderAPIコマンド） |
+| `/papi parse me %bskyblock_island_name%` | プレースホルダーが返す値（PlaceholderAPIコマンド） |
 
 ## BentoBoxプレースホルダー { #bentobox-placeholders }
 
@@ -75,10 +75,10 @@
 ## トラブルシューティング { #troubleshooting }
 
 **プレースホルダーがテキストとして表示されます（`%bskyblock_island_name%`）。**
-PlaceholderAPIがインストールされており、プラグインがそれを表示しているのがPlaceholderAPIをサポートしており、プレースホルダーが`/bentobox placeholders`でオフになっていないか確認します。一部のチャットプラグインはプレースホルダーを解析するための追加の設定またはプラグインが必要です。`/papi parse me <placeholder>`でテストしてください。
+PlaceholderAPIがインストールされているか、プラグインがPlaceholderAPIに対応しているか、`/bentobox placeholders`でプレースホルダーがオフになっていないか確認してください。チャットプラグインによっては追加の設定が必要な場合があります。`/papi parse me <placeholder>`でテストしてください。
 
 **プレースホルダーが空です。**
-プレイヤーはそのゲームモードに島を持っていません。または`visited_island_`プレースホルダーの場合、島に立っていません。
+そのゲームモードで島を持っていないか、`visited_island_`プレースホルダーの場合は島の上に立っていません。
 
 **アドオンのプレースホルダーが存在しません。**
 アドオンがインストールされており、そのゲームモードに対して有効になっているか確認します。アドオンプレースホルダーはアドオン名、その後ゲームモード名で始まります：`%Level_bskyblock_island_level%`。また、`/bentobox placeholders`でオフになっていないか確認してください。

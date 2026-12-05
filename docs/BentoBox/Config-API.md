@@ -1,16 +1,16 @@
 # BentoBox Config API
 
-これはYAMLファイル向けのBukkit Config APIを強化するオプションのAPIです。BentoBox Config APIには以下の機能が追加されています：
+これはYAMLファイル用のBukkit Config APIを強化したAPIです。BentoBox Config APIには以下の機能があります：
 
-1. 設定ファイルは保存後もコメントを保持できます
-2. アドオンを更新した際に新しい設定で設定ファイルを更新できます
-3. configクラスは設定の取得と設定も行う場所です
+1. 設定ファイルを保存してもコメントが残ります
+2. アドオン更新時に新しい設定オプションで設定ファイルを更新できます
+3. configクラスが設定の取得と保存も行います
 
-このAPIを使用したくない場合は、saveDefaultConfig()、getConfig()などの標準Bukkit APIメソッドを使用できます。
+このAPIを使わずに、saveDefaultConfig()、getConfig()などの標準Bukkit APIメソッドを使うこともできます。
 
 ## はじめに — 例
 
-新しいプラグイン用のconfigファイルを作りたいとします。おそらく以下のようになります：
+新しいアドオン用のconfigファイルを作るとしましょう。多分こんな感じです：
 
 ```yaml
 # This is my config.yml file
@@ -24,7 +24,7 @@ world:
 ```
 
 ### ConfigObject
-Config APIを使用するには、`ConfigObject`を実装する新しいクラスを作成します：
+Config APIを使うには、`ConfigObject`を実装するクラスを作ります。
 
 ```java
 public class Settings implements ConfigObject {
@@ -32,7 +32,7 @@ public class Settings implements ConfigObject {
 }
 ```
 
-このconfigオブジェクトが保存される場所を指定する必要があります。場所はアドオンのデータフォルダに対する相対パスです。
+このconfigオブジェクトの保存先を指定します。アドオンのデータフォルダからの相対パスです。
 
 ```java
 @StoreAt(filename="config.yml") // Explicitly call out what name this should have.
@@ -42,7 +42,7 @@ public class Settings implements ConfigObject {
 ```
 
 ### @ConfigEntry
-次に、configに入れたいデータフィールドを追加する必要があります。そのために`@ConfigEntry`アノテーションを使用します：
+次に、configに入れたいフィールドを追加します。`@ConfigEntry`アノテーションを使います。
 
 ```java
 @StoreAt(filename="config.yml") // Explicitly call out what name this should have.
@@ -55,10 +55,10 @@ public class Settings implements ConfigObject {
 }
 ```
 
-フィールドにはデフォルト値が割り当てられていることに注意してください。
+フィールドはデフォルト値が割り当てられていることに注意してください。
 
 ### ゲッターとセッター
-次に、これらのフィールドにアクセスするためのゲッターとセッターを追加する必要があります。ゲッターとセッターの名前とパラメーター名は[JavaBeans命名規則](https://www.oreilly.com/library/view/javaserver-pages-3rd/0596005636/ch20s01s01.html)を満たす必要があります：
+次に、フィールドにアクセスするゲッターとセッターを追加します。名前は[JavaBeans命名規則](https://www.oreilly.com/library/view/javaserver-pages-3rd/0596005636/ch20s01s01.html)に従います。
 
 ```java
 @StoreAt(filename="config.yml") // Explicitly call out what name this should have.
@@ -85,7 +85,7 @@ public class Settings implements ConfigObject {
 ```
 
 ### `@ConfigComment`
-次に、`ConfigComment`アノテーションを使用してコメントを追加できます：
+`ConfigComment`アノテーションでコメントを追加できます。
 
 ```java
 @StoreAt(filename="config.yml") // Explicitly call out what name this should have.
@@ -117,7 +117,7 @@ public class Settings implements ConfigObject {
 
 ### ロードと保存
 
-Addonクラスでconfigをロードするには：
+Addonクラスでconfigを読み込むには：
 
 ```java
 Settings settings = new Config<>(this, Settings.class).loadConfigObject();
@@ -130,13 +130,13 @@ Settings settings = new Settings();
 new Config<>(this, Settings.class).saveConfigObject(settings);
 ```
 
-アドオンが設定をロードしてからすぐに保存するのは良い習慣です。これにより設定ファイルが最新のオプションとコメントで更新されます。初期configを作成するには、アドオンのjarに保存されているデフォルトconfig.ymlを保存するAddonの`saveDefaultConfig()`メソッドを使用してください。config.yml以外のファイルを使用している場合は、`saveResource(resourcePath, replace)`メソッドを使用できます。
+読み込んだ直後に保存するのがいいです。設定ファイルが最新のオプションとコメントで更新されます。初期configを作るには、jarに入っているデフォルトconfig.ymlをAddonの`saveDefaultConfig()`メソッドで保存してください。config.yml以外を使ってる場合は`saveResource(resourcePath, replace)`が使えます。
 
 ### デフォルト設定ファイル
-アドオンjarにデフォルトのconfig.ymlファイルを設定します。次にアドオンで標準の`saveDefaultConfig()`メソッドを使用してファイルシステムに保存します。全体的なアプローチは以下の通りです：
+アドオンのjarにデフォルトのconfig.ymlを入れます。アドオンの`saveDefaultConfig()`メソッドでファイルシステムに保存します。全体的な流れはこんな感じです：
 
-1. saveDefaultConfig() - 存在しない場合、jarからデフォルトのconfig.ymlを保存します。
-2. Config APIを使用してconfigをロードし、管理者の設定を取得します
-3. Config APIを使用してconfigを保存し、config.ymlを最新の設定オプションとコメントで更新します
+1. saveDefaultConfig() - config.ymlが存在しなければ、jarからデフォルトを保存
+2. Config APIでconfigをロードして、管理者の設定を取得
+3. Config APIでconfigを保存してconfig.ymlを最新オプションで更新
 
-以上です！このAPIの詳細については、JavaDocsをお読みください。
+詳しくはJavaDocsを読んでください。

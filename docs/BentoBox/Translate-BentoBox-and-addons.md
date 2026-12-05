@@ -1,6 +1,6 @@
 # BentoBoxの翻訳 { #translating-bentobox }
 
-BentoBox、そのゲームモード、アドオンの翻訳を支援してください。サーバー上でメッセージを変更する代わりに、[言語とメッセージ](About/Multilingual.md)を参照。
+BentoBox、ゲームモード、アドオンの翻訳を手伝ってください。サーバーでメッセージを変更する場合は[言語とメッセージ](About/Multilingual.md)を参照。
 
 ## 利用可能なロケール { #available-locales }
 
@@ -10,7 +10,7 @@ BentoBox、そのゲームモード、アドオンの翻訳を支援してくだ
 
 翻訳はAI支援で作成されるため、ほとんどの作業は完了しています。ただしAIは間違いを犯します。できることの最も有用なことは、それらを修正することです。
 
-1. プロジェクトのGitHubリポジトリでロケールファイルを見つけます。`src/main/resources/locales/`下（例えば`fr.yml`）。下のリンクは各プロジェクトの翻訳状況に移動。
+1. プロジェクトのGitHubリポジトリでロケールファイルを見つけます。`src/main/resources/locales/`にあります（例：`fr.yml`）。下のリンクで各プロジェクトの翻訳状況を確認。
 2. テキストを修正してプルリクエストを開く。新しい言語を追加するには、`en-US.yml`をコピー、言語コードに名前変更、翻訳。
 3. または[Discord](https://discord.bentobox.world)で誤りを報告。修正します。
 

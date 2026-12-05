@@ -23,7 +23,7 @@
 | `%Bank_[gamemode]_top_island_#RANK#%` | リーダーボードの `#RANK#` 位島の名前 | 1.10.0 |
 | `%Bank_[gamemode]_latest_transaction%` | プレイヤーの最新の島銀行取引。`[Username] [TxType] $[Amount]` の形式で表示されます（例: `tastybento Deposited $500.0`） | 1.10.0 |
 
-*注意*: `#RANK#` は 1 から Bank の config.yml の `number-of-ranks` 設定値までの数値です。
+*注意*: `#RANK#` は 1 から Bank の config.yml で設定した `number-of-ranks` までの数値です。
 
 ## 使用例
 ### BSkyBlock で上位 10 件を表示する
