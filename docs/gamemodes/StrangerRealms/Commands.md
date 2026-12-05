@@ -25,9 +25,9 @@ StrangerRealmsはBentoBoxの標準プレイヤーおよび管理者コマンド�
 
 | コマンド | 説明 | パーミッション | デフォルト |
 |---|---|---|---|
-| `/st claim` | Claim the land you are standing on | `strangerrealms.claim` | 全員 |
-| `/st unclaim` | Remove your claim | `strangerrealms.unclaim` | 全員 |
-| `/st spawn` | Teleport to the spawn (replaces the standard spawn command) | `strangerrealms.spawn` | 全員 |
+| `/st claim` | 立っている土地をクレーム | `strangerrealms.claim` | 全員 |
+| `/st unclaim` | クレームを削除 | `strangerrealms.unclaim` | 全員 |
+| `/st spawn` | スポーンにテレポート（標準spawnコマンドを上書き） | `strangerrealms.spawn` | 全員 |
 | `/stranger worldborder [on\|off\|set\|auto\|info]` | Change the world border settings | `strangerrealms.admin.worldborder` | オペレーター (not declared) |
 
 ## アドオンコマンド { #addon-commands }

@@ -1,12 +1,13 @@
 # BSkyBlock
 
-虚空に浮かぶ孤島から始まるクラシックなスカイブロック体験。
+空に浮かぶ小さな島ひとつ。下は虚空。ここから始まる、王道のスカイブロックだよ。
 
 作成・メンテナンス: [tastybento](https://github.com/tastybento)
 
 {{ addon_description("BSkyBlock") }}
 
 ## 歴史
+
 **BSkyBlock**は、新しいMinecraftサーバーバージョン向けの**ASkyBlock**の進化版です。
 
 ## インストール

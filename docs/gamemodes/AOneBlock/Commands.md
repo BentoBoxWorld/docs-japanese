@@ -9,7 +9,7 @@
 
 ## 標準コマンド { #standard-commands }
 
-AOneBlockはBentoBoxの標準プレイヤーおよび管理者コマンドを使用します。それらはすべてリストされており、パーミッション付きで[コマンドリファレンス](../../BentoBox/Commands.md)にあります。`/[player_command]`を`/ob`に、`/[admin_command]`を`/obadmin`に、`[gamemode]`を`aoneblock`に置き換えてください。例えば：
+AOneBlockはBentoBoxの標準プレイヤーおよび管理者コマンドを使用します。これらはすべて[コマンドリファレンス](../../BentoBox/Commands.md)にパーミッション付きでリストされています。`/[player_command]`を`/ob`に、`/[admin_command]`を`/obadmin`に、`[gamemode]`を`aoneblock`に置き換えてください。例：
 
 ```
 /ob              島に移動するか、新しく作成する
