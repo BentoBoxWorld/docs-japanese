@@ -9,16 +9,16 @@
 * [**SkyGrid**](https://github.com/BentoBoxWorld/SkyGrid): 散らばったブロックで作られたワールドでサバイバル — 何という冒険！
 
 また、以下のような素晴らしい新機能をもたらす公式アドオンもあります：
-* [**Level**](https://github.com/BentoBoxWorld/Level): アイランドレベルを計算してトップ10を表示します。
+* [**Level**](https://github.com/BentoBoxWorld/Level): 島レベルを計算してトップ10を表示します。
 * [**Challenges**](https://github.com/BentoBoxWorld/Challenges): プレイヤーに達成すべきチャレンジを与えます。
-* [**WarpSigns**](https://github.com/BentoBoxWorld/addon-welcomewarpsigns): プレイヤーがワープサインを設置して他のプレイヤーのアイランドを訪問できます。
-* [**Biomes**](https://github.com/BentoBoxWorld/Biomes): プレイヤーがアイランドのバイオームを変更できます。
+* [**WarpSigns**](https://github.com/BentoBoxWorld/addon-welcomewarpsigns): プレイヤーがワープサインを設置して他のプレイヤーの島を訪問できます。
+* [**Biomes**](https://github.com/BentoBoxWorld/Biomes): プレイヤーが島のバイオームを変更できます。
 * [**invSwitcher**](https://github.com/BentoBoxWorld/addon-invSwitcher): 異なるゲームモードワールド間でインベントリを分割できます。
 * [**VoidPortals**](https://github.com/BentoBoxWorld/VoidPortals): 虚空に落ちることでディメンションにテレポートします：
 * [**MagicCobblestoneGenerator**](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator): 丸石ジェネレーターで任意のブロックを生成します。
-* [**IslandFly**](https://github.com/BentoBoxWorld/IslandFly): プレイヤーがアイランドで飛行できます。
-* [**Limits**](https://github.com/BentoBoxWorld/addon-limits): プレイヤーがアイランドに設置できるブロックとエンティティを制限します。
-* [**Greenhouses**](https://github.com/BentoBoxWorld/greenhouses): プレイヤーがアイランドにミニバイオームのガラスハウスを作れます。
+* [**IslandFly**](https://github.com/BentoBoxWorld/IslandFly): プレイヤーが島で飛行できます。
+* [**Limits**](https://github.com/BentoBoxWorld/addon-limits): プレイヤーが島に設置できるブロックとエンティティを制限します。
+* [**Greenhouses**](https://github.com/BentoBoxWorld/greenhouses): プレイヤーが島にミニバイオームのガラスハウスを作れます。
 
 他にも多くの公式またはコミュニティ製アドオンがあります！
 

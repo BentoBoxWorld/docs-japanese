@@ -19,7 +19,7 @@ chunkblock:
     respawn-block-command: respawnBlock check
 ```
 
-裸の`/ch`最初の時間アイランドを作成、その後プレイヤーをホームにテレポート。
+裸の`/ch`最初の時間島を作成、その後プレイヤーをホームにテレポート。
 
 !!! note "なぜ`/ch`ではなく`/cb`"
     `/cb`と`/cbadmin`はCaveBlockが使用しているため、ChunkBlockは`/ch`と`/chadmin`を使用します。エイリアスは`config.yml`から来るため、ChunkBlockを初めてインストールしたサーバーでそのバージョンの`/cb`と`/cbadmin`が変更されるまで保持されます。
@@ -31,7 +31,7 @@ chunkblock:
 | Command | Description | Permission |
 |---------|-------------|------------|
 | `/ch chunks` | アンロック済みチャンク数、最大値、支出可能レベルクレジット、領土の色分けチャットマップ示し、チャンク次を要求できます。 | `chunkblock.island.chunks` |
-| `/ch count` | アイランドの現在のマジックブロックカウントとフェーズ。 | `chunkblock.count` |
+| `/ch count` | 島の現在のマジックブロックカウントとフェーズ。 | `chunkblock.count` |
 | `/ch phases` | フェーズGUI開く——ブラウズフェーズと、権限で、既に到達したフェーズのリプレイ。デフォルトでオフ。 | `chunkblock.phases` |
 | `/ch setcount <number>` | 以前のジャンプブロックカウント完了フェーズのスタート値。受ける`set-count-cooldown`（デフォルト5分）。 | `chunkblock.island.setcount` |
 | `/ch check` (alias `respawnBlock`) | マジックブロックのパーティクルを表示、またはそれがなくなった場合リスポーン。 | `chunkblock.respawn-block` |
@@ -84,4 +84,4 @@ Your island territory (9/441 chunks):
 | `□` grey | ロック、まだ要求不可 |
 | `◆` blue | チャンクあなたは立つ |
 
-マップは15×15ビューまでアイランドと共に広がる。
+マップは15×15ビューまで島と共に広がる。

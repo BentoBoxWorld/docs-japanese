@@ -130,7 +130,7 @@ Minecraftはマグマからブロックを4つの異なる方法で作成し、�
 型はジェネレーターティアごと、管理者GUI — `/[admin] generator` → ティアを選択 → **Type**ボタンに設定されます。背後にあるメカニクスについてのヒント付きのすべてのタイプをリストすることで、ピッカーを開く — または、テンプレートファイルの`type:`キーで。結合型`COBBLESTONE_OR_STONE`、`BASALT_OR_COBBLESTONE`、`BASALT_OR_STONE`、`ANY`を使用すると、ティアが複数のメカニクスに対して起動します。
 
 !!! warning "`STONE`ジェネレーターは任意の水体で動作"
-    `STONE`ジェネレーターは、プレイヤーがマグマを水に注ぐことができるどこでも起動します — アイランド保護範囲内の外洋を含む。**AcidIsland**のような水が多いゲームモードでは、1つのマグマバケツで大量の外洋をジェネレーターブロックに変換し、アイランドレベルをアップグレードできます。2つの方法がそれを防止します：
+    `STONE`ジェネレーターは、プレイヤーがマグマを水に注ぐことができるどこでも起動します — 島保護範囲内の外洋を含む。**AcidIsland**のような水が多いゲームモードでは、1つのマグマバケツで大量の外洋をジェネレーターブロックに変換し、島レベルをアップグレードできます。2つの方法がそれを防止します：
 
     - **プレイヤーに`STONE`ティアを与えない。** `COBBLESTONE`および/または`BASALT`タイプのみを使用して、ブロック生成が適切に構築されたジェネレーターを必要とするようにします。
     - **高さ範囲を制限する。** `STONE`ティアに海面を除くが洞窟や水の上高くで動作するミニマムとマキシマムYを与える。[ブロックごとの高さ範囲](#per-block-height-ranges)を参照してください。
@@ -190,25 +190,25 @@ exhaustion:
 
 === "exhaustion.notification-cooldown"
     !!! summary "説明"
-        同じジェネレーターの同じアイランドで、2つの排出量警告メッセージ間の最小時間（**秒**単位）。
+        同じジェネレーターの同じ島で、2つの排出量警告メッセージ間の最小時間（**秒**単位）。
 
         デフォルト: `60`
 
 #### 動作方法 { #how-it-works }
 
-各アイランドは、アクティブなすべてのジェネレーターティアについて、ブロックを個別にカウントします。
+各島は、アクティブなすべてのジェネレーターティアについて、ブロックを個別にカウントします。
 
 1. ティアが作るブロックの最初のもので、**期間**（`exhaustion.period`分の長さ）が開始されます。
 2. 生成されたブロックごとに、カウントに1が加算されます。
-3. **期間が終わる前に**カウントが制限に達した場合、次のブロック試行でティアが`exhaustion.cooldown`分間**クールダウン**に入ります。アイランドメンバーは`generator-exhausted`メッセージを受け取ります。このメッセージには残り分数が表示されます。
+3. **期間が終わる前に**カウントが制限に達した場合、次のブロック試行でティアが`exhaustion.cooldown`分間**クールダウン**に入ります。島メンバーは`generator-exhausted`メッセージを受け取ります。このメッセージには残り分数が表示されます。
 4. ティアがクールダウン中の間、ブロックは置き換わりません。マグマと水は、プレーンなバニラの丸石、石、または玄武岩になります。
 5. クールダウンが終了すると、新しい期間が開始され、カウントは0に戻ります。制限に達しないまま期間が終了した場合も、カウントは0に戻ります。
 
 !!! example "例"
-    `limit: 10`、`period: 60`、`cooldown: 1440`の場合：アイランドが1時間以内に10ブロック作成した場合、ジェネレーターは24時間停止します。プレイヤーに1時間あたり10ブロック作成し、その後その時間が終了するまで待つようにさせるには、`cooldown: 0`を設定してください。短い休憩の場合は、`cooldown: 30`のような値を設定してください。
+    `limit: 10`、`period: 60`、`cooldown: 1440`の場合：島が1時間以内に10ブロック作成した場合、ジェネレーターは24時間停止します。プレイヤーに1時間あたり10ブロック作成し、その後その時間が終了するまで待つようにさせるには、`cooldown: 0`を設定してください。短い休憩の場合は、`cooldown: 30`のような値を設定してください。
 
 !!! tip "現在の状態を確認する"
-    プレースホルダー`[gamemode]_magiccobblestonegenerator_generator_exhaustion_status`（各アクティブなジェネレーターのブロック数 / 制限）および`[gamemode]_magiccobblestonegenerator_exhausted_generator_names`（クールダウン中のジェネレーター）は、アイランドの状態を表示します。
+    プレースホルダー`[gamemode]_magiccobblestonegenerator_generator_exhaustion_status`（各アクティブなジェネレーターのブロック数 / 制限）および`[gamemode]_magiccobblestonegenerator_exhausted_generator_names`（クールダウン中のジェネレーター）は、島の状態を表示します。
 
 #### ティアごとの制限 { #per-tier-limit }
 
@@ -234,19 +234,19 @@ exhaustion:
 ジェネレーターはより豊かな要件の背後にゲートされ、ティアのフラットなリストではなく、適切なアンロックツリーを設計できます。これらはすべて、管理者GUIのジェネレーター編集パネルから設定されます：
 
 - **前提条件ジェネレーター** — 複数段階の進行を構築し、最初に1つ以上の他のジェネレーターをアンロックする必要があります。
-- **AOneBlockフェーズ要件** — AOneBlockゲームモードでは、ジェネレーターを特定のアイランドフェーズの背後にゲートし、アイランドが進むにつれてティアのロックが解除されます。
-- **OneBlockブロック数要件** — OneBlockアイランドで破壊されたブロック数の背後にジェネレーターをゲートします。
+- **AOneBlockフェーズ要件** — AOneBlockゲームモードでは、ジェネレーターを特定の島フェーズの背後にゲートし、島が進むにつれてティアのロックが解除されます。
+- **OneBlockブロック数要件** — OneBlock島で破壊されたブロック数の背後にジェネレーターをゲートします。
 - **アンロック時に有効化** — ジェネレーターがアンロックされた瞬間に自動的に有効化するジェネレーターごとのオプション。プレイヤーがGUIへのアクセスを節約できます。
 - **購入確認** — ジェネレーターを購入するときにお金が取られる前に、明確な確認を要求するオプション。誤った購入を防止します。
 
 === "lose-tiers-on-level-loss"
     !!! summary "説明"
-        `true` の場合、アイランドレベルでアンロックされたジェネレーターは、アイランドレベルが後で要件を下回ると再びロックされます。購入されたティアは常に保持されます — 無料でレベルアンロックされたティアのみが再ロックされます。
+        `true` の場合、島レベルでアンロックされたジェネレーターは、島レベルが後で要件を下回ると再びロックされます。購入されたティアは常に保持されます — 無料でレベルアンロックされたティアのみが再ロックされます。
 
         デフォルト: `false`
 
 !!! warning "権限ゲートされたジェネレーターはリボーク（取り消し）されることがあります"
-    権限によってアンロックされたジェネレーターは再確認され、現在のオンラインオーナーが必要な権限を保持しなくなった場合（例：所有権の移転後）、アイランドのアンロック済みおよびアクティブなリストから**リボーク**されます。購入されたティアは保持されるため、権限が再び取得されるとアクセスが返ります。オフラインオーナーは影響を受けません。
+    権限によってアンロックされたジェネレーターは再確認され、現在のオンラインオーナーが必要な権限を保持しなくなった場合（例：所有権の移転後）、島のアンロック済みおよびアクティブなリストから**リボーク**されます。購入されたティアは保持されるため、権限が再び取得されるとアクセスが返ります。オフラインオーナーは影響を受けません。
 
 ### カスタムブロック出力 (ItemsAdder, CraftEngine, Oraxen, Nexo)
 
@@ -282,7 +282,7 @@ exhaustion:
     - `/[admin_command] generator database import <file>`: エクスポートされたデータベース `<file>` をインポートします。
     - `/[admin_command] generator database export <file>`: データベースを `/plugins/BentoBox/addons/MagicCobblestoneGenerator/` フォルダ内の `<file>` にエクスポートします。
     - `/[admin_command] generator why <player>`: 各プレイヤーのジェネレーターの問題を発見するためのデバッグコマンドです。
-    - `/[admin_command] generator reset <player>`: プレイヤーのアイランドジェネレーターデータ — アンロック済み、購入済み、およびアクティブなジェネレーター — を確認プロンプト後にリセットします。
+    - `/[admin_command] generator reset <player>`: プレイヤーの島ジェネレーターデータ — アンロック済み、購入済み、およびアクティブなジェネレーター — を確認プロンプト後にリセットします。
 
 ## 権限
 
@@ -293,9 +293,9 @@ exhaustion:
 
 === "プレイヤー権限"
     - `[gamemode].stone-generator` - プレイヤーが '/[player_command] generator' コマンドとそのサブコマンドを使用できます。
-    - `[gamemode].stone-generator.active-generators.3` - アイランドオーナーが持てるアクティブなジェネレーターの最大数を設定します。3 は任意の正の整数に置き換えられます。これは例です。
+    - `[gamemode].stone-generator.active-generators.3` - 島オーナーが持てるアクティブなジェネレーターの最大数を設定します。3 は任意の正の整数に置き換えられます。これは例です。
     - `[gamemode].stone-generator.max-range.30` - ジェネレーターが動作し続ける最大距離を設定します。30 は任意の正の整数に置き換えられます。これは例です。
-    - `[gamemode].stone-generator.bundle.[bundle_id]` - ユーザー所有アイランドで使用するバンドルを指定します。
+    - `[gamemode].stone-generator.bundle.[bundle_id]` - ユーザー所有島で使用するバンドルを指定します。
     
 === "管理者権限"
     - `[gamemode].admin.stone-generator` - プレイヤーが '/[admin_command] generator' コマンドとそのサブコマンドを使用できます。
@@ -341,7 +341,7 @@ exhaustion:
     トレジャーはブロック生成時にドロップされるものです。各ジェネレーターに追加のカスタマイズを与えることができます。
 
 ??? question "バンドルとは何ですか？"
-    バンドルは各アイランドのエクスペリエンスをさらにカスタマイズできる機能です。バンドルがアイランドに割り当てられると、そのアイランドのプレイヤーはそのバンドルのジェネレーターのみ使用できます。
+    バンドルは各島のエクスペリエンスをさらにカスタマイズできる機能です。バンドルが島に割り当てられると、その島のプレイヤーはそのバンドルのジェネレーターのみ使用できます。
 
 ??? question "ジェネレーターの説明に必要な権限の表示を無効にできますか？"
     はい、アドオンは各ジェネレーターの表示に多くのカスタマイズオプションを提供しています。ロケールファイルにあります:
@@ -424,9 +424,9 @@ exhaustion:
     - 🔺 **不正なファイルでジェネレーターが削除されなくなりました。** `/[admin_command] generator database import <file>`はファイルを読み込む前にゲームモードのすべてのジェネレーターティアを削除していたため、タイプミスされた名前または空のファイルでゲームモードにジェネレーターが残っていませんでした。ファイルが最初に読み込まれ、見つからない場合は管理者にチャットで通知されます。
     - ⚙️ **期間より短いクールダウンが機能するようになりました。** 期限切れのクールダウンは、カウントが0にリセットされて新しい期間を開始します。`cooldown: 0`は依然として「期間が終了するまで待つ」を意味します。デフォルト設定は変わりません。[ジェネレーター排出量制限](#generator-exhaustion-rate-limiting)を参照してください。
     - 🔡 **Generator Type ボタンが説明されました。** ボタンは各タイプが応答するマグマのメカニクスを示すようになりました。すべての翻訳されたロケールファイルは欠落していたキーを獲得し、高さ範囲と要件行を非表示にしていた翻訳は修正されました。
-    - 🐛 **クラッシュが修正されました** スポーンまたは所有されていないアイランドでジェネレーターを購入するとき、および削除されたジェネレーターがアクティブだった状態で`overwrite-on-active`を持つジェネレーターを有効化するときに発生していました。
+    - 🐛 **クラッシュが修正されました** スポーンまたは所有されていない島でジェネレーターを購入するとき、および削除されたジェネレーターがアクティブだった状態で`overwrite-on-active`を持つジェネレーターを有効化するときに発生していました。
     - 🐛 **高さ範囲チェック。** ジェネレーター編集パネルで、最小高さを最大高さより高く設定することができなくなり、高さ範囲エラーメッセージが表示されるようになりました。
-    - 🐛 **管理者パネルのタイトル**ウィンドウの端を超えなくなりました。ジェネレーター、バンドル、アイランドパネルは名前だけを表示し、必要に応じて「…」でカットされます。
+    - 🐛 **管理者パネルのタイトル**ウィンドウの端を超えなくなりました。ジェネレーター、バンドル、島パネルは名前だけを表示し、必要に応じて「…」でカットされます。
     - 🔡 **ロケール注記：** BentoBoxは既にコピーされたロケールファイルを`plugins/BentoBox/locales/MagicCobblestoneGenerator/`に上書きしません。変更されたテキストを取得するには、そのフォルダ（編集をバックアップした後）の名前を変更または削除してください。
 
     [Release v2.10.1](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/releases/tag/2.10.1)
@@ -451,13 +451,13 @@ exhaustion:
     豊かなアンロック進行とまたはいくつかの管理/API改善が追加されます。
 
     - 🔒 **前提条件ジェネレーター。** 1つ以上の他のジェネレーターの背後にジェネレーターをゲートし、設計された進行でティアのロックを解除します。新しい管理者GUIセレクターで設定されます。[#88](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/issues/88)を修正。
-    - 🧱 **OneBlock / AOneBlockゲーティング。** OneBlockアイランドで特定のAOneBlockフェーズまたはブロック数を要求し、ジェネレーターが利用可能になる前に。[#121](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/issues/121)、[#117](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/issues/117)を修正。
-    - ⚙️ **レベル低下時にティアを再ロック。** 新しい`lose-tiers-on-level-loss`設定（デフォルト`false`）はアイランドのレベルが低下した場合、レベルアンロックされたジェネレーターを再ロックします。購入されたティアは常に保持されます。[#118](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/issues/118)を修正。
+    - 🧱 **OneBlock / AOneBlockゲーティング。** OneBlock島で特定のAOneBlockフェーズまたはブロック数を要求し、ジェネレーターが利用可能になる前に。[#121](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/issues/121)、[#117](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/issues/117)を修正。
+    - ⚙️ **レベル低下時にティアを再ロック。** 新しい`lose-tiers-on-level-loss`設定（デフォルト`false`）は島のレベルが低下した場合、レベルアンロックされたジェネレーターを再ロックします。購入されたティアは常に保持されます。[#118](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/issues/118)を修正。
     - ✨ **アンロック時に有効化。** ジェネレーターはアンロックされた瞬間に自動的に有効化できるようになりました。[#106](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/issues/106)を修正。
     - 💰 **購入確認。** ジェネレーター購入前にプレイヤーに確認を要求します。[#109](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/issues/109)を修正。
     - 🛠️ **管理者データリセット。** 新しい`/[admin_command] generator reset <player>`コマンドは確認プロンプト後にプレイヤーのアンロック済み、購入済み、およびアクティブなジェネレーターをリセットします。[#149](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/issues/149)を修正。
     - 🔌 **新しいキャンセル可能APIイベント** `GeneratorPreBuyEvent`および`GeneratorTreasureDropEvent`は他のアドオンがフックインできます（下記のAPIセクションを参照）。
-    - 🔺 **動作変更:** 権限ゲートされたジェネレーターは、アイランドのオンラインオーナーが必要な権限を保持しなくなった場合（例：所有権の移転後）、**リボーク**されるようになりました。購入されたティアは保持されるため、権限が再び取得されるとアクセスが返ります。
+    - 🔺 **動作変更:** 権限ゲートされたジェネレーターは、島のオンラインオーナーが必要な権限を保持しなくなった場合（例：所有権の移転後）、**リボーク**されるようになりました。購入されたティアは保持されるため、権限が再び取得されるとアクセスが返ります。
     - 🔡 **ロケール注記:** 前提条件セレクター、アンロック時に有効化、購入確認、管理者リセットコマンド、およびOneBlock/AOneBlock要件メッセージの新しい`en-US.yml`キーが追加されました。ロケールファイルを再生成または更新して、新しい文字列を取得してください。
 
     [Release v2.9.0](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/releases/tag/2.9.0)
@@ -512,13 +512,13 @@ MagicCobblestoneGenerator の JavaDocs は[こちら](https://ci.codemc.io/job/B
 
 === "GeneratorActivationEvent"
     !!! summary "説明"
-        プレイヤーがアイランドのジェネレーターを有効化/無効化したときに発火するイベントです。
+        プレイヤーが島のジェネレーターを有効化/無効化したときに発火するイベントです。
         このイベントはキャンセル可能です。
 
         クラスへのリンク: [GeneratorActivationEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorActivationEvent.java)
 
     !!! question "変数"
-        - `String islandUUID` - 対象アイランドの ID。
+        - `String islandUUID` - 対象島の ID。
         - `UUID targetPlayer` - ジェネレーターの有効化をトリガーしたプレイヤーの ID。
         - `String generator` - 有効化されたジェネレーターの名前。
         - `String generatorID` - 有効化されたジェネレーターの ID。
@@ -540,13 +540,13 @@ MagicCobblestoneGenerator の JavaDocs は[こちら](https://ci.codemc.io/job/B
 
 === "GeneratorUnlockEvent"
     !!! summary "説明"
-        プレイヤーがアイランドで新しいジェネレーターをアンロックしたときに発火するイベントです。
+        プレイヤーが島で新しいジェネレーターをアンロックしたときに発火するイベントです。
         このイベントはキャンセル可能です。
 
         クラスへのリンク: [GeneratorUnlockEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorUnlockEvent.java)
 
     !!! question "変数"
-        - `String islandUUID` - 対象アイランドの ID。
+        - `String islandUUID` - 対象島の ID。
         - `UUID targetPlayer` - ジェネレーターのアンロックをトリガーしたプレイヤーの ID。
         - `String generator` - アンロックされたジェネレーターの名前。
         - `String generatorID` - アンロックされたジェネレーターの ID。
@@ -566,13 +566,13 @@ MagicCobblestoneGenerator の JavaDocs は[こちら](https://ci.codemc.io/job/B
 
 === "GeneratorBuyEvent"
     !!! summary "説明"
-        プレイヤーがアイランドで新しいジェネレーターを購入したときに発火するイベントです。
+        プレイヤーが島で新しいジェネレーターを購入したときに発火するイベントです。
         このイベントはキャンセル**不可能**です。
 
         クラスへのリンク: [GeneratorBuyEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorBuyEvent.java)
 
     !!! question "変数"
-        - `String islandUUID` - 対象アイランドの ID。
+        - `String islandUUID` - 対象島の ID。
         - `UUID targetPlayer` - ジェネレーターを購入したプレイヤーの ID。
         - `String generator` - 購入されたジェネレーターの名前。
         - `String generatorID` - 購入されたジェネレーターの ID。
@@ -598,7 +598,7 @@ MagicCobblestoneGenerator の JavaDocs は[こちら](https://ci.codemc.io/job/B
         クラスへのリンク: [GeneratorPreBuyEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorPreBuyEvent.java)
 
     !!! question "変数"
-        - `String islandUUID` - 対象アイランドの ID。
+        - `String islandUUID` - 対象島の ID。
         - `UUID targetPlayer` - ジェネレーターを購入しているプレイヤーの ID。
         - `String generator` - 購入されるジェネレーターの名前。
         - `String generatorID` - 購入されるジェネレーターの ID。
@@ -627,7 +627,7 @@ MagicCobblestoneGenerator の JavaDocs は[こちら](https://ci.codemc.io/job/B
         クラスへのリンク: [GeneratorTreasureDropEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorTreasureDropEvent.java)
 
     !!! question "変数"
-        - `String islandUUID` - 対象アイランドの ID。
+        - `String islandUUID` - 対象島の ID。
         - `UUID targetPlayer` - トレジャーがドロップするプレイヤーの ID。
         - `String generator` - トレジャーをドロップするジェネレーターの名前。
         - `String generatorID` - トレジャーをドロップするジェネレーターの ID。
@@ -709,7 +709,7 @@ MagicCobblestoneGenerator の JavaDocs は[こちら](https://ci.codemc.io/job/B
         - `lockedIcon`: ItemStack - ロックされたジェネレーターアイコンの ItemStack。
         - `defaultGenerator`: boolean - ジェネレーターがデフォルトかどうかを示すブール値。
         - `priority`: int - ジェネレーターの優先度の値。
-        - `requiredMinIslandLevel`: int - ジェネレーターが動作するための最小アイランドレベル。
+        - `requiredMinIslandLevel`: int - ジェネレーターが動作するための最小島レベル。
         - `requiredBiomes`: Set<Biome> - ジェネレーターが動作するために必要なバイオームのセット。
         - `requiredPermissions`: Set<String> - ジェネレーターを購入できるために必要な権限のセット。
         - `generatorTierCost`: double - ジェネレーターの価格。

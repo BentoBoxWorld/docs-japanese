@@ -21,7 +21,7 @@ JavaDocsはこちら：[https://javadocs.bentobox.world](https://ci.codemc.io/jo
 
 # キャンセル可能なプレイヤーリセットイベント
 
-プレイヤーがチームを離れたり、アイランドがリセットされたりすると、BentoBox は各ゲームモードの `island.reset.on-leave` 設定に応じて、インベントリ・エンダーチェスト・所持金・体力・空腹度・経験値をクリアし、テイムした動物を野生に戻すことがあります。これらの各リセット動作は、実行**前**に**キャンセル可能な**イベントを発火するため、アドオンは「全部か無か」ではなく個々のリセットに拒否権を行使できます。リスナーがイベントをキャンセルすると、BentoBox はその動作をスキップします。
+プレイヤーがチームを離れたり、島がリセットされたりすると、BentoBox は各ゲームモードの `island.reset.on-leave` 設定に応じて、インベントリ・エンダーチェスト・所持金・体力・空腹度・経験値をクリアし、テイムした動物を野生に戻すことがあります。これらの各リセット動作は、実行**前**に**キャンセル可能な**イベントを発火するため、アドオンは「全部か無か」ではなく個々のリセットに拒否権を行使できます。リスナーがイベントをキャンセルすると、BentoBox はその動作をスキップします。
 
 これらのイベントは `world.bentobox.bentobox.api.events.player` にあります:
 
@@ -35,7 +35,7 @@ JavaDocsはこちら：[https://javadocs.bentobox.world](https://ci.codemc.io/jo
 | `PlayerResetHungerEvent` | 空腹度のリセット |
 | `PlayerResetExpEvent` | 経験値のリセット |
 
-すべてのイベントは `PlayerBaseEvent`（`Cancellable` を実装）を継承し、プレイヤーの UUID、アイランド、ワールドを保持します。リッスンは標準的な Bukkit の方法です:
+すべてのイベントは `PlayerBaseEvent`（`Cancellable` を実装）を継承し、プレイヤーの UUID、島、ワールドを保持します。リッスンは標準的な Bukkit の方法です:
 
 ```java
 @EventHandler

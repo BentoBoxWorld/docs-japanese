@@ -1,6 +1,6 @@
 # Visit アドオン
 
-**Visit** は他のプレイヤーのアイランドへの訪問を可能にするシンプルな BentoBox アドオンです。
+**Visit** は他のプレイヤーの島への訪問を可能にするシンプルな BentoBox アドオンです。
 これは Warps アドオンの代替です。
 
 作成・メンテナンス: [BONNe](https://github.com/BONNe)
@@ -33,13 +33,13 @@ BentoBox カスタム GUI の詳細はこちらをご覧ください: [Custom GU
 
     現在 2 つの GUI をカスタマイズできます:
 
-    - メインパネル: `main_panel` - すべてのアイランドを含むパネル。
+    - メインパネル: `main_panel` - すべての島を含むパネル。
     - 管理パネル: `manage_panel` - いくつかの設定オプションを含むパネル。
 
     各 GUI にはそれぞれがサポートする機能が含まれています。
 
 ??? question "`PREVIOUS`|`NEXT` ボタンタイプとは何ですか？"
-    PREVIOUS および NEXT ボタンタイプは、GUI にスペースよりも多くのアイランドがある場合に自動ページングを作成します。
+    PREVIOUS および NEXT ボタンタイプは、GUI にスペースよりも多くの島がある場合に自動ページングを作成します。
     これらのタイプにはデータの下に追加パラメーターがあります:
  
     - `indexing` - ボタンにページ番号を表示するかどうかを示します。
@@ -60,7 +60,7 @@ BentoBox カスタム GUI の詳細はこちらをご覧ください: [Custom GU
 
 ??? question "`SEARCH` ボタンタイプとは何ですか？"
     このボタンはメインパネルで利用可能です。
-    特定のアイランドを検索するためのボタンを作成します。
+    特定の島を検索するためのボタンを作成します。
 
     例: 
     ```yaml
@@ -81,7 +81,7 @@ BentoBox カスタム GUI の詳細はこちらをご覧ください: [Custom GU
 
 ??? question "`FILTER` ボタンタイプとは何ですか？"
     このボタンはメインパネルで利用可能です。
-    何らかのプロパティでアイランドをフィルタリングするためのボタンを作成します。
+    何らかのプロパティで島をフィルタリングするためのボタンを作成します。
 
     例: 
     ```yaml
@@ -103,12 +103,12 @@ BentoBox カスタム GUI の詳細はこちらをご覧ください: [Custom GU
 
 ??? question "`ISLAND` ボタンタイプとは何ですか？"
     このボタンはメインパネルで利用可能です。
-    ISLAND ボタンはアイランドオブジェクトの動的エントリを作成します。
+    ISLAND ボタンは島オブジェクトの動的エントリを作成します。
 
     タイトル、説明、アイコンを指定するとデータベースデータに基づく動的生成が上書きされます。デフォルトではこれらの値はデータベースエントリから生成されます。
     このボタンは 3 種類のアクションタイプをサポートしています:
 
-    - `VISIT` タイプはプレイヤーがアイランドを訪問できます
+    - `VISIT` タイプはプレイヤーが島を訪問できます
     - `CONFIRM` タイプは config で ask-payment-confirmation が有効な場合に訪問を確認できます。
     - `CANCEL` タイプは config で ask-payment-confirmation が有効な場合に訪問をキャンセルできます。
 
@@ -134,7 +134,7 @@ BentoBox カスタム GUI の詳細はこちらをご覧ください: [Custom GU
 
 ??? question "`PAYMENT` ボタンタイプとは何ですか？"
     このボタンは管理パネルで利用可能です。
-    訪問者がアイランドを訪問する際の支払い額を設定するためのボタンを作成します。
+    訪問者が島を訪問する際の支払い額を設定するためのボタンを作成します。
 
     例: 
     ```yaml
@@ -152,7 +152,7 @@ BentoBox カスタム GUI の詳細はこちらをご覧ください: [Custom GU
 
 ??? question "`OFFLINE` ボタンタイプとは何ですか？"
     このボタンは管理パネルで利用可能です。
-    アイランドメンバーが誰もオンラインでない場合にプレイヤーがアイランドを訪問できるかどうかを設定するためのボタンを作成します。
+    島メンバーが誰もオンラインでない場合にプレイヤーが島を訪問できるかどうかを設定するためのボタンを作成します。
 
     例: 
     ```yaml
@@ -194,12 +194,12 @@ BentoBox カスタム GUI の詳細はこちらをご覧ください: [Custom GU
     このアドオンではアドオンの `config.yml` でプレイヤーコマンドのエイリアスを変更できることに注意してください。
 
 === "プレイヤーコマンド"
-    - `/[player_command] visit <player>`: GUI を開くか、対象プレイヤーのアイランドを訪問します。
+    - `/[player_command] visit <player>`: GUI を開くか、対象プレイヤーの島を訪問します。
     - `/[player_command] visit configure`: 訪問設定を管理する GUI を開きます。
     - `/[player_command] visit setlocation`: 訪問者のスポーン場所を変更します。
 
 === "管理者コマンド"
-    - `/[admin_command] visit <player>`: アドオン設定の編集とアイランドデータの設定ができる GUI を開きます。
+    - `/[admin_command] visit <player>`: アドオン設定の編集と島データの設定ができる GUI を開きます。
 
 ## 権限
 
@@ -212,7 +212,7 @@ BentoBox カスタム GUI の詳細はこちらをご覧ください: [Custom GU
     - `[gamemode].visit` - プレイヤーが '/[player_command] visit' コマンドを使用できます。
     - `[gamemode].visit.configure` - プレイヤーが '/[admin_command] visit configure' コマンドを使用できます。
     - `[gamemode].visit.setlocation` - プレイヤーが '/[admin_command] visit setlocation' コマンドを使用できます。
-    - `visit.icon.[material]` - Visit GUI でプレイヤー所有アイランドのアイコンを変更できます。
+    - `visit.icon.[material]` - Visit GUI でプレイヤー所有島のアイコンを変更できます。
 
 === "管理者権限"
     - `[gamemode].admin.visit` - プレイヤーが '/[admin_command] visit' コマンドとそのサブコマンドを使用できます。
@@ -225,8 +225,8 @@ BentoBox カスタム GUI の詳細はこちらをご覧ください: [Custom GU
 
 アドオンは 2 つの BentoBox 保護フラグを導入します:
 
-- ![pumpkin_pie](https://static.wikia.nocookie.net/minecraft_gamepedia/images/a/ac/Pumpkin_Pie_JE2_BE2.png){: loading=lazy width=16px } ALLOW_VISITS_FLAG: アイランド設定でアイランドへの訪問を有効/無効にするフラグ。
-- ![paper](https://static.wikia.nocookie.net/minecraft_gamepedia/images/f/f2/Paper_JE2_BE2.png){: loading=lazy width=16px } RECEIVE_VISIT_MESSAGE_FLAG: アイランド設定でアイランドメンバーが訪問/退去メッセージを受け取るかどうかを有効/無効にするフラグ。
+- ![pumpkin_pie](https://static.wikia.nocookie.net/minecraft_gamepedia/images/a/ac/Pumpkin_Pie_JE2_BE2.png){: loading=lazy width=16px } ALLOW_VISITS_FLAG: 島設定で島への訪問を有効/無効にするフラグ。
+- ![paper](https://static.wikia.nocookie.net/minecraft_gamepedia/images/f/f2/Paper_JE2_BE2.png){: loading=lazy width=16px } RECEIVE_VISIT_MESSAGE_FLAG: 島設定で島メンバーが訪問/退去メッセージを受け取るかどうかを有効/無効にするフラグ。
 
 
 ## よくある質問
@@ -241,16 +241,16 @@ BentoBox カスタム GUI の詳細はこちらをご覧ください: [Custom GU
     はい、管理者はコマンド `/[admin_cmd] setspawnpoint` で設定できます。ただし、訪問者は「危険な」スポットにテレポートされず、場所が安全でない場合はより安全な場所にテレポートされることに注意してください。
 
 ??? question "プレイヤーはカスタムアイコンを設定できますか？"
-    はい、Visit パネルのアイランドアイコンはアイランドオーナーに `visit.icon.[material]` 権限を付与することで変更できます。
+    はい、Visit パネルの島アイコンは島オーナーに `visit.icon.[material]` 権限を付与することで変更できます。
 
 ??? question "エコノミーを使いたくありません。完全に無効にできますか？"
     はい、設定オプション `disable-economy` ですべてのエコノミー部分を完全に無効にできます。
 
-??? question "アイランドメンバーが訪問値を変更できるようにする/しないにはどうすればいいですか？"
-    アイランドオーナー（および `CHANGE_SETTINGS` 権限を持つメンバー）は設定パネルで `RANKED_COMMANDS` アクセスを編集できます。一覧に `/[player_cmd] visit configure` コマンドが表示されます。
+??? question "島メンバーが訪問値を変更できるようにする/しないにはどうすればいいですか？"
+    島オーナー（および `CHANGE_SETTINGS` 権限を持つメンバー）は設定パネルで `RANKED_COMMANDS` アクセスを編集できます。一覧に `/[player_cmd] visit configure` コマンドが表示されます。
 
-??? question "アイランドメンバーが訪問場所を変更できるようにする/しないにはどうすればいいですか？"
-    アイランドオーナー（および `CHANGE_SETTINGS` 権限を持つメンバー）は設定パネルで `RANKED_COMMANDS` アクセスを編集できます。一覧に `/[player_cmd] visit setlocation` コマンドが表示されます。
+??? question "島メンバーが訪問場所を変更できるようにする/しないにはどうすればいいですか？"
+    島オーナー（および `CHANGE_SETTINGS` 権限を持つメンバー）は設定パネルで `RANKED_COMMANDS` アクセスを編集できます。一覧に `/[player_cmd] visit setlocation` コマンドが表示されます。
 
 ## 翻訳
 
@@ -293,15 +293,15 @@ Visit の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Vis
 
 === "VisitEvent"
     !!! summary "説明"
-        プレイヤーがアイランドにテレポートされる前、ただし支払い後に発火するイベントです。
+        プレイヤーが島にテレポートされる前、ただし支払い後に発火するイベントです。
 
         キャンセル可能です。（キャンセル時に支払いは返却されません）
 
         クラスへのリンク: [VisitEvent](https://github.com/BentoBoxWorld/Visit/blob/develop/src/main/java/world/bentobox/visit/events/VisitEvent.java)
 
     !!! question "変数"
-        - `User player` - アイランドを訪問しようとしているプレイヤーの ID。
-        - `Island island` - プレイヤーが訪問しようとしているアイランド。
+        - `User player` - 島を訪問しようとしているプレイヤーの ID。
+        - `Island island` - プレイヤーが訪問しようとしている島。
         - `boolean cancelled` - イベントがキャンセルされたかどうかを示すブール値。
  
     !!! example "コード例"

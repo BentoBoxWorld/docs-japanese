@@ -90,7 +90,7 @@ hide:
         <span class="bb-step-num">保護</span>
       </div>
       <p class="bb-step-title">保護・フラグ・ランク</p>
-      <p class="bb-step-body">来客とチームメンバーがアイランドで何ができるか、また世界の他の部分のルール。</p>
+      <p class="bb-step-body">来客とチームメンバーが島で何ができるか、また世界の他の部分のルール。</p>
       <a href="BentoBox/Island-Protection,-Flags-&amp;-Ranks" class="bb-step-link">ガイドを読む &rarr;</a>
     </div>
     <div class="bb-step-card">
@@ -103,18 +103,18 @@ hide:
     </div>
     <div class="bb-step-card">
       <div class="bb-step-header">
-        <span class="bb-step-num">アイランド</span>
+        <span class="bb-step-num">島</span>
       </div>
-      <p class="bb-step-title">アイランド</p>
-      <p class="bb-step-body">アイランドの作成・リセット・削除、ホーム、プレイヤーが複数のアイランドを所有する方法。</p>
+      <p class="bb-step-title">島</p>
+      <p class="bb-step-body">島の作成・リセット・削除、ホーム、プレイヤーが複数の島を所有する方法。</p>
       <a href="BentoBox/About/IslandManagement" class="bb-step-link">ガイドを読む &rarr;</a>
     </div>
     <div class="bb-step-card">
       <div class="bb-step-header">
         <span class="bb-step-num">ブループリント</span>
       </div>
-      <p class="bb-step-title">スターターアイランド</p>
-      <p class="bb-step-body">プレイヤーが最初にスポーンするアイランドを構築し、「アイランド作成」メニューで選択肢を提供します。</p>
+      <p class="bb-step-title">スターター島</p>
+      <p class="bb-step-body">プレイヤーが最初にスポーンする島を構築し、「島作成」メニューで選択肢を提供します。</p>
       <a href="BentoBox/Blueprints" class="bb-step-link">ガイドを読む &rarr;</a>
     </div>
     <div class="bb-step-card">

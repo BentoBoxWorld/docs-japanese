@@ -1,6 +1,6 @@
 # CheckMeOut
 
-これはアイランド審査申請アドオンです。このアドオンにより、プレイヤーが自分のアイランドを管理者の審査のために提出できます。管理者はサーバー全体のチャレンジやコンペティションを設定し、プレイヤーが参加してアイランドを提出できます。管理者は提出されたアイランドの一覧を表示する GUI があり、そこからアイランドにテレポートできます。アイランドが管理者に確認されると削除でき、またはアクティビティ全体が終わったら全ての提出をクリアできます。
+これは島審査申請アドオンです。このアドオンにより、プレイヤーが自分の島を管理者の審査のために提出できます。管理者はサーバー全体のチャレンジやコンペティションを設定し、プレイヤーが参加して島を提出できます。管理者は提出された島の一覧を表示する GUI があり、そこから島にテレポートできます。島が管理者に確認されると削除でき、またはアクティビティ全体が終わったら全ての提出をクリアできます。
 
 作成・メンテナンス: [tastybento](https://github.com/tastybento)
 
@@ -39,10 +39,10 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
 
     現在カスタマイズできる GUI は 1 つです:
 
-    - メインパネル: `view_panel` - 提出されたアイランドが含まれるパネル。
+    - メインパネル: `view_panel` - 提出された島が含まれるパネル。
 
 ??? question "`PREVIOUS`|`NEXT` ボタンタイプとは何ですか？"
-    PREVIOUS と NEXT ボタンタイプは、GUI のスペースより多くのアイランドがある場合に自動ページングを作成できます。
+    PREVIOUS と NEXT ボタンタイプは、GUI のスペースより多くの島がある場合に自動ページングを作成できます。
     これらのタイプには data の下に追加パラメーターがあります:
 
     - `indexing` - ボタンにページ番号を表示するかどうかを示します。
@@ -92,7 +92,7 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
 
 ??? question "`ISLAND` ボタンタイプとは何ですか？"
     このボタンはメインパネルで利用できます。
-    ISLAND ボタンはアイランドオブジェクトの動的エントリを作成します。
+    ISLAND ボタンは島オブジェクトの動的エントリを作成します。
 
     タイトル、説明、アイコンを指定するとデータベースデータに基づく動的生成が上書きされます。デフォルトではこれらの値はデータベースエントリから生成されます。
     このボタンは 3 つの異なるアクションタイプをサポートします:
@@ -135,15 +135,15 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
     このアドオンではアドオンの `config.yml` ファイルでプレイヤーコマンドのエイリアスを変更できることに注意してください。
 
 === "プレイヤーコマンド"
-    - `/[player_command] checkmeout`: アイランドを審査のために提出します。
-    - `/[player_command] checkmeout view`: 他の提出されたアイランドを表示する GUI を開きます。
+    - `/[player_command] checkmeout`: 島を審査のために提出します。
+    - `/[player_command] checkmeout view`: 他の提出された島を表示する GUI を開きます。
 
 === "管理者コマンド"
     - `/[admin_command] checkmeout`: メイン管理者コマンド。
-    - `/[admin_command] checkmeout check <player>`: 提出されたアイランドにプレイヤーをテレポートします。
-    - `/[admin_command] checkmeout clearall`: 提出された全てのアイランドを削除します。
-    - `/[admin_command] checkmeout delete <player>`: <player> が提出したアイランドを削除します。
-    - `/[admin_command] checkmeout seesubs`: 提出された全てのアイランドを表示するメニューを開きます。
+    - `/[admin_command] checkmeout check <player>`: 提出された島にプレイヤーをテレポートします。
+    - `/[admin_command] checkmeout clearall`: 提出された全ての島を削除します。
+    - `/[admin_command] checkmeout delete <player>`: <player> が提出した島を削除します。
+    - `/[admin_command] checkmeout seesubs`: 提出された全ての島を表示するメニューを開きます。
 
 
 ## 権限
@@ -154,9 +154,9 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
     同様に AcidIsland を使用している場合、プレフィックスは `acidisland` です。
 
 === "プレイヤー権限"
-    - `[gamemode].checkmeout` - プレイヤーがアイランドを提出するための '/[player_command] checkmeout' コマンドを使用できます。デフォルト: true。
-    - `[gamemode].checkmeout.view` - プレイヤーが全提出アイランドを表示するための '/[admin_command] checkmeout view' コマンドを使用できます。デフォルト: true。
-    - `checkmeout.icon.[material]` - プレイヤー所有のアイランドの View GUI でのアイコン変更を許可します。デフォルト: false。
+    - `[gamemode].checkmeout` - プレイヤーが島を提出するための '/[player_command] checkmeout' コマンドを使用できます。デフォルト: true。
+    - `[gamemode].checkmeout.view` - プレイヤーが全提出島を表示するための '/[admin_command] checkmeout view' コマンドを使用できます。デフォルト: true。
+    - `checkmeout.icon.[material]` - プレイヤー所有の島の View GUI でのアイコン変更を許可します。デフォルト: false。
 
 === "管理者権限"
     - `[gamemode].checkmeout.admin.check` - '/[admin_command] checkmeout check' コマンドを使用できます。デフォルト: OP。
@@ -192,12 +192,12 @@ CheckMeOut をプロジェクトの依存関係として追加する必要があ
 
 === "IslandSubmittedEvent"
     !!! summary "説明"
-        プレイヤーが審査のためにアイランドを提出した後にトリガーされるイベントです。
+        プレイヤーが審査のために島を提出した後にトリガーされるイベントです。
 
         クラスへのリンク: [IslandSubmittedEvent](https://github.com/BentoBoxWorld/CheckMeOut/blob/develop/src/main/java/world/bentobox/checkmeout/events/IslandSubmittedEvent.java)
 
     !!! question "変数"
-        - `UUID uuid` - アイランドを提出したプレイヤーの ID。
+        - `UUID uuid` - 島を提出したプレイヤーの ID。
         - `Location location` - 提出の場所。
  
     !!! example "コード例"

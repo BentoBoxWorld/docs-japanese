@@ -1,6 +1,6 @@
 # Biomes
 
-**Biomes** はプレイヤーがアイランドの**バイオームを変更**できるようにします。
+**Biomes** はプレイヤーが島の**バイオームを変更**できるようにします。
 
 作成・メンテナンス: [BONNe](https://github.com/BONNe)
 
@@ -76,7 +76,7 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
     現在カスタマイズできる GUI は 3 つです:
 
     - メインパネル: `main_panel` - ユーザーが購入または使用できる全バイオームが含まれるパネル。
-    - 詳細パネル: `advanced_panel` - バイオームをアイランドに適用する異なる方法を選択できるパネル。
+    - 詳細パネル: `advanced_panel` - バイオームを島に適用する異なる方法を選択できるパネル。
     - 購入パネル: `buy_panel` - プレイヤーが購入できるバイオームが含まれるパネル。
 
     各 GUI にはそれぞれに固有の機能があります。
@@ -217,14 +217,14 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
     Biomes アドオンのプレイヤーコマンドは完全に設定可能です。Biomes アドオンの設定ファイルで変更できます。以下はこれらのコマンドのデフォルト名です。
 
 === "プレイヤーコマンド"
-    - `/[player_command] biomes`: ユーザーのアイランドのバイオームを変更できる GUI を開きます。
+    - `/[player_command] biomes`: ユーザーの島のバイオームを変更できる GUI を開きます。
     - `/[player_command] biomes help`: 全コマンドのヘルプを表示します。
-    - `/[player_command] biomes set <biome> [<type>] [<size>]`: GUI を開かずにアイランドのバイオームを変更します。`<type>` と `<size>` パラメーターが指定されない場合、アドオン設定のデフォルト値が使用されます。
+    - `/[player_command] biomes set <biome> [<type>] [<size>]`: GUI を開かずに島のバイオームを変更します。`<type>` と `<size>` パラメーターが指定されない場合、アドオン設定のデフォルト値が使用されます。
     - `/[player_command] biomes buy <biome>`: GUI を開かずにバイオームを購入します。
 
     !!! info "情報"
         - `<biome>` は実際の Minecraft バイオーム名ではない場合があります。管理者が定義します。
-        - `<type>` はバイオーム変更タイプの3つのうちの一つです。アイランド全体（`ISLAND`）、現在のチャンク（`CHUNK`）、またはプレイヤー周辺の距離（`RANGE`）でバイオームを変更します。
+        - `<type>` はバイオーム変更タイプの3つのうちの一つです。島全体（`ISLAND`）、現在のチャンク（`CHUNK`）、またはプレイヤー周辺の距離（`RANGE`）でバイオームを変更します。
 
 
 === "管理者コマンド"
@@ -233,7 +233,7 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
     - `/[admin_command] biomes import [<file>]`: `biomesTemplate.yml` 設定ファイルまたは指定されたファイルからバイオームをインポートします。
     - `/[admin_command] biomes set <player> <biome> [<type>] [<size>]`: ユーザーのバイオーム設定コマンドと同様ですが、バイオームを更新するプレイヤーも指定する必要があります。
     - `/[admin_command] biomes migrate`: バイオームアドオンのデータを移行します。通常は古いバージョンから新しいバージョンへのアップグレード時に使用します。
-    - `/[admin_command] biomes unlock <player> <biome_id> [true]`: プレイヤーのアイランドで指定されたバイオームのロックを解除します（末尾に `true` を追加すると購入も行います）。
+    - `/[admin_command] biomes unlock <player> <biome_id> [true]`: プレイヤーの島で指定されたバイオームのロックを解除します（末尾に `true` を追加すると購入も行います）。
 
 ## 権限
 
@@ -269,10 +269,10 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
 
     [Release v2.3.2](https://github.com/BentoBoxWorld/Biomes/releases/tag/2.3.2)
 
-??? warning "v2.3.1 の新機能 — 海洋アイランドの修正"
+??? warning "v2.3.1 の新機能 — 海洋島の修正"
     **リリース日：** 2026-06-14
 
-    - ⚙️🔺 **バイオーム変更が海洋アイランドにも再び適用されるようになりました。** `change-ocean-biomes` オプション（2.3.0 で追加）のデフォルトが `false` だったため、Biomes はすでに海洋バイオームであるすべてのブロックをスキップしていました — そのため、全体が海洋バイオーム（SkyBlock/AcidIsland のボイドワールドは全体が `warm_ocean`）のアイランドは、成功と報告されながら完全にスキップされていました。**デフォルトは `true` になりました。** [#171](https://github.com/BentoBoxWorld/Biomes/issues/171) を修正。
+    - ⚙️🔺 **バイオーム変更が海洋島にも再び適用されるようになりました。** `change-ocean-biomes` オプション（2.3.0 で追加）のデフォルトが `false` だったため、Biomes はすでに海洋バイオームであるすべてのブロックをスキップしていました — そのため、全体が海洋バイオーム（SkyBlock/AcidIsland のボイドワールドは全体が `warm_ocean`）の島は、成功と報告されながら完全にスキップされていました。**デフォルトは `true` になりました。** [#171](https://github.com/BentoBoxWorld/Biomes/issues/171) を修正。
 
     🔺 **注意：** 2.3.0 からアップグレードするサーバーでは、このバージョンでは既存の `config.yml` に `change-ocean-biomes` の行が自動的には書き込まれませんが、新しいデフォルト（`true`）はメモリ上で有効になるため、バイオーム変更は再び機能します。この設定の可視性の問題は 2.3.2 で完全に修正されています。
 
@@ -281,12 +281,12 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
 ??? warning "v2.3.0 の新機能 — BentoBox 3.14.0+ と Paper が必要"
     **リリース日：** 2026-05-05
 
-    - ⚙️ **海洋バイオームの保護。** 新しい `change-ocean-biomes` 設定オプション（デフォルト：`false`）が追加され、バイオーム変更が海洋ブロック（`OCEAN`、`WARM_OCEAN`、`DEEP_OCEAN` など）を上書きするのを防ぎます。アイランドの海岸線と水中エリアが保たれます。`true` に設定すれば従来の動作に戻ります。
-    - **`COMMAND` パネルアクションタイプ。** パネルボタンがクリック時にコマンドを実行できるようになりました。スタンドアロンのボタンタイプとして、また既存のバイオームボタンのアクションとして `CHANGE`/`BUY`/`ADVANCED_PANEL` と並んで使えます。「アイランドパネルへ戻る」ボタンや任意のカスタム連携に便利です。
+    - ⚙️ **海洋バイオームの保護。** 新しい `change-ocean-biomes` 設定オプション（デフォルト：`false`）が追加され、バイオーム変更が海洋ブロック（`OCEAN`、`WARM_OCEAN`、`DEEP_OCEAN` など）を上書きするのを防ぎます。島の海岸線と水中エリアが保たれます。`true` に設定すれば従来の動作に戻ります。
+    - **`COMMAND` パネルアクションタイプ。** パネルボタンがクリック時にコマンドを実行できるようになりました。スタンドアロンのボタンタイプとして、また既存のバイオームボタンのアクションとして `CHANGE`/`BUY`/`ADVANCED_PANEL` と並んで使えます。「島パネルへ戻る」ボタンや任意のカスタム連携に便利です。
     - **再構築された `biomesTemplate.yml`。** 44 種類のバイオーム（以前の約 29 種類から増加）、コスト再調整、9 つの新規バイオーム（マングローブの沼地、Pale Garden（The Creaking モブ含む）、竹のジャングルなど）。3 つのスターターバンドル（Starter、Explorer、Nether & End）と `PER_USAGE` コストの実例を提供。
     - **ゲームモードを意識したアンロック通知。** 正しいゲームモードのワールドにいるプレイヤーには使い慣れたクリック可能な「今すぐ使う」プロンプトが表示され、別のワールドにいるプレイヤーにはバイオームがアンロックされたゲームモード名を含むプレーンなメッセージが表示されます。違うワールドでコマンドを実行する混乱を避けます。
     - **初回起動時のデフォルトバイオーム自動インポート。** ゲームモードにバイオームが設定されていない場合、`biomesTemplate.yml` から自動的にインポートされるようになりました。新規インストールでの手動 `import` 手順が不要に。
-    - **アイランド削除/リセット時のバイオームキューのキャンセル。** アイランドが削除またはリセットされると、キューに入っているバイオーム更新タスクと進行中のタスクが `IslandDeleteEvent` と `IslandResettedEvent` でキャンセルされ、進行中のタスクは `AtomicBoolean` フラグにより次のチャンク境界で停止します。
+    - **島削除/リセット時のバイオームキューのキャンセル。** 島が削除またはリセットされると、キューに入っているバイオーム更新タスクと進行中のタスクが `IslandDeleteEvent` と `IslandResettedEvent` でキャンセルされ、進行中のタスクは `AtomicBoolean` フラグにより次のチャンク境界で停止します。
     - 🐛 管理者 GUI ツールチップでの浮動小数点表示の不正確さを修正（例：`0.0299999999329447746` → `0.03`）。
     - 🐛 小数フォーマッターを `Locale.ROOT` に固定し、ドイツ語などコンマ区切りロケールでも `0.5` が `0.5` と表示されるように。
     - 🐛 99 ブロックのスタック上限を超えるバイオームテンプレートのアイテムが、ロード失敗ではなく有効なスタックサイズに分割されるように。
@@ -350,7 +350,7 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
     !!! question "変数"
         - `@NotNull BiomesObject biomesObject` - ロック解除される biomesObject。
         - `@Nullable User user` - biomesObject のロックを解除するユーザー。
-        - `@NotNull Island island` - biomesObject のロックが解除されるアイランド。
+        - `@NotNull Island island` - biomesObject のロックが解除される島。
         
     !!! example "コード例"
         ```java
@@ -381,7 +381,7 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
     !!! question "変数"
         - `@NotNull BiomesObject biomesObject` - 購入される biomesObject。
         - `@NotNull User user` - biomesObject を購入するユーザー。
-        - `@NotNull Island island` - biomesObject が購入されるアイランド。
+        - `@NotNull Island island` - biomesObject が購入される島。
         
     !!! example "コード例"
         ```java
@@ -410,7 +410,7 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
     !!! question "変数"
         - `@NotNull BiomesObject biomesObject` - 使用される biomesObject。
         - `@Nullable User user` - バイオーム変更をトリガーするユーザー。
-        - `@NotNull Island island` - バイオームが変更されるアイランド。
+        - `@NotNull Island island` - バイオームが変更される島。
         - `@NotNull BlockVector minCoordinate` - バイオーム変更の最小座標。
         - `@NotNull BlockVector maxCoordinate` - バイオーム変更の最大座標。
         
@@ -453,7 +453,7 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
     !!! question "変数"
         - `@NotNull BiomesObject biomesObject` - 使用された biomesObject。
         - `@Nullable User user` - バイオーム変更をトリガーしたユーザー。
-        - `@NotNull Island island` - バイオームが変更されたアイランド。
+        - `@NotNull Island island` - バイオームが変更された島。
         - `@NotNull BlockVector minCoordinate` - バイオーム変更の最小座標。
         - `@NotNull BlockVector maxCoordinate` - バイオーム変更の最大座標。
         - `@Nullable Result result` - バイオーム変更後の結果値。結果値は次のとおりです:
@@ -516,7 +516,7 @@ Biomes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Bi
         - `icon`: ItemStack - GUI でバイオームを表すアイテム。
         - `order`: Integer - 指定されたバイオームの順序番号。
         - `cost`: Integer - バイオームの使用コスト。
-        - `level`: Long - バイオームを使用するために必要な最小アイランドレベル。
+        - `level`: Long - バイオームを使用するために必要な最小島レベル。
         - `permissions`: Set&lt;String&gt; - バイオームを使用するために必要な権限のリスト。
 
     !!! failure "失敗"

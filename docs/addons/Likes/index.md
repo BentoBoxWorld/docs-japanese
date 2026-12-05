@@ -1,6 +1,6 @@
 # Likes
 
-**Likes** はプレイヤーが他のアイランドをいいね、悪いね、またはスターで評価できるようにします。
+**Likes** はプレイヤーが他の島をいいね、悪いね、またはスターで評価できるようにします。
 
 作成・メンテナンス: [BONNe](https://github.com/BONNe)
 
@@ -35,9 +35,9 @@
 !!! summary "Likes モード"
     mode: アドオンが動作するモードを変更できます
 
-    - LIKES - アイランドにいいねのみを追加できます。
-    - LIKES_DISLIKES - アイランドにいいねと悪いねのみを追加できます。
-    - STARS - アイランドをスターで評価できます。
+    - LIKES - 島にいいねのみを追加できます。
+    - LIKES_DISLIKES - 島にいいねと悪いねのみを追加できます。
+    - STARS - 島をスターで評価できます。
 
 一度に使用できるモードは 1 つだけです。
 
@@ -51,8 +51,8 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
 
     現在カスタマイズできる GUI は 3 つです:
 
-    - 表示パネル: `view_panels` - プレイヤーのアイランドをいいねした人を表示するパネル。
-    - トップパネル: `top_panel` - 特定の値でトップアイランドが含まれるパネル。
+    - 表示パネル: `view_panels` - プレイヤーの島をいいねした人を表示するパネル。
+    - トップパネル: `top_panel` - 特定の値でトップ島が含まれるパネル。
     - 管理パネル: `manage_panels` - いいね/悪いねまたはスターを追加できるパネル。
 
     表示パネルと管理パネルには各モード用の 3 つの異なるパネルがあります。
@@ -67,8 +67,8 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
 
 === "プレイヤーコマンド"
     - `/[player_command] likes`: いいね、悪いね、スターを追加/削除する GUI を開きます。
-    - `/[player_command] likes top`: いいね、悪いね、スターでトップアイランドを表示する GUI を開きます。
-    - `/[player_command] likes view <player>`: アイランドにいいねやスターを付けた人を表示する GUI を開きます。
+    - `/[player_command] likes top`: いいね、悪いね、スターでトップ島を表示する GUI を開きます。
+    - `/[player_command] likes view <player>`: 島にいいねやスターを付けた人を表示する GUI を開きます。
 
 === "管理者コマンド"
     - `/[admin_command] likes`: 管理者 GUI を開きます。
@@ -85,7 +85,7 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
     - `[gamemode].likes` - (デフォルト: `true`) - プレイヤーが '/[player_command] likes' コマンドを使用できます。
     - `[gamemode].likes.top` - (デフォルト: `true`) - プレイヤーが '/[player_command] likes top' コマンドを使用できます。
     - `[gamemode].likes.view` - (デフォルト: `true`) - プレイヤーが '/[player_command] likes top' コマンドを使用できます。
-    - `[gamemode].likes.icon.[MATERIAL]` - (デフォルト: `false`) - トップ GUI でアイランドオーナーのアイコン変更を許可します。
+    - `[gamemode].likes.icon.[MATERIAL]` - (デフォルト: `false`) - トップ GUI で島オーナーのアイコン変更を許可します。
 
 === "管理者権限"
     - `[gamemode].likes.view.others` - (デフォルト: `op`) - プレイヤーが '/[player_command] likes view <player>' コマンドを使用できます。
@@ -109,24 +109,24 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
 ??? question "悪いねを無効にできますか？"
     はい、Likes アドオンは 3 つの動作モードをサポートしています:
 
-    - Likes: アイランドにいいねのみを追加できます
+    - Likes: 島にいいねのみを追加できます
     - LikesDislikes: いいねと悪いねを追加できます
-    - Stars: プレイヤーのアイランドを 1〜5 つのスターで評価できます
+    - Stars: プレイヤーの島を 1〜5 つのスターで評価できます
        
 ??? question "他のプレイヤーのいいねを見ることはできますか？"
     はい、ただし権限 `[gamemode].likes.view.others` が必要です。
     
     その権限があればプレイヤーは `/[playercmd] likes view <player>` を使って他のプレイヤーのいいねを確認できます。
     
-??? question "特定のアイランドだけ表示アイコンを変更できますか？"
+??? question "特定の島だけ表示アイコンを変更できますか？"
     はい、可能です。
     
     2 つの方法があります:
     
-    1. 管理者 GUI でアイランドを選択して表示するブロックを選択できます。
-    2. アイランドオーナーに権限を追加する: `[gamemode].likes.icon.[MATERIAL]`
+    1. 管理者 GUI で島を選択して表示するブロックを選択できます。
+    2. 島オーナーに権限を追加する: `[gamemode].likes.icon.[MATERIAL]`
         
-    注意: PLAYER_HEAD はアイランドオーナーの頭に変換されます。
+    注意: PLAYER_HEAD は島オーナーの頭に変換されます。
 
 ## 翻訳
 
@@ -169,7 +169,7 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
 === "LikeAddEvent"
     !!! summary "説明"
-        プレイヤーがアイランドに新しいいいねを追加したときにトリガーされるイベントです。
+        プレイヤーが島に新しいいいねを追加したときにトリガーされるイベントです。
 
         このイベントは情報提供のみです。キャンセルできません。
 
@@ -178,7 +178,7 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
     !!! question "変数"
         - `UUID user` - いいねを追加したプレイヤーの ID。
-        - `String islandId` - いいねを受け取るアイランドの ID。
+        - `String islandId` - いいねを受け取る島の ID。
         
     !!! example "例"
         ```java
@@ -191,7 +191,7 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
 === "LikeRemoveEvent"
     !!! summary "説明"
-        プレイヤーがアイランドからいいねを削除したときにトリガーされるイベントです。
+        プレイヤーが島からいいねを削除したときにトリガーされるイベントです。
 
         このイベントは情報提供のみです。キャンセルできません。
 
@@ -199,7 +199,7 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
     !!! question "変数"
         - `UUID user` - いいねを削除したプレイヤーの ID。
-        - `String islandId` - いいねを失うアイランドの ID。
+        - `String islandId` - いいねを失う島の ID。
         
     !!! example "例"
         ```java
@@ -212,7 +212,7 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
    
 === "DislikeAddEvent"
     !!! summary "説明"
-        プレイヤーがアイランドに新しい悪いねを追加したときにトリガーされるイベントです。
+        プレイヤーが島に新しい悪いねを追加したときにトリガーされるイベントです。
 
         このイベントは情報提供のみです。キャンセルできません。
 
@@ -220,7 +220,7 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
     !!! question "変数"
         - `UUID user` - 悪いねを追加したプレイヤーの ID。
-        - `String islandId` - 悪いねを受け取るアイランドの ID。
+        - `String islandId` - 悪いねを受け取る島の ID。
 
     !!! example "例"
         ```java
@@ -233,7 +233,7 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
 === "DislikeRemoveEvent"
     !!! summary "説明"
-        プレイヤーがアイランドから悪いねを削除したときにトリガーされるイベントです。
+        プレイヤーが島から悪いねを削除したときにトリガーされるイベントです。
 
         このイベントは情報提供のみです。キャンセルできません。
 
@@ -241,7 +241,7 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
     !!! question "変数"
         - `UUID user` - 悪いねを削除したプレイヤーの ID。
-        - `String islandId` - 悪いねを失うアイランドの ID。
+        - `String islandId` - 悪いねを失う島の ID。
 
     !!! example "例"
         ```java
@@ -254,7 +254,7 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
 === "StarsAddEvent"
     !!! summary "説明"
-        プレイヤーがアイランドに新しいスターを追加したときにトリガーされるイベントです。
+        プレイヤーが島に新しいスターを追加したときにトリガーされるイベントです。
 
         このイベントは情報提供のみです。キャンセルできません。
 
@@ -262,7 +262,7 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
     !!! question "変数"
         - `UUID user` - スターを追加したプレイヤーの ID。
-        - `String islandId` - スターを受け取るアイランドの ID。
+        - `String islandId` - スターを受け取る島の ID。
         - `int value` - 追加されたスターの値（1〜5）
 
     !!! example "例"
@@ -277,7 +277,7 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
 === "StarsRemoveEvent"
     !!! summary "説明"
-        プレイヤーがアイランドからスターを削除したときにトリガーされるイベントです。
+        プレイヤーが島からスターを削除したときにトリガーされるイベントです。
 
         このイベントは情報提供のみです。キャンセルできません。
 
@@ -285,7 +285,7 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
     !!! question "変数"
         - `UUID user` - スターを追加したプレイヤーの ID。
-        - `String islandId` - スターを失うアイランドの ID。
+        - `String islandId` - スターを失う島の ID。
 
     !!! example "例"
         ```java
@@ -304,30 +304,30 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
 === "island-likes"
     !!! summary "説明"
-        指定されたワールドのアイランドに保存されたいいねデータを返します。
+        指定されたワールドの島に保存されたいいねデータを返します。
 
     !!! question "入力"
         - `world-name`: String - ワールドの名前。
-        - `island`: String - アイランドの UUID。
+        - `island`: String - 島の UUID。
 
     !!! success "出力"
         出力は以下のキーを持つ `Map<String, Object>` です:
 
-        - `likes`: long - 指定されたアイランドに設定されたいいねの数。
-        - `dislikes`: long - 指定されたアイランドに設定された悪いねの数。
-        - `rank`: long - 指定されたアイランドのランク数。
-        - `stars`: double - 指定されたアイランドの平均スター値。
+        - `likes`: long - 指定された島に設定されたいいねの数。
+        - `dislikes`: long - 指定された島に設定された悪いねの数。
+        - `rank`: long - 指定された島のランク数。
+        - `stars`: double - 指定された島の平均スター値。
         - `placeByLikes`: integer - いいねによるランキングでの順位。
         - `placeByDislikes`: integer - 悪いねによるランキングでの順位。
         - `placeByRank`: integer - ランクによるランキングでの順位。
         - `placeByStars`: integer - スターによるランキングでの順位。
-        - `likedBy`: List&lt;UUID&gt; - 指定されたアイランドをいいねしたプレイヤーの UUID のリスト。
-        - `dislikedBy`: List&lt;UUID&gt; - 指定されたアイランドを悪いねしたプレイヤーの UUID のリスト。
-        - `staredBy`: Map&lt;UUID, Integer&gt; - 指定されたアイランドをスターしたプレイヤーの UUID と追加したスター数のマップ。
+        - `likedBy`: List&lt;UUID&gt; - 指定された島をいいねしたプレイヤーの UUID のリスト。
+        - `dislikedBy`: List&lt;UUID&gt; - 指定された島を悪いねしたプレイヤーの UUID のリスト。
+        - `staredBy`: Map&lt;UUID, Integer&gt; - 指定された島をスターしたプレイヤーの UUID と追加したスター数のマップ。
 
 
     !!! failure "失敗"
-        `world-name` が提供されていないか存在しないかゲームモードワールドでない場合、またはアイランドが提供されていないかアイランドのデータが空の場合、このハンドラーは空のマップを返します。
+        `world-name` が提供されていないか存在しないかゲームモードワールドでない場合、または島が提供されていないか島のデータが空の場合、このハンドラーは空のマップを返します。
 
     !!! example "コード例"
         ```java
@@ -343,14 +343,14 @@ Likes の JavaDocs は[こちら](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
 === "top-ten-likes"
     !!! summary "説明"
-        トップ 10 のアイランド UUID とその値のマップを含む `Map<String, Number>` を返します。
+        トップ 10 の島 UUID とその値のマップを含む `Map<String, Number>` を返します。
 
     !!! question "入力"
         - `world-name`: String - ワールドの名前。
         - `type`: String - トップのタイプ。サポート: STARS、LIKES、DISLIKES、RANK。
 
     !!! success "出力"
-        トップ 10 のアイランドの UUID をキーとし、アイランドのトップ値を値とするマップ。
+        トップ 10 の島の UUID をキーとし、島のトップ値を値とするマップ。
 
     !!! failure "失敗"
         `world-name` が提供されていないか存在しないかゲームモードワールドでない場合、または指定されたトップタイプにデータがない場合、このハンドラーは空のマップを返します。

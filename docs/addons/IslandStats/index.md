@@ -1,6 +1,6 @@
 # IslandStats
 
-**IslandStats** はプレイヤー単位ではなく、アイランド単位で統計情報を保持します。モブの死亡から始まります：アイランド上で死亡したモブの種類ごとの数と、プレイヤーが倒したモブの数。すべてのゲームモードで動作します。
+**IslandStats** はプレイヤー単位ではなく、島単位で統計情報を保持します。モブの死亡から始まります：島上で死亡したモブの種類ごとの数と、プレイヤーが倒したモブの数。すべてのゲームモードで動作します。
 
 作成・メンテナンス: [tastybento](https://github.com/tastybento)
 
@@ -17,7 +17,7 @@
 IslandStats には BentoBox 3.23.0 以降、Minecraft 26.2 以降、Java 25 が必要です。
 
 !!! warning "カウントはアドオンがインストールされたときから始まります"
-    IslandStats は古いプレイヤー統計を読み込まないため、すべてのアイランドはゼロから始まります。
+    IslandStats は古いプレイヤー統計を読み込まないため、すべての島はゼロから始まります。
 
 ## 統計情報
 
@@ -25,12 +25,12 @@ IslandStats には BentoBox 3.23.0 以降、Minecraft 26.2 以降、Java 25 が�
 
 | 統計 | カウント |
 |---|---|
-| `KILL_ENTITY` | アイランド上のプレイヤーに倒されたモブ。バニラの `KILL_ENTITY` プレイヤー統計と同じ意味。 |
-| `ENTITY_DEATH` | プレイヤー、モブ農場、落下ダメージ、溶岩など、あらゆる原因でアイランド上で死亡したモブ。 |
+| `KILL_ENTITY` | 島上のプレイヤーに倒されたモブ。バニラの `KILL_ENTITY` プレイヤー統計と同じ意味。 |
+| `ENTITY_DEATH` | プレイヤー、モブ農場、落下ダメージ、溶岩など、あらゆる原因で島上で死亡したモブ。 |
 
-死亡は、それが発生した保護エリアを持つアイランドに対してカウントされます。プレイヤーとアーマースタンドはカウントされません。訪問者が倒したモブは、`count-visitor-kills` をオフにしない限り `KILL_ENTITY` にカウントされます。アイランド上のすべての死亡は常に `ENTITY_DEATH` にカウントされます。
+死亡は、それが発生した保護エリアを持つ島に対してカウントされます。プレイヤーとアーマースタンドはカウントされません。訪問者が倒したモブは、`count-visitor-kills` をオフにしない限り `KILL_ENTITY` にカウントされます。島上のすべての死亡は常に `ENTITY_DEATH` にカウントされます。
 
-アドオンがバニラのプレイヤー統計を使用しないのは、バニラ統計がプレイヤーの手柄になったキルしか記録せず、モブがどこにいたかも記録しないためです。それではモブ農場が漏れてしまい、モブが死亡したアイランドではなく、倒したプレイヤーのアイランドにカウントされてしまいます。
+アドオンがバニラのプレイヤー統計を使用しないのは、バニラ統計がプレイヤーの手柄になったキルしか記録せず、モブがどこにいたかも記録しないためです。それではモブ農場が漏れてしまい、モブが死亡した島ではなく、倒したプレイヤーの島にカウントされてしまいます。
 
 ### 統計ダイアログ
 
@@ -42,7 +42,7 @@ IslandStats には BentoBox 3.23.0 以降、Minecraft 26.2 以降、Java 25 が�
 
 ### ストレージ
 
-統計情報は BentoBox データベース API を通じて保存されるため、BentoBox が使用するように設定されたデータベースに保存されます。アイランドごとに 1 つのレコードがあります。JSON データベースでは `plugins/BentoBox/database/IslandStatsData/` に格納されます。カウントはメモリで行われ、変更されたアイランドはタイマー（`save-interval`）と サーバー停止時に保存されます。アイランドが削除またはリセットされるとその統計も削除されます。
+統計情報は BentoBox データベース API を通じて保存されるため、BentoBox が使用するように設定されたデータベースに保存されます。島ごとに 1 つのレコードがあります。JSON データベースでは `plugins/BentoBox/database/IslandStatsData/` に格納されます。カウントはメモリで行われ、変更された島はタイマー（`save-interval`）と サーバー停止時に保存されます。島が削除またはリセットされるとその統計も削除されます。
 
 ## 設定
 
@@ -59,7 +59,7 @@ IslandStats には BentoBox 3.23.0 以降、Minecraft 26.2 以降、Java 25 が�
     ```
 
 ??? note "count-visitor-kills"
-    アイランドのメンバーではなく、訪問者や coop など、アイランド上で倒されたモブをカウントします。これは「プレイヤーによって倒されたモブ」の統計にのみ影響します。アイランド上のすべてのモブ死亡は常に「すべてのモブ死亡」の統計にカウントされます。
+    島のメンバーではなく、訪問者や coop など、島上で倒されたモブをカウントします。これは「プレイヤーによって倒されたモブ」の統計にのみ影響します。島上のすべてのモブ死亡は常に「すべてのモブ死亡」の統計にカウントされます。
 
     デフォルト: `true`
 
@@ -86,14 +86,14 @@ IslandStats には BentoBox 3.23.0 以降、Minecraft 26.2 以降、Java 25 が�
     例えば、BSkyBlock では、デフォルトの `[player_command]` は `island` で、デフォルトの `[admin_command]` は `bsbadmin` です。
 
 === "プレイヤーコマンド"
-    - `/[player_command] stats` ：アイランドの統計ダイアログを開きます。
+    - `/[player_command] stats` ：島の統計ダイアログを開きます。
 
 === "管理者コマンド"
-    - `/[admin_command] stats <player>` ：そのプレイヤーのアイランド統計を表示します。プレイヤーはダイアログを見て、コンソールはチャット行として統計を受け取ります。
-    - `/[admin_command] stats <player> reset` ：確認を求めた後、アイランドの統計を削除します。
+    - `/[admin_command] stats <player>` ：そのプレイヤーの島統計を表示します。プレイヤーはダイアログを見て、コンソールはチャット行として統計を受け取ります。
+    - `/[admin_command] stats <player> reset` ：確認を求めた後、島の統計を削除します。
 
 !!! warning "あなたがいるワールドのコマンドを使用してください"
-    `/[player_command] stats` はそのゲームモードのワールド内でのみ機能します。例えば、OneBlock ワールドでは OneBlock コマンドを使用してください。そうしないと、複数のゲームモードでアイランドを持つプレイヤーが正しいものを見ることができません。
+    `/[player_command] stats` はそのゲームモードのワールド内でのみ機能します。例えば、OneBlock ワールドでは OneBlock コマンドを使用してください。そうしないと、複数のゲームモードで島を持つプレイヤーが正しいものを見ることができません。
 
 ## 権限
 
@@ -102,7 +102,7 @@ IslandStats には BentoBox 3.23.0 以降、Minecraft 26.2 以降、Java 25 が�
 
 | 権限 | デフォルト | 許可する内容 |
 |---|---|---|
-| `[gamemode].island.stats` | true | `/[player_command] stats` で、アイランドの統計を開きます |
+| `[gamemode].island.stats` | true | `/[player_command] stats` で、島の統計を開きます |
 | `[gamemode].admin.stats` | op | `/[admin_command] stats <player> [reset]` |
 
 ## プレースホルダー
@@ -126,9 +126,9 @@ long allDeaths = stats.getManager().getTotal(island, IslandStat.ENTITY_DEATH);
 
     最初のリリース。互換性：BentoBox API 3.23.0 · Minecraft 26.2 以降 · Java 25。[Release 1.0.0](https://github.com/BentoBoxWorld/IslandStats/releases/tag/1.0.0)
 
-    - アイランドごとのモブ殺害と死亡カウント（`KILL_ENTITY` と `ENTITY_DEATH`）。
+    - 島ごとのモブ殺害と死亡カウント（`KILL_ENTITY` と `ENTITY_DEATH`）。
     - `/[player_command] stats` の統計ダイアログと、`/[admin_command] stats <player> [reset]` による管理者ビューとリセット。
-    - アイランド合計、モブごとのカウント、プレイヤーが立っているアイランドのプレースホルダー。
+    - 島合計、モブごとのカウント、プレイヤーが立っている島のプレースホルダー。
     - 🔡 このリリースでは `en-US` ロケールのみが付属しています。翻訳を歓迎します。
 
 ## 翻訳

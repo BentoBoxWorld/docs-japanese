@@ -1,6 +1,6 @@
 # IslandFly
 
-**IslandFly** はプレイヤーがアイランドで飛行できるようにします。
+**IslandFly** はプレイヤーが島で飛行できるようにします。
 
 作成・メンテナンス: [tastybento](https://github.com/tastybento)
 
@@ -23,7 +23,7 @@
 
 === "fly-timeout"
     !!! summary "説明"
-        プレイヤーがアイランドを離れた後、アドオンが飛行モードを無効にするまで待機する秒数。
+        プレイヤーが島を離れた後、アドオンが飛行モードを無効にするまで待機する秒数。
 
 === "logout-disable-fly"
     !!! summary "説明"
@@ -41,7 +41,7 @@
 
 === "allow-command-outside-protection-range"
     !!! summary "説明"
-        アイランド保護範囲外でのコマンド使用を許可します。
+        島保護範囲外でのコマンド使用を許可します。
 
 ## コマンド
 
@@ -62,8 +62,8 @@
 
 === "権限"
     - `[gamemode].island.fly` - (デフォルト: `true`) - プレイヤーが '/[player_command] fly' コマンドを使用できます。
-    - `[gamemode].island.flyspawn` - (デフォルト: `op`) - プレイヤーがスポーンアイランドで飛行できます。
-    - `[gamemode].island.flybypass` - (デフォルト: `op`) - プレイヤーが他のプレイヤーのアイランドで飛行できます。
+    - `[gamemode].island.flyspawn` - (デフォルト: `op`) - プレイヤーがスポーン島で飛行できます。
+    - `[gamemode].island.flybypass` - (デフォルト: `op`) - プレイヤーが他のプレイヤーの島で飛行できます。
 
 ## よくある質問
 

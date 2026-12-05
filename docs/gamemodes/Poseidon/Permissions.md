@@ -1,6 +1,6 @@
 # Poseidon パーミッション { #poseidon-permissions }
 
-Poseidonパーミッションは`poseidon.`で始まります。すべてのパーミッションは[パーミッションリファレンス](../../BentoBox/Permissions.md)に`poseidon`の代わりにリストされています。より大きなチーム、アイランド、より多くのホームなどのVIP特典については、[パーミッション&VIP特典](../../BentoBox/Permissions-Guide.md)を参照してください。
+Poseidonパーミッションは`poseidon.`で始まります。すべてのパーミッションは[パーミッションリファレンス](../../BentoBox/Permissions.md)に`poseidon`の代わりにリストされています。より大きなチーム、島、より多くのホームなどのVIP特典については、[パーミッション&VIP特典](../../BentoBox/Permissions-Guide.md)を参照してください。
 
 ## プレイヤーコマンド：デフォルトで誰が持っているか { #player-commands-who-has-them-by-default }
 
