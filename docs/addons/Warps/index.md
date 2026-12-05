@@ -1,6 +1,6 @@
 # Warps
 
-**Warps** はプレイヤーが島に個人ワープサインを追加できるようにします。
+**Warps** で、自分の島に専用のワープ看板を立てられるよ。
 
 作成・メンテナンス: [tastybento](https://github.com/tastybento)
 
@@ -8,26 +8,26 @@
 
 ## インストール
 
-1. Warps アドオンの jar を BentoBox プラグインの addons フォルダに配置します
+1. Warps の jar を BentoBox プラグインの addons フォルダに入れます
 2. サーバーを再起動します
-3. アドオンはデータフォルダを作成し、その中に config.yml が作成されます
-4. config.yml を希望通りに編集します
+3. アドオンがデータフォルダと config.yml を作成します
+4. config.yml を編集します
 5. 変更した場合はサーバーを再起動します
 
 ## 設定
 
 ### config.yml
 
-アドオンが正常にインストールされると、config.yml ファイルが作成されます。このファイルのすべてのオプションにはコメントが付いています。詳細はファイルを確認してください。
-最新の設定ファイルはこちらで確認できます: [config.yml](https://github.com/BentoBoxWorld/Warps/blob/develop/src/main/resources/config.yml)
+インストール後、config.yml ファイルが作成されます。すべてのオプションにはコメントが付いています。詳しくはファイルを確認してください。
+最新の設定ファイル: [config.yml](https://github.com/BentoBoxWorld/Warps/blob/develop/src/main/resources/config.yml)
 
 ??? question "ワープ制限とは何ですか？"
-    これはワープサインの作成を、少なくとも特定の島レベルを持つプレイヤーに制限します。Level アドオンが必要で、デフォルトレベルは 10 です。
+    ワープサインの作成を、特定の島レベル以上のプレイヤーに制限します。Level アドオンが必要。デフォルトレベルは 10 です。
 
 ??? question "ウェルカムテキストとは何ですか？"
-    これはプレイヤーがワープサインを作成するために看板に書く必要があるテキストです（例: [Welcome]）。大文字小文字を区別しません！
+    プレイヤーがワープサインを作成する時に看板に書くテキストです（例: [Welcome]）。大文字小文字は区別されません。
     
-    このテキストは一番上の行に記述する必要があります。
+    看板の一番上の行に書く必要があります。
 
 ??? question "無効化されたゲームモードとは何ですか？"
     このリストには Warps アドオンが動作しないゲームモードが保存されます。
@@ -65,11 +65,11 @@
 
 ### カスタマイズ可能な GUI
 
-このアドオンは BentoBox のカスタマイズ可能な GUI テンプレートを使用しています。できるだけシンプルなカスタマイズを目指しましたが、一部の機能には説明が必要です。
-BentoBox カスタム GUI の詳細はこちらをご覧ください: [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
+このアドオンは BentoBox のカスタマイズ可能な GUI テンプレートを使用しています。シンプルなカスタマイズを目指していますが、一部の機能には説明が必要です。
+BentoBox カスタム GUI の詳細: [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "GUI をカスタマイズするにはどうすればいいですか？"
-    アドオンは `/plugins/BentoBox/addons/Warps` の下に `panels` という名前のディレクトリを作成します。
+    アドオンが `/plugins/BentoBox/addons/Warps` の下に `panels` ディレクトリを作成します。
 
 ??? question "`PREVIOUS`|`NEXT` ボタンタイプとは何ですか？"
     PREVIOUS および NEXT ボタンタイプは、GUI にスペースよりも多くの島がある場合に自動ページングを作成します。
@@ -164,8 +164,8 @@ BentoBox カスタム GUI の詳細はこちらをご覧ください: [Custom GU
 ??? question "機能 X を追加してもらえますか？"
     [こちら](https://github.com/BentoBoxWorld/Warps/issues)のリストに追加してください。
 
-??? question "バグを発見しました。どこに報告すればいいですか？"
-    [こちら](https://github.com/BentoBoxWorld/Warps/issues)のリストに追加してください。
+??? question "バグを見つけたんだけど、どこに報告すればいいですか？"
+    [こちら](https://github.com/BentoBoxWorld/Warps/issues)のリストに報告してください。
 
 ## 変更履歴
 

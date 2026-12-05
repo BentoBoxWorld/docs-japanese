@@ -1,6 +1,6 @@
 ## Warps 権限
 
-使用権限は以下の通りです（先頭にゲームモード名、例: acidisland を付けてください）:
+権限のリスト（ゲームモード名を先頭に付けてください、例: acidisland）:
 
 ```
    [gamemode].island.warp:

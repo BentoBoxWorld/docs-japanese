@@ -1,6 +1,6 @@
 # DimensionalTrees
 
-**DimensionalTrees** はネザーやエンドで育つ木がそのディメンションに合った木に変わるようにするアドオンです。
+**DimensionalTrees** で、ネザーやエンドで育つ木がそのディメンションに合った木に変わります。
 
 作成: [Awakened-Redstone](https://github.com/Awakened-Redstone)、メンテナンス: [tastybento](https://github.com/tastybento)
 

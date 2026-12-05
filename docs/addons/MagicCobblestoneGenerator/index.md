@@ -1,6 +1,6 @@
 # MagicCobblestoneGenerator
 
-**MagicCobblestoneGenerator** は単調な黒曜石ジェネレーターを、設定可能なブロックの素晴らしい安定した供給源に変えます！
+**MagicCobblestoneGenerator** で黒曜石ジェネレーターをカスタマイズ。好きなブロックを無限に手に入れよう！
 
 作成・メンテナンス: [BONNe](https://github.com/BONNe)
 
@@ -14,10 +14,10 @@
 
 ## 設定
 
-デフォルトでは、アドオンは初回セットアップを簡単にするためにテンプレートファイルからすべてのデータをインポートしようとします。多くのアドオン設定は管理者 GUI で変更できますが、一部はできません。
-最新の設定オプションと詳細な説明は[こちら](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/resources/config.yml)で確認できます。
+デフォルトではアドオンが起動時にテンプレートファイルからデータを読み込みます。ほとんどの設定は管理者 GUI で変更できますが、すべてではありません。
+最新の設定オプションの詳細は[こちら](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/resources/config.yml)で確認してください。
 
-テンプレートファイルは主にゲーム内編集 GUI を使いたくないユーザー向けです。ただし、テンプレートファイルは変更のたびに自動的にインポートされません。コマンドまたは管理者 GUI からインポートする必要があります。
+テンプレートファイルはGUI編集を使いたくない場合に便利です。ただしテンプレートは自動更新されません。コマンドまたは管理者 GUI から手動でインポートしてください。
 
 ??? question "テンプレートファイルの構造"
     ```
@@ -118,7 +118,7 @@
 
 ### ジェネレーター型（ティアが置き換わるマグマのメカニクス） { #generator-types-which-lava-mechanic-a-tier-replaces }
 
-Minecraftはマグマからブロックを4つの異なる方法で作成し、ジェネレーターティアはそのタイプがカバーするものだけに対して起動します。これは、ジェネレーターが*どこ*使用できるかを制御する主な設定です：
+Minecraftはマグマからブロックを4つの異なる方法で作成します。ジェネレーターティアはそのタイプで対応する方法にだけ反応します。ここでジェネレーターが*どこ*使えるかが決まります：
 
 | バニラのメカニクス | バニラが作成するブロック | ジェネレーター型 |
 |---|---|---|
@@ -127,17 +127,17 @@ Minecraftはマグマからブロックを4つの異なる方法で作成し、�
 | **流れるマグマ**が水に落ちる | 石 | `STONE` |
 | **流れるマグマ**がソウルソイルの隣の青い氷に落ちる | 玄武岩 | `BASALT` |
 
-型はジェネレーターティアごと、管理者GUI — `/[admin] generator` → ティアを選択 → **Type**ボタンに設定されます。背後にあるメカニクスについてのヒント付きのすべてのタイプをリストすることで、ピッカーを開く — または、テンプレートファイルの`type:`キーで。結合型`COBBLESTONE_OR_STONE`、`BASALT_OR_COBBLESTONE`、`BASALT_OR_STONE`、`ANY`を使用すると、ティアが複数のメカニクスに対して起動します。
+型は各ティアで管理者GUI — `/[admin] generator` → ティアを選択 → **Type**ボタン — で設定できます。ボタンを開くとすべてのタイプが表示され、各タイプがどのマグマのメカニクスに対応するかがわかります。またはテンプレートファイルの`type:`キーで設定してもOK。結合型`COBBLESTONE_OR_STONE`、`BASALT_OR_COBBLESTONE`、`BASALT_OR_STONE`、`ANY`を使うと、ティアが複数のメカニクスに対応するようになります。
 
-!!! warning "`STONE`ジェネレーターは任意の水体で動作"
-    `STONE`ジェネレーターは、プレイヤーがマグマを水に注ぐことができるどこでも起動します — 島保護範囲内の外洋を含む。**AcidIsland**のような水が多いゲームモードでは、1つのマグマバケツで大量の外洋をジェネレーターブロックに変換し、島レベルをアップグレードできます。2つの方法がそれを防止します：
+!!! warning "`STONE`ジェネレーターは水ならどこでも動作"
+    `STONE`ジェネレーターはプレイヤーがマグマを水に注げるあらゆる場所で起動します — 島の範囲内の外洋も含む。**AcidIsland** のような水が多いゲームモードでは、1つのマグマバケツで外洋の大部分をジェネレーターブロックに変えられてしまいます。これを防ぐには2つの方法があります：
 
-    - **プレイヤーに`STONE`ティアを与えない。** `COBBLESTONE`および/または`BASALT`タイプのみを使用して、ブロック生成が適切に構築されたジェネレーターを必要とするようにします。
-    - **高さ範囲を制限する。** `STONE`ティアに海面を除くが洞窟や水の上高くで動作するミニマムとマキシマムYを与える。[ブロックごとの高さ範囲](#per-block-height-ranges)を参照してください。
+    - **プレイヤーに`STONE`ティアを与えない。** `COBBLESTONE` と `BASALT` タイプだけを使って、ブロック生成が作成されたジェネレーターが必要になるようにします。
+    - **高さを制限する。** `STONE`ティアに最小・最大Yを設定して、海面より上の洞窟や高い場所だけで動作するようにします。[ブロックごとの高さ範囲](#per-block-height-ranges)を参照。
 
 ### ジェネレーター排出量制限（レート制限） { #generator-exhaustion-rate-limiting }
 
-ジェネレーターは一定の期間内に一定数のブロックのみを生成してからクールダウンに入るようにキャップできます — 完全に自動化されたAFKファームを阻止するのに役立ちます。この機能は**オプトイン式で、デフォルトは無効**（制限値`0`）です。ジェネレーターが一時的にクールダウン中の場合、プレイヤーは`generator-exhausted`メッセージを受け取ります。
+ジェネレーターは一定期間内に生成できるブロック数に制限をかけ、その後クールダウンに入るように設定できます。これにより完全に自動化されたAFKファームを防げます。この機能は**オプトインで、デフォルトは無効**（制限値`0`）です。ジェネレーターがクールダウン中のとき、プレイヤーに`generator-exhausted`メッセージが表示されます。
 
 #### 設定の場所
 
@@ -196,13 +196,13 @@ exhaustion:
 
 #### 動作方法 { #how-it-works }
 
-各島は、アクティブなすべてのジェネレーターティアについて、ブロックを個別にカウントします。
+各島は、アクティブなジェネレーターティアごとにブロックを個別にカウントします。
 
-1. ティアが作るブロックの最初のもので、**期間**（`exhaustion.period`分の長さ）が開始されます。
-2. 生成されたブロックごとに、カウントに1が加算されます。
-3. **期間が終わる前に**カウントが制限に達した場合、次のブロック試行でティアが`exhaustion.cooldown`分間**クールダウン**に入ります。島メンバーは`generator-exhausted`メッセージを受け取ります。このメッセージには残り分数が表示されます。
-4. ティアがクールダウン中の間、ブロックは置き換わりません。マグマと水は、プレーンなバニラの丸石、石、または玄武岩になります。
-5. クールダウンが終了すると、新しい期間が開始され、カウントは0に戻ります。制限に達しないまま期間が終了した場合も、カウントは0に戻ります。
+1. ティアがブロックを初めて生成すると、**期間**（`exhaustion.period`分）がスタートします。
+2. ブロックが生成されるたびに、カウントに1が加算されます。
+3. **期間が終わる前に**カウントが制限に達すると、次のブロック生成時にティアが`exhaustion.cooldown`分間**クールダウン**に入ります。島メンバーに`generator-exhausted`メッセージが表示され、残り時間が表示されます。
+4. クールダウン中、ブロックは生成されません。マグマと水は普通のバニラの丸石、石、玄武岩になります。
+5. クールダウンが終わると新しい期間が始まり、カウントは0にリセットされます。期間が終わっても制限に達しなかった場合も、カウントは0にリセットされます。
 
 !!! example "例"
     `limit: 10`、`period: 60`、`cooldown: 1440`の場合：島が1時間以内に10ブロック作成した場合、ジェネレーターは24時間停止します。プレイヤーに1時間あたり10ブロック作成し、その後その時間が終了するまで待つようにさせるには、`cooldown: 0`を設定してください。短い休憩の場合は、`cooldown: 30`のような値を設定してください。
@@ -271,18 +271,18 @@ exhaustion:
     このアドオンではアドオンの `config.yml` でプレイヤーコマンドのエイリアスを変更できることに注意してください。
 
 === "プレイヤーコマンド"
-    - `/[player_command] generator`: ジェネレーター選択 GUI にアクセスします。
-    - `/[player_command] generator view <generator>`: 特定のジェネレーターの詳細ビューにアクセスします。
-    - `/[player_command] generator activate <generator> [false]`: 特定のジェネレーターを有効化（または無効化）します。
-    - `/[player_command] generator buy <generator>`: 特定のジェネレーターを購入します。
+    - `/[player_command] generator`: ジェネレーター選択GUIを開く
+    - `/[player_command] generator view <generator>`: 特定のジェネレーターの詳細を表示
+    - `/[player_command] generator activate <generator> [false]`: ジェネレーターを有効化/無効化
+    - `/[player_command] generator buy <generator>`: ジェネレーターを購入
 
 === "管理者コマンド"
-    - `/[admin_command] generator`: アドオン管理者 GUI にアクセスします
-    - `/[admin_command] generator import`: デフォルトのテンプレートファイル `/plugins/BentoBox/addons/MagicCobblestoneGenerator/generatorTemplate.yml` をインポートします。
-    - `/[admin_command] generator database import <file>`: エクスポートされたデータベース `<file>` をインポートします。
-    - `/[admin_command] generator database export <file>`: データベースを `/plugins/BentoBox/addons/MagicCobblestoneGenerator/` フォルダ内の `<file>` にエクスポートします。
-    - `/[admin_command] generator why <player>`: 各プレイヤーのジェネレーターの問題を発見するためのデバッグコマンドです。
-    - `/[admin_command] generator reset <player>`: プレイヤーの島ジェネレーターデータ — アンロック済み、購入済み、およびアクティブなジェネレーター — を確認プロンプト後にリセットします。
+    - `/[admin_command] generator`: 管理者GUI を開く
+    - `/[admin_command] generator import`: デフォルトテンプレート `/plugins/BentoBox/addons/MagicCobblestoneGenerator/generatorTemplate.yml` をインポート
+    - `/[admin_command] generator database import <file>`: データベース `<file>` をインポート
+    - `/[admin_command] generator database export <file>`: データベースを `/plugins/BentoBox/addons/MagicCobblestoneGenerator/` フォルダの `<file>` にエクスポート
+    - `/[admin_command] generator why <player>`: プレイヤーのジェネレーターの問題をデバッグ
+    - `/[admin_command] generator reset <player>`: プレイヤーの島ジェネレーターデータ（アンロック済み、購入済み、アクティブ）を確認後にリセット
 
 ## 権限
 
@@ -292,15 +292,15 @@ exhaustion:
     同様に AcidIsland を使用している場合、プレフィックスは `acidisland` です。
 
 === "プレイヤー権限"
-    - `[gamemode].stone-generator` - プレイヤーが '/[player_command] generator' コマンドとそのサブコマンドを使用できます。
-    - `[gamemode].stone-generator.active-generators.3` - 島オーナーが持てるアクティブなジェネレーターの最大数を設定します。3 は任意の正の整数に置き換えられます。これは例です。
-    - `[gamemode].stone-generator.max-range.30` - ジェネレーターが動作し続ける最大距離を設定します。30 は任意の正の整数に置き換えられます。これは例です。
-    - `[gamemode].stone-generator.bundle.[bundle_id]` - ユーザー所有島で使用するバンドルを指定します。
+    - `[gamemode].stone-generator` — `/[player_command] generator` とそのサブコマンドを使用可能にする
+    - `[gamemode].stone-generator.active-generators.3` — 島オーナーが持てるアクティブなジェネレーターの最大数（3は任意の正の整数に置き換え可能）
+    - `[gamemode].stone-generator.max-range.30` — ジェネレーターが動作する最大距離（30は任意の正の整数に置き換え可能）
+    - `[gamemode].stone-generator.bundle.[bundle_id]` — 島で使用するバンドルを指定
     
 === "管理者権限"
-    - `[gamemode].admin.stone-generator` - プレイヤーが '/[admin_command] generator' コマンドとそのサブコマンドを使用できます。
-    - `[gamemode].admin.stone-generator.why` - プレイヤーがデバッグコマンド '/[admin_command] why generator <player>' を使用できます。
-    - `[gamemode].admin.stone-generator.database` - プレイヤーが '/[admin_command] generator database' コマンドとそのサブコマンドを使用できます。
+    - `[gamemode].admin.stone-generator` — `/[admin_command] generator` とそのサブコマンドを使用可能にする
+    - `[gamemode].admin.stone-generator.why` — デバッグコマンド `/[admin_command] generator why <player>` を使用可能にする
+    - `[gamemode].admin.stone-generator.database` — `/[admin_command] generator database` とそのサブコマンドを使用可能にする
     
 ??? question "何か不足していますか？"
     このアドオンの [addon.yml](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/resources/addon.yml) ファイルで権限の完全なリストを確認できます。  
@@ -317,15 +317,15 @@ exhaustion:
 ??? question "機能 X を追加してもらえますか？"
     [こちら](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/issues)のリストに追加してください。
 
-??? question "新しいジェネレータートierを追加するにはどうすればいいですか？"
-    現在、アドオンは新しいジェネレーターを追加する 3 つの方法をサポートしています:
+??? question "新しいジェネレーターティアを追加するには？"
+    3つの方法があります：
     
-    - `/[admin] generator` コマンドで利用できるゲーム内 GUI を使用する。
-    - テンプレートファイルにジェネレーターを追加する。
-    - エクスポートされたデータベースファイルにジェネレーターを追加する。
+    - `/[admin] generator` コマンドのゲーム内 GUI から追加
+    - テンプレートファイルに追加
+    - エクスポートしたデータベースファイルに追加
 
-??? question "テンプレート/データベースファイルにジェネレーターを追加しましたが、ゲーム内に表示されません。"
-    複数のゲームモードでの設定を容易にするため、ジェネレーターは内部データベースに保存されます。テンプレートまたはデータベースファイルを編集した後、それらをそのメモリにインポートする必要があります。管理者 GUI で `Import Template` または `Import Database` ボタンをクリックすることで実行できます。
+??? question "テンプレート/データベースファイルにジェネレーターを追加したけど表示されない"
+    ジェネレーターはゲーム内データベースに保存されます。テンプレートやデータベースファイルを編集した後は、管理者 GUI で `Import Template` または `Import Database` ボタンをクリックして、新しいデータを読み込む必要があります。
     
     ![template](resources/import_template.png){: loading=lazy }
     ![database](resources/import_database.png){: loading=lazy }
@@ -334,17 +334,17 @@ exhaustion:
     おそらく「デプロイ」ステータスが原因です。管理者がジェネレーターを追加している間にプレイヤーがアクティブ化しようとする問題を避けるため、ジェネレーターはデプロイされておらず誰も使用できません。管理者 GUI でジェネレーターを編集し、ジェネレーター編集 GUI のレバーをクリックすることで有効化できます。
     ![deployed](resources/deployed.png){: loading=lazy }
 
-??? question "プレイヤーが外洋でマグマバケツを使ってブロックを生成しています。どうすれば止められますか？"
-    それは設計通りに動作する`STONE`ジェネレーターです。バニラはマグマが水に流れ込むときはいつでも水を石に変えるため、`STONE`ティアはプレイヤーが到達できるすべての水、外洋を含む、に対して起動します。`STONE`ティアの配信をやめて、`COBBLESTONE`および/または`BASALT`タイプのみを代わりに使用するか、海面を除くが洞窟や水の上高い高さ範囲を与えてください。[ジェネレーター型](#generator-types-which-lava-mechanic-a-tier-replaces)を参照してください。
+??? question "プレイヤーが外洋でマグマバケツを使ってブロック生成してます。どう止めるの？"
+    それは`STONE`ジェネレーターの正常な動作です。バニラMCではマグマが水に流れ込むたびに石に変わるため、`STONE`ティアはプレイヤーが到達できるすべての水（外洋含む）で起動します。解決するには `STONE` ティアの配信をやめて `COBBLESTONE` と `BASALT` タイプだけ使うか、海面より上の洞窟・高い場所だけで動作するように高さ範囲を制限してください。[ジェネレーター型](#generator-types-which-lava-mechanic-a-tier-replaces)を参照。
 
-??? question "トレジャーとは何ですか？"
-    トレジャーはブロック生成時にドロップされるものです。各ジェネレーターに追加のカスタマイズを与えることができます。
+??? question "トレジャーって何？"
+    ブロック生成時にドロップされるアイテム。各ジェネレーターで設定できます。
 
-??? question "バンドルとは何ですか？"
-    バンドルは各島のエクスペリエンスをさらにカスタマイズできる機能です。バンドルが島に割り当てられると、その島のプレイヤーはそのバンドルのジェネレーターのみ使用できます。
+??? question "バンドルって何？"
+    島をカスタマイズする機能。バンドルが設定されると、その島のプレイヤーはそのバンドルのジェネレーターだけ使えます。
 
-??? question "ジェネレーターの説明に必要な権限の表示を無効にできますか？"
-    はい、アドオンは各ジェネレーターの表示に多くのカスタマイズオプションを提供しています。ロケールファイルにあります:
+??? question "ジェネレーターの説明に必要な権限の表示を消すことできる？"
+    できます。アドオンは各ジェネレーターの表示をカスタマイズできます。ロケールファイルで設定します：
     ```
           # Generator lore message generator. All elements in generator lore is generated
           # based on section below.

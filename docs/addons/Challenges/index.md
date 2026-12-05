@@ -1,6 +1,6 @@
 # Challenges
 
-**Challenges** はプレイヤーが**様々なカスタマイズ可能なチャレンジを完了して報酬を受け取れる**ようにします！
+**Challenges** でチャレンジを完了して報酬をもらおう。難度いろいろ、カスタマイズも自由。
 
 作成・メンテナンス: [BONNe](https://github.com/BONNe)
 
@@ -223,8 +223,8 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
     例えば BSkyBlock では、デフォルトの `[player_command]` は `island`、デフォルトの `[admin_command]` は `bsbadmin` です。
 
 === "プレイヤーコマンド"
-    - `/challenges`: プレイヤーチャレンジ GUI にアクセスします。現在のワールドのチャレンジまたはチャレンジが有効なワールドの一覧が表示されます。設定で有効にする必要があります。
-    - `/[player_command] challenges [challenge] [number]`: BSkyBlock プレイヤーチャレンジ GUI にアクセスします。チャレンジ名が指定された場合、そのチャレンジを 1 回完了します。数値が指定された場合、チャレンジを 0〜指定回数完了します。
+    - `/challenges`: プレイヤーチャレンジ GUI にアクセスする。現在のワールドのチャレンジか、チャレンジが有効なワールドの一覧が表示される。設定で有効にする必要があります。
+    - `/[player_command] challenges [challenge] [number]`: ゲームモード別チャレンジ GUI にアクセスする。チャレンジ名を指定すると 1 回完了、数値を指定すると 0〜その回数まで完了する。
 
 === "管理者コマンド"
     - `/challengesadmin`: 管理者チャレンジ GUI にアクセスします。チャレンジが有効なワールドの一覧が表示されます。設定で有効にする必要があります。
@@ -263,7 +263,7 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
 ## よくある質問
 
 ??? question "機能 X を追加してもらえますか？"
-    [こちら](https://github.com/BentoBoxWorld/Challenges/issues)のリストに追加してください。
+    [こちら](https://github.com/BentoBoxWorld/Challenges/issues)で提案してみてね。
 
 ??? question "新しいチャレンジを追加するにはどうすればいいですか？"
     公式な方法は管理者 GUI またはテンプレートファイルでチャレンジを追加することです。

@@ -1,6 +1,6 @@
 # IslandFly
 
-**IslandFly** はプレイヤーが島で飛行できるようにします。
+**IslandFly** で、プレイヤーが島の中で飛行できます。
 
 作成・メンテナンス: [tastybento](https://github.com/tastybento)
 

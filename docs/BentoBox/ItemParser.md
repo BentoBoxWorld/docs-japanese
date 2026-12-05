@@ -1,14 +1,14 @@
 # BentoBox ItemParser
 
-configファイルからアイテムスタックを定義するための良い方法はありません。
-各アイテムには異なるメタデータが割り当てられる可能性があります。
-そのためBentoBoxはASkyBlock時代から受け継いだ非常に変わったフォーマットを使用します。
+configファイルではアイテムスタックを定義しにくいです。
+アイテムごとにメタデータが異なる可能性があるためです。
+だからBentoBoxはASkyBlock時代から受け継いだ独特のフォーマットを使っています。
 
 ## クイック例
 
 ### 汎用Minecraftアイテム変換
 
-バニラの`/give`コマンドと同じようにアイテムを書くことができます。アイテムコンポーネントを含めます：
+バニラの`/give`コマンドと同じ書き方ができます。アイテムコンポーネントも含められます。
 
     - minecraft:diamond_sword[lore=["A legendary weapon"]]
     - minecraft:stone
@@ -16,78 +16,78 @@ configファイルからアイテムスタックを定義するための良い�
 
 ### 一般的な変換
 
-デフォルトでは、すべてのアイテムは次のフォーマットで変換されます：
+デフォルトでは、すべてのアイテムは次のフォーマットで指定します：
     
     - [TYPE]<:QUANTITY>
 
-数量は必須ではありませんが、提供する場合は前に`:`を追加する必要があります。
+数量はオプションです。指定する場合は`:`の後に続けます。
 
-すべてのタイプはこちらで確認できます：[Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
+すべてのタイプは[Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)で確認できます。
 
-ただし、さらなるカスタマイズが利用可能ないくつかの例外があります。以下で確認できます。
+ただし、特別な指定ができるアイテムもあります。下記で説明します。
 
 ### ダメージ可能なアイテム
 
-ダメージ可能なアイテムは次のフォーマットで定義できます：
+ダメージ可能なアイテムは次のフォーマットで指定します：
 
     - [TYPE]:<DAMAGE_AMOUNT>:<QUANTITY>
 
-ダメージ量と数量はオプションです。
+ダメージ量と数量はどちらもオプションです。
 
 ### ポーションと先端付き矢
 
-ポーション、スプラッシュポーション、残留ポーション、先端付き矢は同じパターンに従います：
+ポーション、スプラッシュポーション、残留ポーション、先端付き矢は同じパターンです：
 
     - [TYPE]:<POTION_TYPE>:QUANTITY
 
-[TYPE]はPOTION、SPLASH_POTION、LINGERING_POTION、またはTIPPED_ARROWに置き換えられます。
-すべてのポーションタイプはこちらで確認できます：[PotionTypes](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionType.html)
+[TYPE]はPOTION、SPLASH_POTION、LINGERING_POTION、TIPPED_ARROWのどれかです。
+ポーションのタイプは[PotionTypes](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionType.html)で確認できます。
 
 例：
 
-    - POTION:STRENGTH:1 - 強化I効果の拡張ポーションを作成します。
-    - SPLASH_POTION:INSTANT_DAMAGE:2 - ダメージII効果のスプラッシュポーション2個を作成します
-    - LINGERING_POTION:STRONG_LEAPING:1 - ジャンプブーストII残留ポーションを作成します。
-    - TIPPED_ARROW:WEAKNESS:1 - 弱体化I先端付き矢を作成します。
+    - POTION:STRENGTH:1 - 力I(拡張)ポーション1個
+    - SPLASH_POTION:INSTANT_DAMAGE:2 - ダメージIIスプラッシュポーション2個
+    - LINGERING_POTION:STRONG_LEAPING:1 - 跳躍IIの残留ポーション1個
+    - TIPPED_ARROW:WEAKNESS:1 - 弱体化I先端付き矢1本
 
 ### バナー
 
-バナーには次のスキームに従うカスタム解析オプションがあります：
+バナーは次のスキームで指定できます：
 
     - [color]_BANNER:QUANTITY<:PatternType:DyeColor>
 
-パターンはいくつでも指定できますが、パターンと染料の色の順序に従う必要があります。
+パターンは複数指定できます。順序は、パターン、染料の色の順で指定します。
 
-すべてのパターンタイプはこちらで確認できます：[PatternType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html)
+パターンタイプは[PatternType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html)で確認できます。
 
-すべての染料の色はこちらで確認できます：[DyeColor](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html)
+染料の色は[DyeColor](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html)で確認できます。
 
 
 ### プレイヤーヘッド
 
-プレイヤーヘッドにはカスタム解析オプションがあります。次のスキームに従います：
+プレイヤーヘッドは次のスキームで指定できます：
 
  - PLAYER_HEAD:<Name|Trimmed UUID|UUID|Texture>:<QUANTITY>
 
-PLAYER_HEAD - アイテムがプレイヤーヘッドであることを示します。
-次の部分で以下を指定できます：
+PLAYER_HEAD - このアイテムがプレイヤーヘッドであることを示します。
+次の部分で以下のいずれかを指定できます：
 
     - プレイヤー名
-    - プレイヤートリムUUID（-なし）
-    - プレイヤーUUID（-あり）
-    - テクスチャリンク
+    - プレイヤートリムUUID（ハイフンなし）
+    - プレイヤーUUID（ハイフン付き）
+    - テクスチャのURL
 
-最後にスタック内のプレイヤーヘッドの数を指定できます。
-例：`PLAYER_HEAD:BONNe1704` - BONNe1704スキンのプレイヤーヘッドを1つ提供します。
+最後にスタック内のプレイヤーヘッドの個数を指定します。
+例：`PLAYER_HEAD:BONNe1704` - BONNe1704のスキンのヘッド1個。
 
 ### カスタムモデルデータ
 
-カスタムモデルデータは解析可能な任意のアイテムスタックに追加できます。カスタムモデルデータテキストは解析可能な文字列の任意の部分に追加できます。カスタムモデルデータのスキームは：
+カスタムモデルデータはどのアイテムにも追加できます。指定文字列のどこにでも追加でき、スキームは：
 
 - `CMD-[number]`
 
 例：
 
-- IRON_INGOT:2:CMD-12345678 => カスタムモデルデータ`12345678`を持つ鉄のインゴット2個のアイテムスタックを作成します
-- GOLD_INGOT:CMD-12345678 => カスタムモデルデータ`12345678`を持つ金のインゴットのアイテムスタックを作成します
-- PLAYER_HEAD:BONNe1704:CMD-12345678 => カスタムモデルデータ`12345678`を持つBONNe1704プレイヤーヘッドのアイテムスタックを作成します
+- IRON_INGOT:2:CMD-12345678 => 鉄のインゴット2個、カスタムモデルデータ`12345678`
+- GOLD_INGOT:CMD-12345678 => 金のインゴット、カスタムモデルデータ`12345678`
+- PLAYER_HEAD:BONNe1704:CMD-12345678 => BONNe1704のヘッド、カスタムモデルデータ`12345678`

@@ -1,11 +1,11 @@
 # 権限 { #permissions }
 
-すべてのBentoBox権限はBentoBoxソースから生成されています。使用方法（VIPランク、スタッフロール、一般的な誤り）については、[権限とVIPパーク](Permissions-Guide.md)を参照してください。
+すべてのBentoBox権限はBentoBoxソースから生成されます。使い方（VIPランク、スタッフロール、よくある間違いなど）は[権限とVIPパーク](Permissions-Guide.md)を参照してください。
 
-ゲームモード権限はゲームモードのプレフィックスで始まり、ここでは`[gamemode].`として記述します：`bskyblock.`、`aoneblock.`、`acidisland.`、`caveblock.`など。アドオン権限は各[アドオンのページ](../addons/Bank/index.md)にリストされています。
+ゲームモード権限はゲームモードのプレフィックスで始まります。ここでは`[gamemode].`と記述します（例：`bskyblock.`、`aoneblock.`、`acidisland.`、`caveblock.`）。アドオン権限は各[アドオンのページ](../addons/Bank/index.md)に記載されています。
 
 !!! tip "サーバーのデフォルトを確認してください"
-    デフォルト（全員、オペレーターのみ、または誰も不可）は各ゲームモードによって設定され、ゲームモード間で異なります。コンソールで`/bentobox perms`を実行して、サーバー上のすべてのコマンド権限とそのデフォルトを出力します。
+    デフォルト（全員、オペレーターのみ、誰も不可）はゲームモードによって異なります。コンソールで`/bentobox perms`を実行して、サーバー上のすべてのコマンド権限とそのデフォルトを確認できます。
 
 ## BentoBox { #bentobox }
 
@@ -26,7 +26,7 @@
 
 ## ゲームモード：プレイヤーコマンド { #game-mode-player-commands }
 
-これらのほとんどはゲームモードによってすべてのユーザーに与えられます。`/bentobox perms`でチェックしてください。一部のゲームモードでは`island.homes`、`island.deletehome`、`island.renamehome`はデフォルトではオペレーターのみです。
+ほとんどはゲームモードによってすべてのユーザーに与えられます。`/bentobox perms`で確認してください。ゲームモードによっては、`island.homes`、`island.deletehome`、`island.renamehome`がオペレーターのみの場合もあります。
 
 | 権限 | 許可すること |
 |---|---|
@@ -131,7 +131,7 @@
 
 ## ゲームモード：制限とパーク { #game-mode-limits-and-perks }
 
-これらは数字で終わり、そのプレイヤーの設定値を置き換えます。プレイヤーが持つ最高の数字が優先されます。ルールについては[権限とVIPパーク](Permissions-Guide.md#perks-with-a-number)を参照してください。
+これらは数字で終わり、そのプレイヤーの設定値を上書きします。複数の権限がある場合は、最も高い数字が優先されます。詳しくは[権限とVIPパーク](Permissions-Guide.md#perks-with-a-number)を参照してください。
 
 | 権限 | 設定 | 置き換える設定値 |
 |---|---|---|

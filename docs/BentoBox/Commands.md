@@ -1,10 +1,10 @@
 # コマンド { #commands }
 
-すべてのBentoBoxおよびそのゲームモードのコマンドは、BentoBoxソースから生成されています。使用方法については、[管理者ガイド](About/Teams.md)と[プレイヤーガイド](Player-Guide.md)を参照してください。
+すべてのBentoBoxおよびゲームモードのコマンドは、BentoBoxソースから生成されます。詳しい使い方は[管理者ガイド](About/Teams.md)と[プレイヤーガイド](Player-Guide.md)を参照してください。
 
 ## ゲームモードコマンドの名付け方 { #how-game-mode-commands-are-named }
 
-各ゲームモードは独自のプレイヤーコマンドと管理者コマンドを持ちます。以下の表は、`/[player_command]`と`/[admin_command]`として記述します。権限はゲームモードのプレフィックスで始まり、`[gamemode].`として記述します：
+各ゲームモードは独自のプレイヤーコマンドと管理者コマンドを持ちます。以下の表では、これらを`/[player_command]`と`/[admin_command]`と記述します。権限はゲームモードのプレフィックスで始まり、`[gamemode].`と記述します：
 
 | ゲームモード | `[player_command]` | `[admin_command]` | `[gamemode]` |
 |---|---|---|---|
@@ -15,7 +15,7 @@
 
 他のゲームモードはそれぞれのページにリストされています。すべてのラベルはゲームモードの`config.yml`で変更できます。
 
-サブコマンドなしでコマンドを入力すると、デフォルトが実行されます。プレイヤーの場合、`/[player_command]`は島を作成するかホームにテレポートし（[島](About/IslandManagement.md#creating-islands)を参照）、`/[admin_command]`と`help`はプレイヤーが使用できるコマンドをリストします。
+サブコマンドなしでコマンドを入力すると、デフォルトが実行されます。プレイヤーの場合、`/[player_command]`は島を作成するかホームにテレポートします（[島](About/IslandManagement.md#creating-islands)を参照）。`/[admin_command]`と`help`は、そのプレイヤーが使えるコマンドを一覧表示します。
 
 アドオンは例えば`/island level`または`/island challenges`のように、これらにサブコマンドを追加します。各[アドオンのページ](../addons/Bank/index.md)を参照してください。
 
