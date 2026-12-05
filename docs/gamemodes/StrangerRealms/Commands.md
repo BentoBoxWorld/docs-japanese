@@ -12,22 +12,22 @@
 StrangerRealmsはBentoBoxの標準プレイヤーおよび管理者コマンドを使用します。それらはすべてリストされており、パーミッション付きで[コマンドリファレンス](../../BentoBox/Commands.md)にあります。`/[player_command]`を`/st`に、`/[admin_command]`を`/stranger`に、`[gamemode]`を`strangerrealms`に置き換えてください。例えば：
 
 ```
-/st              アイランドに移動するか、新しく作成する
+/st              島に移動するか、新しく作成する
 /st team invite <player>
 /st settings
 /stranger info <player>
 /stranger why <player>
 ```
 
-詳細については、[プレイヤーガイド](../../BentoBox/Player-Guide.md)および管理者ガイド（[チーム&ランク](../../BentoBox/About/Teams.md)および[アイランド](../../BentoBox/About/IslandManagement.md)など）を参照してください。
+詳細については、[プレイヤーガイド](../../BentoBox/Player-Guide.md)および管理者ガイド（[チーム&ランク](../../BentoBox/About/Teams.md)および[島](../../BentoBox/About/IslandManagement.md)など）を参照してください。
 
 ## StrangerRealmsのみのコマンド { #commands-only-in-strangerrealms }
 
 | コマンド | 説明 | パーミッション | デフォルト |
 |---|---|---|---|
-| `/st claim` | Claim the land you are standing on | `strangerrealms.claim` | 全員 |
-| `/st unclaim` | Remove your claim | `strangerrealms.unclaim` | 全員 |
-| `/st spawn` | Teleport to the spawn (replaces the standard spawn command) | `strangerrealms.spawn` | 全員 |
+| `/st claim` | 立っている土地をクレーム | `strangerrealms.claim` | 全員 |
+| `/st unclaim` | クレームを削除 | `strangerrealms.unclaim` | 全員 |
+| `/st spawn` | スポーンにテレポート（標準spawnコマンドを上書き） | `strangerrealms.spawn` | 全員 |
 | `/stranger worldborder [on\|off\|set\|auto\|info]` | Change the world border settings | `strangerrealms.admin.worldborder` | オペレーター (not declared) |
 
 ## アドオンコマンド { #addon-commands }

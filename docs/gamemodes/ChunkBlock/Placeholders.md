@@ -6,11 +6,11 @@ ChunkBlockはAOneBlockエンジンから継承されたマジックブロック�
     - `%chunkblock_island_chunks%` ——チャンク所有
     - `%chunkblock_island_max_chunks%` ——天井
     - `%chunkblock_island_chunk_credit%` ——支出可能なレベル、今
-    - `%chunkblock_island_next_chunk_level%` ——次のチャンク買うためのアイランドレベル
+    - `%chunkblock_island_next_chunk_level%` ——次のチャンク買うための島レベル
     - `%chunkblock_island_ring%` ——中央からどのくらい領土が到達
 
     `credit`と`chunks`一緒に進行全体が一目で：*「9チャンク、3支出。」*
 
-プレースホルダーが読むプレイヤーの**独自**アイランドは、彼らが立つアイランドを解決、誰かの他。`visited_island_*`バリエーションプレイヤーは現在いるアイランドを読む。
+プレースホルダーが読むプレイヤーの**独自**島は、彼らが立つ島を解決、誰かの他。`visited_island_*`バリエーションプレイヤーは現在いる島を読む。
 
 {{ placeholders_bundle(gamemode_name="chunkblock") }}

@@ -12,14 +12,14 @@
 CaveBlockはBentoBoxの標準プレイヤーおよび管理者コマンドを使用します。それらはすべてリストされており、パーミッション付きで[コマンドリファレンス](../../BentoBox/Commands.md)にあります。`/[player_command]`を`/cave`に、`/[admin_command]`を`/cbadmin`に、`[gamemode]`を`caveblock`に置き換えてください。例えば：
 
 ```
-/cave              アイランドに移動するか、新しく作成する
+/cave              島に移動するか、新しく作成する
 /cave team invite <player>
 /cave settings
 /cbadmin info <player>
 /cbadmin why <player>
 ```
 
-詳細については、[プレイヤーガイド](../../BentoBox/Player-Guide.md)および管理者ガイド（[チーム&ランク](../../BentoBox/About/Teams.md)および[アイランド](../../BentoBox/About/IslandManagement.md)など）を参照してください。
+詳細については、[プレイヤーガイド](../../BentoBox/Player-Guide.md)および管理者ガイド（[チーム&ランク](../../BentoBox/About/Teams.md)および[島](../../BentoBox/About/IslandManagement.md)など）を参照してください。
 
 ## CaveBlockのみのコマンド { #commands-only-in-caveblock }
 

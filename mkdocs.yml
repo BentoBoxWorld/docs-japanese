@@ -17,12 +17,12 @@ nav:
     - "管理者ガイド":
         - "保護、フラグとランク": "BentoBox/Island-Protection,-Flags-&-Ranks.md"
         - "チームとランク": BentoBox/About/Teams.md
-        - "アイランド": BentoBox/About/IslandManagement.md
-        - "複数のアイランド": BentoBox/ConcurrentIslands.md
+        - "島": BentoBox/About/IslandManagement.md
+        - "複数の島": BentoBox/ConcurrentIslands.md
         - "パーミッションと VIP パーク": BentoBox/Permissions-Guide.md
-        - "スターターアイランド（ブループリント）": BentoBox/Blueprints.md
+        - "スターター島（ブループリント）": BentoBox/Blueprints.md
         - "メニューのカスタマイズ": Tutorials/generic/Customizable-GUI.md
-        - "アイランド作成メニューを大きくする": Tutorials/generic/Bigger-Create-Island-Menu.md
+        - "島作成メニューを大きくする": Tutorials/generic/Bigger-Create-Island-Menu.md
         - "言語とメッセージ": BentoBox/About/Multilingual.md
         - "BentoBox と アドオンの翻訳": BentoBox/Translate-BentoBox-and-addons.md
         - "管理者ツール": BentoBox/About/AdminTools.md

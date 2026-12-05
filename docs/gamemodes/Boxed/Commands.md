@@ -12,14 +12,14 @@
 BoxedはBentoBoxの標準プレイヤーおよび管理者コマンドを使用します。それらはすべてリストされており、パーミッション付きで[コマンドリファレンス](../../BentoBox/Commands.md)にあります。`/[player_command]`を`/boxed`に、`/[admin_command]`を`/boxadmin`に、`[gamemode]`を`boxed`に置き換えてください。例えば：
 
 ```
-/boxed              アイランドに移動するか、新しく作成する
+/boxed              島に移動するか、新しく作成する
 /boxed team invite <player>
 /boxed settings
 /boxadmin info <player>
 /boxadmin why <player>
 ```
 
-詳細については、[プレイヤーガイド](../../BentoBox/Player-Guide.md)および管理者ガイド（[チーム&ランク](../../BentoBox/About/Teams.md)および[アイランド](../../BentoBox/About/IslandManagement.md)など）を参照してください。
+詳細については、[プレイヤーガイド](../../BentoBox/Player-Guide.md)および管理者ガイド（[チーム&ランク](../../BentoBox/About/Teams.md)および[島](../../BentoBox/About/IslandManagement.md)など）を参照してください。
 
 ## Boxedのみのコマンド { #commands-only-in-boxed }
 

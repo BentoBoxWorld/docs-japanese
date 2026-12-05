@@ -1,6 +1,6 @@
 # パーミッションと VIP パーク { #permissions-vip-perks }
 
-BentoBoxはあらゆるパーミッションプラグインで動作します（LuckPermsが最も一般的です）。このページではBentoBoxのパーミッション名の付け方、プレイヤーがデフォルトでどのパーミッションを持っているか、そしてランクやVIPをより大きなチーム、より大きなアイランド、より多くのホーム、その他の特典で与える方法を説明しています。
+BentoBoxはあらゆるパーミッションプラグインで動作します（LuckPermsが最も一般的です）。このページではBentoBoxのパーミッション名の付け方、プレイヤーがデフォルトでどのパーミッションを持っているか、そしてランクやVIPをより大きなチーム、より大きな島、より多くのホーム、その他の特典で与える方法を説明しています。
 
 !!! info "このページの例"
     例はBSkyBlockを使用しており、そのパーミッションは`bskyblock.`で始まります。また、LuckPermsコマンドを使用しています。各ゲームモードには独自のプレフィックスがあります。例えば`aoneblock.`、`acidisland.`、`caveblock.`などですので、特典はゲームモードごとに1回付与する必要があります。
@@ -13,7 +13,7 @@ BentoBoxはあらゆるパーミッションプラグインで動作します（
 | `<gamemode>.island.` | `bskyblock.island.team.invite`などのプレイヤーコマンド | 主にプレイヤー。[下記](#check-what-players-have-by-default)を参照 |
 | `<gamemode>.admin.` | `bskyblock.admin.delete`などの管理者コマンド | オペレーター |
 | `<gamemode>.mod.` | `bskyblock.mod.info`などのモデレーターコマンドと保護バイパス | オペレーター |
-| `<gamemode>.settings.` | `/island settings`でアイランド設定を変更 | プレイヤー |
+| `<gamemode>.settings.` | `/island settings`で島設定を変更 | プレイヤー |
 | `<gamemode>.<thing>.<number>` | `bskyblock.team.maxsize.8`などの制限 | 誰も持っていません：設定値が使用されます |
 
 アドオンは独自のパーミッションを追加します。それぞれの[アドオンのページ](../addons/Bank/index.md)にリストがあります。
@@ -37,12 +37,12 @@ BentoBoxはあらゆるパーミッションプラグインで動作します（
 
 | 特典 | パーミッション | 設定デフォルト | 確認対象 |
 |---|---|---|---|
-| チームサイズ（所有者含む） | `bskyblock.team.maxsize.<n>` | `island.max-team-size` | アイランド所有者 |
-| Coop プレイヤー | `bskyblock.coop.maxsize.<n>` | `island.max-coop-size` | アイランド所有者 |
-| 信頼できるプレイヤー | `bskyblock.trust.maxsize.<n>` | `island.max-trusted-size` | アイランド所有者 |
-| アイランドサイズ（保護範囲） | `bskyblock.island.range.<n>` | `world.protection-range` | アイランド所有者 |
-| ホーム数 | `bskyblock.island.maxhomes.<n>` | `island.max-homes` | アイランド所有者 |
-| アイランド数 | `bskyblock.island.number.<n>` | `world.concurrent-islands` | プレイヤー |
+| チームサイズ（所有者含む） | `bskyblock.team.maxsize.<n>` | `island.max-team-size` | 島所有者 |
+| Coop プレイヤー | `bskyblock.coop.maxsize.<n>` | `island.max-coop-size` | 島所有者 |
+| 信頼できるプレイヤー | `bskyblock.trust.maxsize.<n>` | `island.max-trusted-size` | 島所有者 |
+| 島サイズ（保護範囲） | `bskyblock.island.range.<n>` | `world.protection-range` | 島所有者 |
+| ホーム数 | `bskyblock.island.maxhomes.<n>` | `island.max-homes` | 島所有者 |
+| 島数 | `bskyblock.island.number.<n>` | `world.concurrent-islands` | プレイヤー |
 | バンできるプレイヤー | `bskyblock.ban.maxlimit.<n>` | `world.ban-limit`（`-1` = 制限なし） | プレイヤー |
 
 数字の計算方法：
@@ -50,25 +50,25 @@ BentoBoxはあらゆるパーミッションプラグインで動作します（
 - **最も高い数字が勝ちます。** `team.maxsize.6`と`team.maxsize.10`の両方を持つプレイヤーは10を得ます。ランクは競合することなくスタックできます。
 - **その数字は設定値を置き換えます。たとえ低くてもです。** `team.maxsize.2`は、設定が4であってもチームサイズを2にします。制限を上げるためだけにこれらのパーミッションを与えてください。
 - **`.*`は無視されます。** `bskyblock.team.maxsize.*`を持つプレイヤー（例えばワイルドカードまたはオペレーターのプラグイン経由）は、設定値を得ます。無制限ではなく、大きな数字を使用してください。
-- **アイランド特典は所有者に従います。** チームサイズ、範囲、ホームはアイランド**所有者の**パーミッションから来ます。各メンバーのではなく。所有者がログインしたときに更新され、アイランド作成時に範囲も設定されます。
-- **アイランドサイズは** `distance-between-islands`でキャップされます；それ以上を要求しても効果はありません。[アイランド](About/IslandManagement.md#island-size-protection-range)を参照してください。
+- **島特典は所有者に従います。** チームサイズ、範囲、ホームは島**所有者の**パーミッションから来ます。各メンバーのではなく。所有者がログインしたときに更新され、島作成時に範囲も設定されます。
+- **島サイズは** `distance-between-islands`でキャップされます；それ以上を要求しても効果はありません。[島](About/IslandManagement.md#island-size-protection-range)を参照してください。
 
 ## その他の特典 { #other-perks }
 
 | 特典 | パーミッション |
 |---|---|
-| アイランド作成メニューのVIPスターターアイランド | `bskyblock.island.create.<bundle-name>`。`/bsbadmin blueprint`でそのバンドルをパーミッション要件に設定した後。[アイランド](About/IslandManagement.md#creating-islands)を参照 |
-| アイランド名のカラーコード | `bskyblock.island.name.format` |
+| 島作成メニューのVIPスターター島 | `bskyblock.island.create.<bundle-name>`。`/bsbadmin blueprint`でそのバンドルをパーミッション要件に設定した後。[島](About/IslandManagement.md#creating-islands)を参照 |
+| 島名のカラーコード | `bskyblock.island.name.format` |
 | コマンドクールダウンをスキップ（リセット、招待） | `bskyblock.mod.bypasscooldowns` |
 | テレポートディレイをスキップ | `bskyblock.mod.bypassdelays` |
-| アイランドからバンまたは追放されない | `bskyblock.admin.noban`、`bskyblock.admin.noexpel` |
-| 特定のアイランド設定を変更できない | `bskyblock.settings.<FLAG_ID>`を削除。[保護、フラグとランク](Island-Protection,-Flags-&-Ranks.md#settings-tab)を参照 |
+| 島からバンまたは追放されない | `bskyblock.admin.noban`、`bskyblock.admin.noexpel` |
+| 特定の島設定を変更できない | `bskyblock.settings.<FLAG_ID>`を削除。[保護、フラグとランク](Island-Protection,-Flags-&-Ranks.md#settings-tab)を参照 |
 
-**パーミッションではない**こと：追加アイランドリセット（`/bsbadmin resets`を使用。[アイランド](About/IslandManagement.md#resetting-islands)を参照）、および誰かのアイランドに招待、キック、またはバンする権利（アイランド所有者がランクで制御します。[チームとランク](About/Teams.md#letting-members-manage-the-team)を参照）。
+**パーミッションではない**こと：追加島リセット（`/bsbadmin resets`を使用。[島](About/IslandManagement.md#resetting-islands)を参照）、および誰かの島に招待、キック、またはバンする権利（島所有者がランクで制御します。[チームとランク](About/Teams.md#letting-members-manage-the-team)を参照）。
 
 ## 例：VIP ランク { #example-a-vip-rank }
 
-BSkyBlockのVIPグループ、チームサイズ8、より大きなアイランド、3つのホーム、VIPスターターアイランド：
+BSkyBlockのVIPグループ、チームサイズ8、より大きな島、3つのホーム、VIPスターター島：
 
 ```
 /lp creategroup vip
@@ -82,9 +82,9 @@ BSkyBlockのVIPグループ、チームサイズ8、より大きなアイラン�
 /lp user <player> parent add vip
 ```
 
-プレイヤーは**ログアウトして再度ログイン**して、すでに持っているアイランドに対してチームサイズ、範囲、ホームを適用する必要があります。
+プレイヤーは**ログアウトして再度ログイン**して、すでに持っている島に対してチームサイズ、範囲、ホームを適用する必要があります。
 
-ゲーム内のお金でアップグレードをステップバイステップ（より大きなアイランド、チームスロット増加、ホーム増加）を販売する場合は、[Upgrades](../addons/Upgrades/index.md)アドオンを参照してください。
+ゲーム内のお金でアップグレードをステップバイステップ（より大きな島、チームスロット増加、ホーム増加）を販売する場合は、[Upgrades](../addons/Upgrades/index.md)アドオンを参照してください。
 
 ## スタッフパーミッション { #staff-permissions }
 
@@ -100,7 +100,7 @@ BSkyBlockのVIPグループ、チームサイズ8、より大きなアイラン�
 ## トラブルシューティング { #troubleshooting }
 
 **特典が適用されません。**
-アイランド特典は所有者から来ており、ログイン時に更新されます。所有者にログアウトして再度ログインするよう指示してください。範囲については、`distance-between-islands`がその数字より低くないか確認してください。
+島特典は所有者から来ており、ログイン時に更新されます。所有者にログアウトして再度ログインするよう指示してください。範囲については、`distance-between-islands`がその数字より低くないか確認してください。
 
 **VIP が通常プレイヤーより小さいチームになった。**
 別のグループの低い数字が設定値を置き換えました。それを削除してください；プレイヤーが持つ最高の数字が使用されます。
@@ -115,4 +115,4 @@ BSkyBlockのVIPグループ、チームサイズ8、より大きなアイラン�
 
 - [パーミッション参照](Permissions.md)：すべてのBentoBoxとゲームモードパーミッション
 - [コマンド参照](Commands.md)
-- [チームとランク](About/Teams.md)、[アイランド](About/IslandManagement.md)、[保護、フラグとランク](Island-Protection,-Flags-&-Ranks.md)
+- [チームとランク](About/Teams.md)、[島](About/IslandManagement.md)、[保護、フラグとランク](Island-Protection,-Flags-&-Ranks.md)

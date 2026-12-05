@@ -135,20 +135,20 @@
 
 | 権限 | 設定 | 置き換える設定値 |
 |---|---|---|
-| `[gamemode].team.maxsize.<n>` | チームサイズ（所有者を含む）（アイランド所有者の権限） | `island.max-team-size` |
-| `[gamemode].coop.maxsize.<n>` | Coopプレイヤー（アイランド所有者の権限） | `island.max-coop-size` |
-| `[gamemode].trust.maxsize.<n>` | 信頼されたプレイヤー（アイランド所有者の権限） | `island.max-trusted-size` |
-| `[gamemode].island.range.<n>` | アイランド保護範囲（アイランド所有者の権限） | `world.protection-range` |
-| `[gamemode].island.maxhomes.<n>` | ホーム数（アイランド所有者の権限） | `island.max-homes` |
-| `[gamemode].island.number.<n>` | プレイヤーが所有できるアイランド数 | `world.concurrent-islands` |
+| `[gamemode].team.maxsize.<n>` | チームサイズ（所有者を含む）（島所有者の権限） | `island.max-team-size` |
+| `[gamemode].coop.maxsize.<n>` | Coopプレイヤー（島所有者の権限） | `island.max-coop-size` |
+| `[gamemode].trust.maxsize.<n>` | 信頼されたプレイヤー（島所有者の権限） | `island.max-trusted-size` |
+| `[gamemode].island.range.<n>` | 島保護範囲（島所有者の権限） | `world.protection-range` |
+| `[gamemode].island.maxhomes.<n>` | ホーム数（島所有者の権限） | `island.max-homes` |
+| `[gamemode].island.number.<n>` | プレイヤーが所有できる島数 | `world.concurrent-islands` |
 | `[gamemode].ban.maxlimit.<n>` | 一度にバンできるプレイヤー | `world.ban-limit` |
 
 | 権限 | 許可すること |
 |---|---|
-| `[gamemode].island.create.<bundle>` | 権限が必要なスターターアイランド（ブループリントバンドル）を選択 |
-| `[gamemode].island.name.format` | アイランド名のカラーコード |
+| `[gamemode].island.create.<bundle>` | 権限が必要なスターター島（ブループリントバンドル）を選択 |
+| `[gamemode].island.name.format` | 島名のカラーコード |
 
-## ゲームモード：アイランド設定 { #game-mode-island-settings }
+## ゲームモード：島設定 { #game-mode-island-settings }
 
 | 権限 | 許可すること |
 |---|---|
@@ -166,13 +166,13 @@
 |---|---|
 | `[gamemode].mod.bypassprotect` | すべての保護フラグをどこでも無視 |
 | `[gamemode].mod.bypass.<FLAG_ID>.everywhere` | 1つの保護フラグをどこでも無視 |
-| `[gamemode].mod.bypass.<FLAG_ID>.island` | 1つの保護フラグをアイランドで無視 |
-| `[gamemode].mod.bypasslock` | ロックされたアイランドに入る |
-| `[gamemode].mod.bypassban` | バンされているアイランドに入る |
+| `[gamemode].mod.bypass.<FLAG_ID>.island` | 1つの保護フラグを島で無視 |
+| `[gamemode].mod.bypasslock` | ロックされた島に入る |
+| `[gamemode].mod.bypassban` | バンされている島に入る |
 | `[gamemode].mod.bypassexpel` | 追い出されない |
 | `[gamemode].mod.bypasscooldowns` | コマンドクールダウンをスキップ |
 | `[gamemode].mod.bypassdelays` | テレポート遅延をスキップ |
-| `[gamemode].admin.noban` | アイランドからバンされない |
-| `[gamemode].admin.noexpel` | アイランドから追い出されない |
+| `[gamemode].admin.noban` | 島からバンされない |
+| `[gamemode].admin.noexpel` | 島から追い出されない |
 
 `/[admin_command] switch`はモデレーターのバイパス権限のオン/オフを切り替えます。[保護をバイパス](Island-Protection,-Flags-&-Ranks.md#bypass-the-protection)を参照してください。

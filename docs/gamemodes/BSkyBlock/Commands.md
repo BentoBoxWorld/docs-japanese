@@ -12,14 +12,14 @@
 BSkyBlockはBentoBoxの標準プレイヤーおよび管理者コマンドを使用します。それらはすべてリストされており、パーミッション付きで[コマンドリファレンス](../../BentoBox/Commands.md)にあります。`/[player_command]`を`/island`に、`/[admin_command]`を`/bsbadmin`に、`[gamemode]`を`bskyblock`に置き換えてください。例えば：
 
 ```
-/island              アイランドに移動するか、新しく作成する
+/island              島に移動するか、新しく作成する
 /island team invite <player>
 /island settings
 /bsbadmin info <player>
 /bsbadmin why <player>
 ```
 
-詳細については、[プレイヤーガイド](../../BentoBox/Player-Guide.md)および管理者ガイド（[チーム&ランク](../../BentoBox/About/Teams.md)および[アイランド](../../BentoBox/About/IslandManagement.md)など）を参照してください。
+詳細については、[プレイヤーガイド](../../BentoBox/Player-Guide.md)および管理者ガイド（[チーム&ランク](../../BentoBox/About/Teams.md)および[島](../../BentoBox/About/IslandManagement.md)など）を参照してください。
 
 ## BSkyBlockのみのコマンド { #commands-only-in-bskyblock }
 

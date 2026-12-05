@@ -12,14 +12,14 @@
 PoseidonはBentoBoxの標準プレイヤーおよび管理者コマンドを使用します。それらはすべてリストされており、パーミッション付きで[コマンドリファレンス](../../BentoBox/Commands.md)にあります。`/[player_command]`を`/po`に、`/[admin_command]`を`/padmin`に、`[gamemode]`を`poseidon`に置き換えてください。例えば：
 
 ```
-/po              アイランドに移動するか、新しく作成する
+/po              島に移動するか、新しく作成する
 /po team invite <player>
 /po settings
 /padmin info <player>
 /padmin why <player>
 ```
 
-詳細については、[プレイヤーガイド](../../BentoBox/Player-Guide.md)および管理者ガイド（[チーム&ランク](../../BentoBox/About/Teams.md)および[アイランド](../../BentoBox/About/IslandManagement.md)など）を参照してください。
+詳細については、[プレイヤーガイド](../../BentoBox/Player-Guide.md)および管理者ガイド（[チーム&ランク](../../BentoBox/About/Teams.md)および[島](../../BentoBox/About/IslandManagement.md)など）を参照してください。
 
 ## Poseidonのみのコマンド { #commands-only-in-poseidon }
 

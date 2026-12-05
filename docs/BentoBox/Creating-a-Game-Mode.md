@@ -60,7 +60,7 @@ WorldSettingインターフェースを実装することで、必須のワー�
 
 . BSkyBlockのワールドを作る（ワールドを作成してジェネレーターを定義する）
 . メインオーバーワールドとSettingsクラスをBentoBoxに登録する
-. IslandCreateクラスで新しいアイランドを作成する際に使用されるschemsを登録する
+. IslandCreateクラスで新しい島を作成する際に使用されるschemsを登録する
 
 これを行う方法：
 
@@ -81,7 +81,7 @@ addon.getPlugin().getSchemsManager().loadIslands(islandWorld);
 
 このコードで、*addon*はアドオンインスタンスです。getPlugin()はBentoBoxを取得するために使用され、registerWorld()はワールドを登録するために使用されます。ネザーとエンドのワールドはBentoBoxに登録*しない*ことに注意してください。オーバーワールドのみを登録します。BentoBoxは関連するネザーまたはエンドがあれば、それらもアドオンが所有していると仮定します。
 
-schemsについては（BentoBoxの独自スキーマティックファイルフォーマット）、アドオンのschemsフォルダに各ワールドのデフォルトアイランド用のschemsが必要です。以下のように命名する必要があります：
+schemsについては（BentoBoxの独自スキーマティックファイルフォーマット）、アドオンのschemsフォルダに各ワールドのデフォルト島用のschemsが必要です。以下のように命名する必要があります：
 
 * island.schem（必須）
 * nether-island.schem（オプション）
