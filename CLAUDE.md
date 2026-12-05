@@ -37,6 +37,40 @@ Read the Docs uses Python 3.12 and runs `zensical build` (see `.readthedocs.yml`
 - This repo is the Japanese (`ja`) variant — `theme.language: ja` and `plugins.search.lang: ja` in `mkdocs.yml`. UI strings, nav labels, and page content should all be in Japanese; code identifiers, macro names, CSV column keys, and file paths stay in English.
 - The upstream English docs live at https://github.com/BentoBoxWorld/docs. When syncing new content from upstream, translate the prose but keep macro calls, front matter, links, and file names identical so cross-references and the macro system keep working.
 
+## Japanese style guide (tone and terminology)
+
+The goal is Japanese that sounds like it was written by a Japanese player, not translated from English — the kind of docs a streamer is happy to show on screen. It must never read like a tax form.
+
+**Register by audience**
+
+- **Player-facing pages** (Player Guide, game mode pages, FAQ, player sections of addon pages): friendly casual plain form — 〜だよ, 〜してね, 〜しよう, 〜できるよ, 〜しちゃう. Short sentences, a light exclamation mark now and then is fine.
+- **Admin / developer pages** (config, permissions, API, installation): plain です/ます — clear and natural, but not chatty. Still avoid stiff manual-speak.
+- Command tables: column header 「できること」, entries as short verb phrases (「島に名前をつける」), not 「〜を行う」 nouns.
+
+**Terminology**
+
+- Island = **島**, always. Never 「アイランド」 (including compounds: 島レベル, 島ランキング, 島の設定). Addon/product names stay in English (`IslandFly`, `BSkyBlock`).
+- Friend = 「フレンド」; owner = 「オーナー」; ban = 「BAN」; visitor = 「訪問者」 or 「遊びに来た人」.
+- Use the words Japanese Minecraft players actually say; prefer them over literal dictionary translations.
+
+**Avoid translationese**
+
+- Drop 「あなた」/「あなたの」 almost always — Japanese omits the subject.
+- No calques of English structure: not 「〜をカバーしています」 ("covers"), 「他のすべては任意です」 ("everything else is optional" → 「あとはお好みでどうぞ」), 「〜することができます」 (→ 「〜できる(よ)」), 「〜を取得する」 for getting an island (→ 「島をもらう」).
+- Don't stack 「〜してください」; on player pages use 〜してね / 〜してみてね.
+- Rewrite the sentence the way a Japanese writer would say it; don't preserve English word order or sentence boundaries if they sound unnatural.
+- No "bank brochure" vocabulary: avoid stiff Sino-Japanese marketing compounds like 没入型, 〜を体験することができます, 革新的な. Say it plainly.
+- Use the words Japanese games actually use, not the dictionary translation (the classic failure is "New Game" → 「新しいゲーム」 when every Japanese game says 「はじめから」 / 「つづきから」). If unsure, check what the in-game BentoBox `ja` locale files or Japanese Minecraft servers say.
+
+**Intros and descriptions**
+
+- Game mode and addon intros (the first paragraph a reader or streamer sees) should be short and punchy, not a feature list read aloud. Drop the subject, use snappy verbs — e.g. for OneBlock: 「ブロックひとつからスタート。壊して、増やして、島を広げよう。」 rather than 「あなたは1つのブロックから始めて、島を拡張することができます。」
+- Match the tone to the game mode's feel: playful for casual modes (OneBlock, SkyBlock), calmer/colder for darker modes. Admin pages stay neutral です/ます.
+
+**Japanese-only content — keep it when syncing from upstream:** the 配信・動画について section (`{ #streaming }`) at the end of `docs/BentoBox/Player-Guide.md` and the STREAMERS card on `docs/index.md`. Japanese streamers and VTubers often skip a game unless written streaming permission is visible, so these must not be dropped when a page is re-synced from English.
+
+**Never change** heading anchors (`{ #player-guide }`), macro calls, links, code spans, commands, permissions, placeholders or file names.
+
 ## Dependency Source Lookup
 
 When you need to inspect source code for a dependency (e.g., BentoBox, addons):

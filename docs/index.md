@@ -220,6 +220,19 @@ hide:
   </div>
 </div>
 
+<!-- ── STREAMERS ──────────────────────────────────────────────── -->
+<div class="bb-section">
+  <div class="bb-sponsor-card">
+    <p class="bb-card-eyebrow" style="color:oklch(0.78 0.13 220)">配信ガイドライン</p>
+    <p class="bb-card-title">配信者さん、大歓迎！</p>
+    <p class="bb-card-body">BentoBox のゲームモードの配信・動画は個人も企業も OK。収益化・切り抜きも OK だよ。配信のリンクを Discord でシェアしてくれたら、BentoBox チームが紹介するよ！</p>
+    <div class="bb-btn-row">
+      <a href="https://discord.bentobox.world" class="bb-btn bb-btn-sm bb-btn-ink">Discord でシェアする</a>
+      <a href="BentoBox/Player-Guide#streaming" class="bb-btn bb-btn-sm bb-btn-ghost">配信ガイドラインを読む</a>
+    </div>
+  </div>
+</div>
+
 <!-- ── DEVELOPER / SPONSOR ────────────────────────────────────── -->
 <div class="bb-section bb-section-last">
   <div class="bb-twin">
