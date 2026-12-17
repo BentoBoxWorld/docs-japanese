@@ -10,13 +10,72 @@
 
 1. アドオンの jar を BentoBox プラグインの addons フォルダに配置します。
 2. サーバーを再起動します。
-3. 管理者チャレンジコマンド（例: `/bsbadmin challenges`）を実行してアドオンを設定します。
+3. 下の[はじめに](#getting-started)に従ってチャレンジを読み込みます。アドオンには有効なチャレンジが含まれていません。
+
+## はじめに { #getting-started }
+
+インストール直後は**チャレンジもレベルもありません**。管理者が追加するまで、`/[player_command] challenges` を実行したプレイヤーには、このワールドではチャレンジがまだ設定されていないと表示されるだけです。チャレンジはゲームモードごとに保存されるため、運用しているゲームモードごとに次の手順を繰り返してください。
+
+1. 管理者としてサーバーに参加し、`/[admin_command] challenges` を実行します（例：BSkyBlock なら `/bsbadmin challenges`、AcidIsland なら `/acid challenges`）。そのゲームモードの管理者 GUI が開きます。
+2. チャレンジのセットを読み込みます。ほとんどのサーバーでは、ゲームモードごとに既製のチャレンジパックがある [Web ライブラリ](#web-library)を使うのがおすすめです。
+3. プレイヤーとして `/[player_command] challenges`（例：`/island challenges`）で結果を確認します。
+4. 必要に応じて、管理者 GUI の **Edit Challenge** と **Edit Level** で調整します。
+
+ゲームモードにチャレンジを入れる方法は 4 つあります：
+
+| 方法 | 管理者 GUI のボタン | 使う場面 |
+| --- | --- | --- |
+| [Web ライブラリ](#web-library) | **Library** | 既製で最新のパックを使いたいとき。**おすすめ。** |
+| 同梱のデフォルト | **Import Database** で `default` を選択 | サーバーが GitHub に接続できないとき。`default.json` は初回起動時に `addons/Challenges/` に保存されます。 |
+| [テンプレートファイル](#template) | **Import Template** | チャレンジを YAML で書いてまとめてインポートしたいとき。 |
+| 手作業 | **Add Challenge** / **Add Level** | 一から独自に作りたいとき。 |
+
+!!! warning
+    **Library**、**Import Database**、**Import Template** はいずれも、ゲームモードに既にあるチャレンジとレベルを置き換えます。プレイヤーの進行状況は保持されます。バックアップが必要な場合は、先に **Export Challenges** を使ってください。
+
+## Web ライブラリ { #web-library }
+
+Web ライブラリは、アドオンが [BentoBoxWorld/weblink](https://github.com/BentoBoxWorld/weblink/tree/master/challenges) リポジトリからダウンロードする、公開のチャレンジパック集です。チャレンジ一式を揃える最も簡単な方法で、新しいパックや更新されたパックもここで公開されます。
+
+### パックのインストール
+
+1. `/[admin_command] challenges` を実行して管理者 GUI を開きます。
+2. **Library** ボタン（右下のクモの巣アイコン）をクリックします。バリアに「Library download requested...」と表示されている場合は、一覧をまだダウンロード中です。数秒待つと自動的に切り替わります。
+3. パックを選びます。項目にカーソルを合わせると、作者、説明、対象のゲームモード、言語が表示されます。
+4. 確認を求められたら確定します。サーバーによって、ダイアログが表示されるか、チャットで `confirm` と入力します。パックがダウンロードされ、管理者 GUI を開いたゲームモードにインポートされます。
+
+一覧は言語で絞り込まれています。最初は Minecraft クライアントの言語、その言語のパックがなければ英語で表示されます。ほかの言語のパックを見るには、ライブラリ上部の **Language** ボタンをクリックします。その隣のクモの巣ボタン **Download Libraries** を押すと、待たずに一覧を再取得して新しいパックを確認できます。
+
+!!! warning "パックをインストールすると現在のチャレンジが置き換えられます"
+    v1.9.0 以降、パックをインストールすると、ゲームモードに既にあるチャレンジとレベルをすべて削除してからパックを読み込みます。これは **Import Database** や **Import Template** と同じ動作です。プレイヤーの進行状況は保持されます。古いチャレンジはダウンロードを正常に読み込めた後でのみ削除されるため、ダウンロードに失敗した場合はそのまま残ります。独自のチャレンジを作っている場合は、先に **Export Challenges** をクリックしてコピーを残してください。
+
+    以前のバージョンでは、既にチャレンジがあるゲームモードへのインストールは拒否されていました（「Challenges already exist in your world. Cannot proceed!」）。その場合は、先に **Challenge Wipe**（TNT アイコン）をクリックしてください。Challenge Wipe はチャレンジとレベルのみを削除します。このボタンを右クリックすると **Complete Wipe** に切り替わり、すべてのプレイヤーの進行状況も削除されます。
+
+### 利用できるパック
+
+| パック | 対象 | 言語 |
+| --- | --- | --- |
+| Skyblock | BSkyBlock | en, de, es, fr, ru, zh-CN |
+| AcidIsland | AcidIsland | en, de, es, fr, ru, zh-CN |
+| Poseidon | Poseidon | en, de, es, fr, ru, zh-CN |
+| Gusher Challenges | Gusher | en |
+| default | BSkyBlock | en, ru, zh-CN |
+| ASkyBlock | BSkyBlock | en, de, zh-CN |
+
+**Skyblock** はスカイブロック系ゲームモード向けの現行パックで、バニラ 1.21 以降を対象としています。**default** はアドオンの jar に同梱されているものと同じセットで、**ASkyBlock** は旧 ASkyBlock プラグインのチャレンジセットです。一覧は随時変わるため、常にゲーム内のライブラリが正式な情報です。
+
+「対象」はおすすめであり、制限ではありません。どのパックもどのゲームモードにもインストールでき、チャレンジはそのゲームモードの下に保存されます。
+
+### ライブラリが使えない場合
+
+- BentoBox が GitHub への接続を許可されていない場合、Library ボタンはストラクチャーヴォイドのアイコンになり、何もしません。BentoBox の `config.yml` で `web.github.download-data: true` を設定して再起動してください。
+- サーバーから GitHub に接続できない場合は、**Import Database** で `default` を選んで同梱のチャレンジを読み込んでください。[weblink リポジトリ](https://github.com/BentoBoxWorld/weblink/tree/master/challenges/library)からパックの `.json` ファイルをダウンロードして `addons/Challenges/` に置き、**Import Database** で読み込むこともできます。このフォルダに `.json` ファイルが 1 つしかない場合、Import Database は一覧を飛ばしてすぐに確認を求めます。
+
+### 自作パックの共有
+
+管理者 GUI で **Export Challenges** をクリックすると、ゲームモードのチャレンジとレベルが `addons/Challenges/` に `.json` ファイルとして保存されます。このファイルは別のサーバーで **Import Database** を使って読み込めるほか、[weblink リポジトリ](https://github.com/BentoBoxWorld/weblink)にプルリクエストとして送ればライブラリに追加してもらえます。
 
 ## 設定
-
-デフォルトでは、チャレンジアドオンにはチャレンジやレベルが含まれていません。初回起動時は管理者 GUI のみアクセスできます。
-管理者は独自のチャレンジを作成するか、デフォルトのチャレンジセットをロードできます。デフォルトのチャレンジには 5 つのレベルと 57 のチャレンジが含まれています。
-また、管理者が公開チャレンジをダウンロードできるウェブライブラリもあります。管理者 GUI のウェブアイコンをクリックしてアクセスできます。
 
 ### config.yml
 
@@ -53,7 +112,7 @@
 
     デフォルト: `true`
 
-### テンプレート
+### テンプレート { #template }
 
 チャレンジアドオンにはチャレンジをデータベースにインポートするために使用できるテンプレートファイルが含まれています。このファイルはゲーム内 GUI を使用したくない方のための一括チャレンジ追加に便利です。ただし、テンプレートファイルでは全機能が利用できるわけではなく、一部のアイテム/オプションは GUI からのみ追加できます。
 テンプレートファイルはいくつでも用意できます。管理者 GUI でどれをインポートするか選択できます。
