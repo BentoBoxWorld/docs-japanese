@@ -213,7 +213,7 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
     このタイプは入力数を受け入れてチャレンジをその回数完了させます。
 
     アクションの下に `type: ACCEPT` を指定するとチャレンジを完了します。 
-    アクションの下に `type: INPUT` を指定するとプレイヤーにチャットで数値を入力させます。
+    アクションの下に `type: INPUT` を指定するとプレイヤーに数値を入力させます。v1.9.0 以降は、サーバーが対応していればテキストボックス付きのダイアログで、対応していなければチャットで入力します。
 
 ## コマンド
 
@@ -259,6 +259,8 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
 ## プレースホルダー
 
 {{ placeholders_source(source="Challenges") }}
+
+`top_completed` プレースホルダーは、そのゲームモードで完了した異なるチャレンジの数で順位を付けます。`store-island-data: true` の場合は島を所有者の名前で、そうでない場合はプレイヤーを順位付けします。ランキングは 5 分ごとに再構築されます。空いている順位は名前が空欄、カウントが `0` になります。
 
 ## よくある質問
 
@@ -322,7 +324,24 @@ BentoBox カスタム GUI の詳細はこちらを参照してください: [カ
 
 ## 変更履歴
 
-!!! note "v1.8.1 の新機能"
+!!! warning "v1.9.0 の新機能 — BentoBox 3.25.0 と Java 25 が必要"
+    **リリース日:** 2026-12-17
+
+    互換性: BentoBox 3.25.0 · Minecraft 1.21.5 – 26.4 · Java 25。
+
+    - 🏆 **トップ完了数プレースホルダー。** `[gamemode]_challenges_top_completed_name_<1-10>` と `[gamemode]_challenges_top_completed_count_<1-10>` で、異なるチャレンジを最も多く完了したプレイヤーのランキングを表示できます。
+    - 💬 **入力に BentoBox のプロンプトを使用。** Challenges がプレイヤーや管理者に何かを入力させる場面（数値、名前、ID、確認）では、サーバーが対応していればテキストボックス付きのダイアログを表示し、対応していなければチャットで尋ねるようになりました。すべてチャットのままにするには、**BentoBox の** `config.yml` で `island.dialogs.prompts: false` を設定してください。
+    - 📚 🔺 **Web ライブラリのインストールで既存のチャレンジが置き換えられるように。** パックをインストールすると、確認メッセージのとおり、ゲームモードのチャレンジとレベルを削除してからパックを読み込むようになりました。以前はチャレンジが 1 つでもあるとインストールが拒否されていました。プレイヤーの進行状況は保持されます。
+    - 🌐 フランス語翻訳が全面的に見直され、更新されました。
+    - 🔧 Minecraft 26.2、26.3、26.4 向けに公開されました。`plugin.yml` が BentoBox に依存するようになったため、jar を誤って `/plugins` に置いた場合でも、BentoBox が `plugins/BentoBox/addons` に移動できます。
+
+    🔺 **先に BentoBox を 3.25.0 に更新し、Java 25 で実行してください。** このビルドは古いバージョンでは読み込まれません。
+
+    🔡 **ロケールに関する注意。** キャンセル・完了・確認の語と「数値ではありません」のエラーは、BentoBox のロケール（`prompts.*`）から取得されるようになりました。Challenges の `conversations` セクションにある次のキーは使われなくなりました: `confirm-string`、`deny-string`、`exit-string`、`cancel-string`、`numeric-only`、`not-valid-value`、`prefix`。未使用の `challenges.errors.exist-challenges-or-levels` キーは削除されました。`fr.yml` をカスタマイズしている場合は、新しく同梱されたファイルと比較してください。
+
+    [Release v1.9.0](https://github.com/BentoBoxWorld/Challenges/releases/tag/1.9.0)
+
+??? note "v1.8.1 の新機能"
     **リリース日:** 2026 年 9 月 5 日
 
     バグ修正と翻訳リリースです。互換性: BentoBox 3.14.0 · Minecraft 1.21.x · Java 21。設定キーの追加または名前変更はありません。
