@@ -10,6 +10,9 @@
 
 ## インストール
 
+!!! note "動作要件"
+    Limits 1.33.1 以降には **Java 25** と Paper Minecraft 1.21.11 – 26.4 が必要です。Java 21 のままにする必要があるサーバーは Limits 1.33.0 を使用してください。jar は `plugins/` ではなく、BentoBox の `addons` フォルダに配置します。
+
 1. Limits アドオンの jar を BentoBox プラグインの addons フォルダに配置します
 2. サーバーを再起動します
 3. アドオンはデータフォルダを作成し、その中に config.yml が作成されます
@@ -95,6 +98,9 @@ config.yml には以下のセクションがあります:
 
 !!! tip "クッション（Minecraft 26.3+）"
     クッションは他のエンティティと同じように制限できます（例：`CUSHION: 10`）。パーミッション（`<gamemode>.island.limit.CUSHION.<number>`）で制限したり、エンティティグループで使用したりすることもできます。Limits 1.31.0 より前に設置されたクッションはカウントされていなかったため、すでにクッションがある島では `/[admin_command] limits calc <player>` を実行してください。
+
+!!! tip "モブスタッカーではスタック 1 つが 1 体として数えられます"
+    Limits はワールドに実際に存在するモブを数えるため、モブスタックプラグイン（UpgradeableSpawners など）のスタックは、サイズに関係なく 1 体のエンティティとして数えられます。モブファームの規模を制限するには、スタックプラグインの最大スタックサイズを使うか、`blocklimits` で `SPAWNER` を制限してください。
 
 ### entitylimits-nether / entitylimits-end
 
@@ -323,6 +329,31 @@ world.spawn(location, Zombie.class, zombie ->
 
 
 ## 変更履歴
+
+??? note "v1.33.2 の新機能 — エンティティ数が増え続ける問題を修正"
+    **リリース:** 2026-12-17
+
+    互換性：BentoBox API 2.7.1 · Paper Minecraft 1.21.11 – 26.4 · Java 25。設定やロケールの変更はありません。
+
+    - 🐛 **スタックされたモブを倒してもカウントが増えなくなりました。** UpgradeableSpawners はスタックの代わりのモブを 2 回通知し、Limits がその両方を数えていたため、スタックのモブを倒すたびに島のカウントが 1 増え、最終的にスポナーがブロックされていました。現在は、スポーンイベントがいくつ発生しても各モブは 1 回だけ数えられます。[PR #325](https://github.com/BentoBoxWorld/Limits/pull/325)
+    - 🐛 **モブが死んだ時点でカウントが減ります**（死体が消えた時点ではありません）。死んだモブを自分で削除するプラグインがあっても、そのモブが数えられたまま残ることはなくなりました。また、プレイヤーが壊した防具立ても差し引かれるようになりました。[PR #324](https://github.com/BentoBoxWorld/Limits/pull/324)
+
+    これらの修正では、すでにずれてしまったカウントは直りません。アップグレード後に `/[admin_command] limits calc all entities`（例：`/bsbadmin limits calc all entities`）を一度実行してください。
+
+    [Release v1.33.2](https://github.com/BentoBoxWorld/Limits/releases/tag/1.33.2)
+
+??? warning "v1.33.1 の新機能 — Java 25 が必須に、ゴーレムの複製バグを修正"
+    **リリース:** 2026-12-12
+
+    互換性：BentoBox API 2.7.1 · Paper Minecraft 1.21.11 – 26.4 · Java 25。
+
+    - 🔺 **Java 25 向けにビルド。** サポートされるすべての Minecraft バージョンで、サーバーは Java 25 以降で動作している必要があります（Paper 1.21.11 も Java 25 で動作します）。Java 21 のままにする必要があるサーバーは Limits 1.33.0 を使い続けてください。Minecraft 26.3 と 26.4 が正式にサポートされました。
+    - 🐛 **ゴーレムの複製バグを修正。** `async-golums` がオン（デフォルト）の場合、逆さまや横向きに作ったアイアンゴーレムやスノーゴーレムが、ブロックを消費せずにスポーンしていました。現在はどの向きでもブロックを見つけて削除し、見つからない場合はゴーレムはスポーンしません。@daniel-skopek に感謝します。[PR #321](https://github.com/BentoBoxWorld/Limits/pull/321)
+    - 🔡 **フランス語翻訳を全面的に見直し。** `fr.yml` を編集または再生成している場合は、新しい翻訳がコピーされるように削除してください。
+    - **BentoBox がない場合のエラーをわかりやすく：** BentoBox なしで Limits の jar を `plugins/` に置くと、`NoClassDefFoundError` ではなく依存関係が不足していることが表示されます。
+    - リリースは CurseForge と Hangar でも公開されるようになりました。
+
+    [Release v1.33.1](https://github.com/BentoBoxWorld/Limits/releases/tag/1.33.1)
 
 ??? note "v1.33.0 の新機能 — ディメンション間での制限の共有"
     **リリース:** 2026-11-07
